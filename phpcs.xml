@@ -1,0 +1,61 @@
+<?xml version="1.0"?>
+<ruleset name="Inpost VonHalsky">
+	<description>WordPress Coding Standards for the InPost VonHalsky plugin.</description>
+
+	<file>src</file>
+	<file>inpost-vonhalsky.php</file>
+	<file>uninstall.php</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress">
+		<!--
+		 Translator comments: the admin copy is Polish and every multi-placeholder string already carries a
+		 hand-written comment. The sniff also fires on single-placeholder strings, where the comment would
+		 restate the format specifier and nothing else.
+		-->
+		<exclude name="WordPress.WP.I18n.MissingTranslatorsComment"/>
+		<!-- File naming: this plugin is PSR-4 autoloaded (class-per-file, StudlyCaps), not class-foo.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!--
+		 Exception messages are not output. They travel to Log\Logger, to a DB column or into an ApiResponse
+		 payload; every place that renders one runs it through wp_kses_post() or esc_html() at the echo site,
+		 which the rest of this sniff still enforces. Escaping at throw time would only corrupt log entries.
+		-->
+		<exclude name="WordPress.Security.EscapeOutput.ExceptionNotEscaped"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="inpost-vonhalsky"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+	 Nonce verification is funnelled through Support\Security so the failure copy and the field names live
+	 in one place. The sniff only knows the WordPress functions, so the two wrappers are declared here;
+	 without them every $_POST read in an admin-post handler is reported as unprotected even though the
+	 handler calls Security::verify_nonce() on its first lines.
+	-->
+	<rule ref="WordPress.Security.NonceVerification">
+		<properties>
+			<property name="customNonceVerificationFunctions" type="array">
+				<element value="verify_nonce"/>
+				<element value="verify_ajax_nonce"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

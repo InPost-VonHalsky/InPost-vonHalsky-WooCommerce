@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.1', '8.2', '8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: none
+      - name: PHP syntax
+        run: |
+          find . -name '*.php' -not -path './vendor/*' -not -path './vendor-prefixed/*' \
+            -not -path './dist/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Version consistency
+        run: sh bin/check-version.sh
+      - name: PHPCS
+        run: vendor/bin/phpcs
+      - name: PHPStan
+        run: php -d memory_limit=2G vendor/bin/phpstan analyse --no-progress --memory-limit=2G
+      - name: PHPUnit (unit)
+        run: vendor/bin/phpunit --testsuite=unit
+      - name: Dependency-free tests
+        run: |
+          php tests/pure-tests.php
+          php tests/i18n-test.php
+      - name: Build package
+        run: composer dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inpost-vonhalsky-${{ github.sha }}
+          path: dist/inpost-vonhalsky-*.zip
+          retention-days: 14

@@ -1,0 +1,112 @@
+{
+  "page": {
+    "limit": 1,
+    "offset": 0,
+    "total": 1
+  },
+  "data": [
+    {
+      "id": "aaa5ed36-25e6-4a9f-9f68-2bd0f89197d8",
+      "organizationId": "ad11858a-c63d-4342-9c06-398b72eb54ca",
+      "createdAt": "2026-01-01T00:00:00Z",
+      "status": "ACCEPTED",
+      "delivery": {
+        "deliveryType": "COURIER",
+        "parcels": [],
+        "name": "Fixture",
+        "deliveryPoint": null,
+        "address": null,
+        "email": "buyer@example.invalid",
+        "phoneNumber": "+48000000000",
+        "price": {
+          "amount": 1,
+          "currency": "PLN"
+        },
+        "expectedDeliveryDate": "2026-01-01T00:00:00Z",
+        "courierNote": null
+      },
+      "orderLines": [
+        {
+          "offer": {
+            "offerId": "1129fa8e-5fa0-4fb0-aa65-0b3bbcce8ca0",
+            "product": {
+              "productId": "265f6a95-78e0-4816-ad18-5e51ddb101d8",
+              "name": "Fixture",
+              "ean": "Fixture",
+              "sku": "Fixture"
+            },
+            "price": {
+              "amount": 1,
+              "currency": "PLN"
+            },
+            "finalPrice": {
+              "amount": 1,
+              "currency": "PLN"
+            },
+            "basePrice": {
+              "amount": 1,
+              "currency": "PLN"
+            },
+            "promotionPrice": null,
+            "programPrice": null,
+            "externalId": null
+          }
+        }
+      ],
+      "finalPrice": {
+        "amount": 1,
+        "currency": "PLN"
+      },
+      "basePrice": {
+        "amount": 1,
+        "currency": "PLN"
+      },
+      "paymentDetails": {
+        "selectedPaymentType": "BLIK_CODE",
+        "payments": [
+          {
+            "paymentId": "740d87ff-be4d-4dda-9dbb-18b6a38bdaab",
+            "paymentType": "BLIK_CODE",
+            "paymentDate": "2026-01-01T00:00:00Z"
+          }
+        ]
+      },
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "customer": {
+        "email": "buyer@example.invalid",
+        "firstName": "Fixture",
+        "lastName": "Fixture",
+        "phoneNumber": "+48000000000",
+        "address": {
+          "street": "Fixture",
+          "city": "Fixture",
+          "postCode": "00-000",
+          "countryCode": "PL",
+          "building": "Fixture",
+          "state": null,
+          "flat": "Fixture"
+        }
+      },
+      "invoice": {
+        "email": "buyer@example.invalid",
+        "legalForm": "PERSON",
+        "companyName": "Fixture",
+        "firstName": null,
+        "lastName": null,
+        "taxIdPrefix": null,
+        "taxId": "0000000000",
+        "address": {
+          "street": "Fixture",
+          "city": "Fixture",
+          "postCode": "00-000",
+          "countryCode": "PL",
+          "building": "Fixture",
+          "state": null,
+          "flat": "Fixture"
+        }
+      },
+      "promotionPrice": null,
+      "comment": null
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "91ea7114-b374-4419-bd30-3c64a434c93f",
+    "leaf": false,
+    "name": "Fixture",
+    "description": "Fixture",
+    "doesNotRequireGpsrInfo": true,
+    "children": [
+      {
+        "id": "c5c7510d-f8b5-4c40-8d92-e2101782d7c5",
+        "leaf": false,
+        "name": "Fixture",
+        "description": "Fixture",
+        "doesNotRequireGpsrInfo": true,
+        "children": [
+          {
+            "id": "0b5919c4-4812-48d0-b7ed-91f8bfc0a86b",
+            "leaf": false,
+            "name": "Fixture",
+            "description": "Fixture",
+            "doesNotRequireGpsrInfo": true,
+            "children": [
+              {
+                "id": "f8e009a4-aca9-4223-b906-99eeb2365d42",
+                "leaf": true,
+                "name": "Fixture",
+                "description": "Fixture",
+                "doesNotRequireGpsrInfo": true,
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

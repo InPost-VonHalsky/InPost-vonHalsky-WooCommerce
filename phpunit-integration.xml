@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="tests/bootstrap-integration.php"
+         colors="true">
+    <!--
+    Real WordPress, WooCommerce and MySQL, via wp-phpunit/wp-phpunit. Only runnable inside the `wordpress`
+    service of docker-compose.yml (see tests/wp-tests-config.php), never from the host, and never together
+    with phpunit.xml's unit suite in the same process: the two bootstraps are incompatible.
+    -->
+    <testsuites>
+        <testsuite name="integration">
+            <directory>tests/Integration</directory>
+        </testsuite>
+    </testsuites>
+    <coverage/>
+</phpunit>

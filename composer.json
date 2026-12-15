@@ -1,0 +1,71 @@
+{
+    "name": "inpost/woocommerce-vonhalsky",
+    "description": "WooCommerce integration with the InPost Buy (VonHalsky) marketplace.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.1",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "inpostapi/inpost-vonhalsky-api-sdk-php": "^2.0",
+        "woocommerce/action-scheduler": "^3.8"
+    },
+    "require-dev": {
+        "brain/monkey": "^2.6",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "humbug/php-scoper": "^0.18",
+        "mockery/mockery": "^1.6",
+        "php-stubs/woocommerce-stubs": "^9.0",
+        "php-stubs/wp-cli-stubs": "^2.12",
+        "phpcompatibility/phpcompatibility-wp": "^2.1",
+        "phpstan/phpstan": "^1.11",
+        "phpunit/phpunit": "^9.6",
+        "squizlabs/php_codesniffer": "^3.9",
+        "szepeviktor/phpstan-wordpress": "^1.3",
+        "wp-coding-standards/wpcs": "^3.1",
+        "wp-phpunit/wp-phpunit": "6.5.11",
+        "yoast/phpunit-polyfills": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Inpost\\VonHalsky\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Inpost\\VonHalsky\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        },
+        "platform": {
+            "php": "8.1"
+        }
+    },
+    "scripts": {
+        "build": [
+            "@scope",
+            "@dump"
+        ],
+        "scope": "php -d error_reporting=24575 vendor/bin/php-scoper add-prefix --force --config=scoper.inc.php --output-dir=vendor-prefixed",
+        "dump": "echo '{\"config\":{\"vendor-dir\":\".\",\"allow-plugins\":{\"dealerdirect/phpcodesniffer-composer-installer\":false}}}' > vendor-prefixed/composer.json && composer dump-autoload --no-dev --no-plugins --optimize --classmap-authoritative --working-dir=vendor-prefixed && php bin/filter-vendor-metadata.php vendor-prefixed/composer && php bin/prefix-autoload-files.php vendor-prefixed/composer",
+        "lint": "phpcs",
+        "lint:fix": "phpcbf",
+        "analyse": "phpstan analyse",
+        "test": "phpunit --testsuite=unit",
+        "test:integration": "phpunit -c phpunit-integration.xml",
+        "test:i18n": "php tests/i18n-test.php",
+        "test:docker": "bash bin/test-docker.sh",
+        "pot": "bash bin/make-pot.sh",
+        "dist": "bash bin/make-dist.sh"
+    },
+    "scripts-descriptions": {
+        "build": "Prefix the vendor tree with PHP-Scoper and regenerate the scoped autoloader. Run after any composer require.",
+        "dist": "Package the plugin into dist/inpost-vonhalsky-<version>.zip for installation without Composer. Requires composer build first."
+    }
+}

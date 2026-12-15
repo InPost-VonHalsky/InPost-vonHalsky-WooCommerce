@@ -1,0 +1,4256 @@
+# Copyright (C) 2026 InPost
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: InPost VonHalsky 1.1.0\n"
+"Report-Msgid-Bugs-To: https://inpost.pl/\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T10:50:18+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: inpost-vonhalsky\n"
+
+#. Plugin Name of the plugin
+#: inpost-vonhalsky.php
+msgid "InPost VonHalsky"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: inpost-vonhalsky.php
+msgid "https://inpost.pl/"
+msgstr ""
+
+#. Description of the plugin
+#: inpost-vonhalsky.php
+msgid "Integracja WooCommerce z marketplace InPost (InPost Buy): synchronizacja kategorii i atrybutów, mapowanie, oferty, zamówienia i zdarzenia."
+msgstr ""
+
+#. Author of the plugin
+#: inpost-vonhalsky.php
+#: src/Admin/Menu.php:51
+#: src/Admin/Menu.php:52
+#: src/Admin/Product/BulkListing.php:409
+#: src/Support/SiteHealth.php:151
+msgid "InPost"
+msgstr ""
+
+#: src/Admin/Ajax/BulkListingAjax.php:52
+msgid "Nieprawidłowy produkt."
+msgstr ""
+
+#. translators: 1: HTTP status or dash, 2: error message
+#: src/Admin/Ajax/ConnectionAjax.php:90
+#, php-format
+msgid "API odpowiedziało błędem (%1$s): %2$s"
+msgstr ""
+
+#. translators: %d: number of top-level categories returned
+#: src/Admin/Ajax/ConnectionAjax.php:105
+#, php-format
+msgid "API działa — pobrano %d kategorię najwyższego poziomu."
+msgid_plural "API działa — pobrano %d kategorii najwyższego poziomu."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: minimum number of characters
+#: src/Admin/Ajax/MappingAjax.php:93
+#, php-format
+msgid "Wpisz co najmniej %d znak."
+msgid_plural "Wpisz co najmniej %d znaki."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Ajax/MappingAjax.php:112
+msgid "Brak kategorii końcowych pasujących do zapytania."
+msgstr ""
+
+#: src/Admin/Ajax/MappingAjax.php:131
+msgid "Nie znaleziono kategorii InPost."
+msgstr ""
+
+#. translators: %d: term id
+#: src/Admin/Ajax/MappingAjax.php:147
+#, php-format
+msgid "usunięta kategoria (#%d)"
+msgstr ""
+
+#: src/Admin/Ajax/OfferHintAjax.php:81
+msgid "(kategoria spoza lokalnego drzewa)"
+msgstr ""
+
+#: src/Admin/Ajax/OfferHintAjax.php:116
+msgid "Wybrana podpowiedź jest już nieaktualna — wyszukaj ponownie."
+msgstr ""
+
+#: src/Admin/Assets.php:62
+#: src/Admin/Product/BulkListing.php:120
+msgid "Sprawdzam…"
+msgstr ""
+
+#: src/Admin/Assets.php:63
+#: src/Admin/Screen/SettingsScreen.php:970
+msgid "Testuj połączenie"
+msgstr ""
+
+#: src/Admin/Assets.php:64
+#: src/Admin/Screen/SettingsScreen.php:974
+msgid "Testuj API"
+msgstr ""
+
+#: src/Admin/Assets.php:65
+msgid "Przeglądarka zablokowała okno logowania. Zezwól na wyskakujące okna dla tej strony i spróbuj ponownie."
+msgstr ""
+
+#: src/Admin/Assets.php:66
+msgid "Połączono z InPost. Odświeżam stronę…"
+msgstr ""
+
+#: src/Admin/Assets.php:67
+#: src/Admin/Screen/SettingsScreen.php:1048
+msgid "Autoryzacja nie została zakończona."
+msgstr ""
+
+#: src/Admin/Assets.php:68
+msgid "Nieoczekiwany błąd. Sprawdź logi WooCommerce."
+msgstr ""
+
+#: src/Admin/Assets.php:100
+msgid "Szukam w katalogu InPost…"
+msgstr ""
+
+#: src/Admin/Assets.php:101
+msgid "Uzupełniam ofertę…"
+msgstr ""
+
+#: src/Admin/Assets.php:102
+#: src/Admin/Assets.php:133
+msgid "Nie udało się pobrać danych. Spróbuj ponownie."
+msgstr ""
+
+#. translators: %d: number of candidates
+#: src/Admin/Assets.php:104
+#, php-format
+msgid "Znaleziono: %d. Wybierz produkt z katalogu InPost."
+msgstr ""
+
+#: src/Admin/Assets.php:105
+msgid "(z pamięci podpowiedzi)"
+msgstr ""
+
+#. translators: %d: number of attributes
+#: src/Admin/Assets.php:107
+#, php-format
+msgid "atrybuty: %d"
+msgstr ""
+
+#: src/Admin/Assets.php:108
+msgid "Wybierz produkt z listy."
+msgstr ""
+
+#: src/Admin/Assets.php:130
+msgid "Wpisz co najmniej 2 znaki."
+msgstr ""
+
+#: src/Admin/Assets.php:131
+#: src/Admin/Screen/CategoryMappingScreen.php:107
+msgid "Szukam…"
+msgstr ""
+
+#: src/Admin/Assets.php:132
+msgid "Sprawdzam wpływ na atrybuty…"
+msgstr ""
+
+#. translators: %s: category path
+#: src/Admin/Assets.php:135
+#, php-format
+msgid "Nowa kategoria: %s"
+msgstr ""
+
+#: src/Admin/Assets.php:136
+msgid "Nie udało się pobrać atrybutów tej kategorii z InPost; sprawdź walidację po zapisaniu."
+msgstr ""
+
+#: src/Admin/Assets.php:137
+msgid "Atrybuty zachowane:"
+msgstr ""
+
+#: src/Admin/Assets.php:138
+msgid "Atrybuty usuwane (brak ich w nowej kategorii):"
+msgstr ""
+
+#: src/Admin/Assets.php:139
+msgid "Nowe atrybuty (* wymagany):"
+msgstr ""
+
+#: src/Admin/Assets.php:140
+msgid "uzupełniony z produktu"
+msgstr ""
+
+#. translators: %s: attribute names
+#: src/Admin/Assets.php:142
+#, php-format
+msgid "Do uzupełnienia przed wysłaniem: %s"
+msgstr ""
+
+#: src/Admin/Assets.php:143
+msgid "Zmiana zostanie zapisana po kliknięciu „Zapisz” albo „Zapisz i wyślij do InPost”."
+msgstr ""
+
+#. translators: %d: number of offers
+#: src/Admin/Assets.php:145
+#, php-format
+msgid "Zastosuj też do pozostałych wariantów tego produktu (%d ofert)"
+msgstr ""
+
+#: src/Admin/Menu.php:103
+#: src/Admin/Screen/StatusScreen.php:259
+msgid "Start"
+msgstr ""
+
+#: src/Admin/Menu.php:131
+msgid "InPost Buy"
+msgstr ""
+
+#: src/Admin/Menu.php:133
+msgid "Integracja WooCommerce z marketplace InPost. Zacznij od ustawień i połączenia, potem zsynchronizuj kategorie i zmapuj je na kategorie sklepu."
+msgstr ""
+
+#: src/Admin/Post/AuthActions.php:89
+msgid "Rozłączono z InPost. Tokeny zostały usunięte lokalnie — autoryzacja po stronie InPost pozostaje aktywna."
+msgstr ""
+
+#: src/Admin/Post/AuthActions.php:108
+msgid "Lista organizacji była właśnie odświeżana."
+msgstr ""
+
+#: src/Admin/Post/AuthActions.php:118
+msgid "Nie udało się zapisać listy organizacji. Szczegóły znajdują się w logu WooCommerce."
+msgstr ""
+
+#: src/Admin/Post/AuthActions.php:121
+msgid "Nie udało się pobrać organizacji. Sprawdź połączenie i uprawnienia konta w InPost — szczegóły w logach WooCommerce."
+msgstr ""
+
+#. translators: %d: number of organizations
+#: src/Admin/Post/AuthActions.php:127
+#, php-format
+msgid "Pobrano %d organizację."
+msgid_plural "Pobrano %d organizacji."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Post/BulkAttributeActions.php:54
+#: src/Admin/Screen/BulkAttributeScreen.php:148
+msgid "Zaznaczenie wygasło. Zaznacz oferty na liście ofert i wybierz „Edytuj atrybuty” ponownie."
+msgstr ""
+
+#. translators: 1: changed values, 2: offers, 3: skipped, 4: category mappings, 5: offers queued for InPost
+#: src/Admin/Post/BulkAttributeActions.php:78
+#, php-format
+msgid "Zmieniono %1$d wartości w %2$d ofertach, pominięto %3$d, zmieniono %4$d mapowań kategorii. Do wysłania do InPost: %5$d ofert (wyśle je zadanie wysyłki zmienionych ofert)."
+msgstr ""
+
+#: src/Admin/Post/MappingActions.php:88
+msgid "Nie znaleziono wskazanej kategorii InPost."
+msgstr ""
+
+#: src/Admin/Post/MappingActions.php:98
+msgid "Mapować można wyłącznie kategorie końcowe — ta ma podkategorie."
+msgstr ""
+
+#: src/Admin/Post/MappingActions.php:129
+msgid "Nie udało się zapisać powiązań kategorii. Dotychczasowe powiązania nie zostały usunięte; spróbuj ponownie."
+msgstr ""
+
+#. translators: %s: InPost category name
+#: src/Admin/Post/MappingActions.php:134
+#, php-format
+msgid "Usunięto wszystkie powiązania kategorii „%s”."
+msgstr ""
+
+#. translators: 1: number of shop categories, 2: InPost category name
+#: src/Admin/Post/MappingActions.php:142
+#, php-format
+msgid "Powiązano %1$d kategorię sklepu z „%2$s”."
+msgid_plural "Powiązano %1$d kategorii sklepu z „%2$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of links removed
+#: src/Admin/Post/MappingActions.php:172
+#, php-format
+msgid "Usunięto %d powiązanie."
+msgid_plural "Usunięto %d powiązań."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: saved count, 2: rejected count
+#: src/Admin/Post/MappingActions.php:209
+#, php-format
+msgid "Zapisano %1$d mapowań, %2$d odrzucono — wskazywały na nieistniejące pole produktu."
+msgstr ""
+
+#. translators: %d: number of mappings
+#: src/Admin/Post/MappingActions.php:218
+#, php-format
+msgid "Zapisano %d mapowanie atrybutu."
+msgid_plural "Zapisano %d mapowań atrybutów."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Post/MappingActions.php:262
+msgid "Nie udało się zapisać mapowania wartości."
+msgstr ""
+
+#. translators: 1: values mapped, 2: mappings removed
+#: src/Admin/Post/MappingActions.php:267
+#, php-format
+msgid "Zapisano mapowanie wartości: %1$d ustawionych, %2$d usuniętych. Oferty użyją go przy najbliższej wysyłce."
+msgstr ""
+
+#: src/Admin/Post/MappingActions.php:298
+msgid "Wskaż inną kategorię źródłową."
+msgstr ""
+
+#: src/Admin/Post/MappingActions.php:307
+msgid "Nie skopiowano nic — kategorie nie mają wspólnych atrybutów albo źródło nie jest zmapowane."
+msgstr ""
+
+#. translators: 1: copied count, 2: skipped count
+#: src/Admin/Post/MappingActions.php:313
+#, php-format
+msgid "Skopiowano %1$d mapowań, pominięto %2$d już ustawionych."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:103
+msgid "Nie wskazano oferty."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:108
+msgid "Action Scheduler jest niedostępny — operacja nie została wykonana."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:166
+msgid "Nie zaznaczono żadnej oferty."
+msgstr ""
+
+#. translators: %d: maximum offers
+#: src/Admin/Post/OfferActions.php:177
+#, php-format
+msgid "Atrybuty można edytować naraz w najwyżej %d ofertach. Zaznacz mniej ofert."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:190
+#: src/Admin/Post/OfferActions.php:421
+#: src/Offer/OfferLifecycle.php:268
+msgid "Nieznana operacja."
+msgstr ""
+
+#. translators: %d: number of offers
+#: src/Admin/Post/OfferActions.php:202
+#, php-format
+msgid "Zaktualizowano %d ofertę."
+msgid_plural "Zaktualizowano %d ofert."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Post/OfferActions.php:212
+msgid "Action Scheduler jest niedostępny, więc operacji masowych nie można zakolejkować."
+msgstr ""
+
+#. translators: 1: operation label, 2: number of offers
+#: src/Admin/Post/OfferActions.php:244
+#, php-format
+msgid "Zakolejkowano operację „%1$s” dla %2$d ofert. Postęp zobaczysz odświeżając tę listę."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:276
+msgid "Nieoczekiwany błąd podczas operacji na ofercie."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:399
+msgid "Odświeżono stan oferty z InPost."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:400
+msgid "Nie udało się odświeżyć oferty."
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:494
+msgid "wyślij do InPost"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:495
+msgid "zamknij"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:496
+msgid "wznów"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:497
+msgid "odśwież"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:498
+msgid "oznacz jako robocze"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:499
+msgid "oznacz jako gotowe"
+msgstr ""
+
+#: src/Admin/Post/OfferActions.php:500
+msgid "usuń"
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:93
+#: src/Admin/Screen/OfferFormScreen.php:123
+#: src/Offer/HintApplyService.php:92
+#: src/Offer/OfferCategoryChangeService.php:94
+#: src/Offer/OfferCategoryChangeService.php:205
+#: src/Offer/OfferLifecycle.php:56
+#: src/Offer/OfferLifecycle.php:108
+#: src/Offer/OfferLifecycle.php:163
+#: src/Offer/OfferLifecycle.php:215
+#: src/Offer/SendOfferService.php:70
+msgid "Nie znaleziono oferty."
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:114
+msgid "Nie udało się zapisać wszystkich danych oferty. Nie wysłano jej do InPost. Spróbuj ponownie."
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:126
+msgid "Dane oferty zapisano, ale nie udało się zapisać wyniku walidacji. Nie wysłano jej do InPost."
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:139
+msgid "Ofertę zapisano, ale nie wysłano jej do InPost. Aby ją wysłać, użyj „Zapisz i wyślij do InPost”."
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:141
+msgid "Ofertę zapisano, ale nie wysłano jej do InPost — walidacja nadal blokuje wysyłkę."
+msgstr ""
+
+#. translators: %s: why the offer was not sent
+#: src/Admin/Post/OfferFormActions.php:157
+#, php-format
+msgid "Ofertę zapisano, ale nie wysłano jej do InPost. %s"
+msgstr ""
+
+#. translators: 1: offer id, 2: reason
+#: src/Admin/Post/OfferFormActions.php:201
+#, php-format
+msgid "Oferta #%1$d została w dotychczasowej kategorii: %2$s"
+msgstr ""
+
+#: src/Admin/Post/OfferFormActions.php:236
+msgid "Cena ręczna musi być kwotą większą od zera, np. 49,99. Cena oferty pozostała bez zmian."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:64
+msgid "Nie udało się rozpocząć synchronizacji kategorii — sprawdź konfigurację lub poczekaj na zakończenie bieżącego przebiegu."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:68
+msgid "Synchronizacja kategorii rozpoczęta. Postęp pojawi się poniżej — pierwszy import może potrwać kilka minut."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:86
+msgid "Nie udało się rozpocząć synchronizacji atrybutów — sprawdź konfigurację lub poczekaj na zakończenie bieżącego przebiegu."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:90
+msgid "Synchronizacja atrybutów rozpoczęta. To najdłuższe zadanie — jedno zapytanie na kategorię końcową."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:110
+msgid "Nie znaleziono wskazanego przebiegu."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:116
+msgid "Ten przebieg już się zakończył."
+msgstr ""
+
+#: src/Admin/Post/SyncActions.php:124
+msgid "Anulowano. Bieżąca partia dokończy pracę, kolejna nie wystartuje."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:121
+#: src/Admin/Product/BulkListing.php:571
+msgid "Sugeruj kategorię"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:122
+msgid "Zmapuj tę kategorię"
+msgstr ""
+
+#. translators: %d: number of attribute values InPost already knows for this product
+#: src/Admin/Product/BulkListing.php:124
+#, php-format
+msgid "+ %d wartości atrybutów od InPost"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:125
+msgid "Nie udało się pobrać podpowiedzi."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:143
+msgid "Wystaw na InPost"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:232
+#: src/Admin/Product/BulkListing.php:255
+msgid "Wystaw produkty na InPost"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:233
+msgid "Wystaw produkty"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:260
+msgid "Wybór produktów wygasł. Zaznacz je ponownie na liście produktów."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:262
+#: src/Admin/Product/BulkListing.php:610
+msgid "Wróć do produktów"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:310
+msgid "Nie wybrano produktów do wystawienia."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:321
+msgid "Action Scheduler jest niedostępny — wystaw mniejszą partię produktów albo napraw przetwarzanie w tle."
+msgstr ""
+
+#. translators: 1: created count, 2: skipped count
+#: src/Admin/Product/BulkListing.php:333
+#, php-format
+msgid "Utworzono %1$d ofert roboczych, pominięto %2$d."
+msgstr ""
+
+#. translators: %d: number of products
+#: src/Admin/Product/BulkListing.php:360
+#, php-format
+msgid "Zakolejkowano utworzenie oferty dla %d produktu. Pojawi się na liście ofert za chwilę."
+msgid_plural "Zakolejkowano utworzenie ofert dla %d produktów. Pojawią się na liście ofert za chwilę."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: ready, 2: warning, 3: blocked
+#: src/Admin/Product/BulkListing.php:463
+#, php-format
+msgid "Gotowych: %1$d · z ostrzeżeniami: %2$d · zablokowanych: %3$d"
+msgstr ""
+
+#. translators: %d: number of products shown
+#: src/Admin/Product/BulkListing.php:477
+#, php-format
+msgid "Sprawdzono pierwsze %d produktów z zaznaczenia. Pozostałe wystaw w kolejnej partii."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:487
+msgid "Produkty zablokowane zostaną pominięte — najczęściej brakuje im zmapowanej kategorii InPost."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:501
+msgid "Nie wybrano organizacji InPost — oferty nie będą mogły zostać wysłane."
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:503
+#: src/Admin/Screen/SettingsScreen.php:133
+msgid "Ustawienia"
+msgstr ""
+
+#. translators: %s: organization name or id
+#: src/Admin/Product/BulkListing.php:516
+#, php-format
+msgid "Oferty zostaną utworzone w organizacji: %s"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:532
+#: src/Admin/Table/OfferTable.php:67
+msgid "Produkt"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:533
+#: src/Admin/Screen/CategoryMappingScreen.php:205
+#: src/Admin/Screen/OfferFormScreen.php:313
+#: src/Admin/Table/CategoryMappingTable.php:61
+#: src/Offer/OfferValidator.php:213
+msgid "Kategoria InPost"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:534
+#: src/Admin/Screen/AttributeMappingScreen.php:186
+#: src/Admin/Table/CategoryMappingTable.php:65
+#: src/Admin/Table/OfferTable.php:74
+msgid "Stan"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:535
+msgid "Uwagi"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:552
+msgid "gotowy"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:553
+msgid "ostrzeżenia"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:554
+msgid "zablokowany"
+msgstr ""
+
+#. translators: %d: number of products
+#: src/Admin/Product/BulkListing.php:628
+#, php-format
+msgid "Utwórz ofertę roboczą dla %d produktu"
+msgid_plural "Utwórz oferty robocze dla %d produktów"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Product/BulkListing.php:644
+#: src/Admin/Screen/CategoryMappingScreen.php:262
+msgid "Anuluj"
+msgstr ""
+
+#: src/Admin/Product/BulkListing.php:648
+msgid "Oferty powstaną jako robocze — nic nie zostanie wysłane do InPost, dopóki nie oznaczysz ich jako gotowe."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:89
+msgid "Mapowanie atrybutów InPost"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:90
+msgid "Mapowanie atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:106
+msgid "InPost — mapowanie atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:154
+msgid "Dobre mapowanie oznacza mniej pracy ręcznej przy każdej ofercie. Atrybuty wymagane bez mapowania blokują publikację."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:163
+msgid "szukaj kategorii…"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:168
+msgid "tylko z brakującymi wymaganymi"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:170
+#: src/Admin/Screen/OrdersScreen.php:114
+#: src/Admin/Table/EventTable.php:251
+#: src/Admin/Table/OfferTable.php:343
+msgid "Filtruj"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:174
+msgid "Brak kategorii z atrybutami. Uruchom synchronizację atrybutów na stronie statusu."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:182
+msgid "Kategoria"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:183
+#: src/Admin/Table/CategoryMappingTable.php:154
+msgid "Atrybuty"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:184
+msgid "Wymagane"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:185
+msgid "Zmapowane"
+msgstr ""
+
+#. translators: %d: number of unmapped required attributes
+#: src/Admin/Screen/AttributeMappingScreen.php:218
+#, php-format
+msgid "brakuje %d"
+msgid_plural "brakuje %d"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:226
+msgid "komplet"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:251
+msgid "wróć do listy kategorii"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:256
+msgid "Nie znaleziono tej kategorii InPost."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:268
+msgid "Ta kategoria nie ma atrybutów do zmapowania."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:283
+#: src/Admin/Screen/BulkAttributeScreen.php:214
+msgid "Atrybut InPost"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:284
+#: src/Admin/Screen/StatusScreen.php:254
+msgid "Typ"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:285
+msgid "Wymagany"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:286
+msgid "Pole produktu WooCommerce"
+msgstr ""
+
+#. translators: 1: sample of allowed values, 2: total number of options
+#: src/Admin/Screen/AttributeMappingScreen.php:313
+#, php-format
+msgid "Wartości słownikowe: %1$s… (%2$d opcji)"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:333
+#: src/Orders/OrderInvoiceDetails.php:109
+msgid "tak"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:336
+#: src/Orders/OrderInvoiceDetails.php:108
+msgid "nie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:350
+#: src/Mapping/ShopAttributeProvider.php:120
+msgid "— nie zmapowano —"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:380
+#: src/Admin/Screen/SettingsScreen.php:281
+msgid "Wpisane ręcznie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:392
+msgid "Zapisz mapowanie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:415
+#: src/Admin/Screen/AttributeMappingScreen.php:434
+msgid "Mapuj wartości na słownik"
+msgstr ""
+
+#. translators: 1: values with an option, 2: values in the shop
+#: src/Admin/Screen/AttributeMappingScreen.php:439
+#, php-format
+msgid "%1$d/%2$d dopasowanych"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:466
+msgid "wróć do mapowania atrybutów kategorii"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:469
+msgid "Ten atrybut nie ma słownika InPost w tej kategorii."
+msgstr ""
+
+#. translators: %s: attribute name
+#: src/Admin/Screen/AttributeMappingScreen.php:517
+#, php-format
+msgid "Wartości słownikowe: %s"
+msgstr ""
+
+#. translators: 1: shop field, 2: values with an option, 3: values
+#: src/Admin/Screen/AttributeMappingScreen.php:524
+#, php-format
+msgid "Wartości z pola „%1$s”: %2$d z %3$d ma odpowiednik w słowniku InPost. Wartość bez odpowiednika nie jest wysyłana, a dla atrybutu wymaganego blokuje ofertę. Mapowanie dotyczy tego atrybutu we wszystkich kategoriach."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:533
+msgid "To pole produktu ma inną wartość w każdym produkcie, więc nie da się wypisać jego wartości. Wpisz wartości do zmapowania w pustych wierszach."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:535
+msgid "Pokazano pierwsze 500 wartości. Pozostałe wpisz w pustych wierszach."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:552
+msgid "Pokaż wszystkie wartości"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:552
+msgid "Pokaż tylko niedopasowane"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:564
+msgid "Wartość w sklepie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:564
+msgid "Dopasowanie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:564
+msgid "Opcja słownika InPost"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:575
+msgid "ustawione ręcznie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:577
+msgid "automatycznie"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:579
+msgid "brak odpowiednika"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:601
+msgid "inna wartość ze sklepu"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:610
+msgid "„— automatycznie —” zostawia dopasowanie po nazwie (bez wielkości liter i polskich znaków); wybór opcji ustawia mapowanie ręczne."
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:612
+msgid "Zapisz mapowanie wartości"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:625
+msgid "— automatycznie —"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:667
+msgid "Skopiuj mapowanie z innej kategorii"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:669
+msgid "Kopiowane są atrybuty wspólne dla obu kategorii: ten sam atrybut InPost albo atrybut o tej samej nazwie i typie."
+msgstr ""
+
+#. translators: %d: number of mapped attributes
+#: src/Admin/Screen/AttributeMappingScreen.php:686
+#, php-format
+msgid "%d zmapowany"
+msgid_plural "%d zmapowanych"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:696
+msgid "nadpisz istniejące"
+msgstr ""
+
+#: src/Admin/Screen/AttributeMappingScreen.php:699
+msgid "Skopiuj"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:61
+msgid "Edycja atrybutów ofert"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:62
+msgid "Edycja atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:144
+msgid "Edycja atrybutów zaznaczonych ofert"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:145
+#: src/Admin/Screen/OfferFormScreen.php:138
+msgid "wróć do listy ofert"
+msgstr ""
+
+#. translators: 1: offers, 2: maximum offers, 3: maximum attributes
+#: src/Admin/Screen/BulkAttributeScreen.php:171
+#, php-format
+msgid "Zaznaczone oferty: %1$d (maks. %2$d). Wybierz do %3$d atrybutów i operację dla każdego. Atrybut o tej samej nazwie w kilku kategoriach jest edytowany we wszystkich."
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:180
+msgid "Zaznaczone oferty nie mają kategorii z atrybutami."
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:204
+msgid "Ustaw wartość"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:205
+msgid "Wyczyść"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:206
+msgid "Przywróć z produktu"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:207
+msgid "Zmapuj na pole WooCommerce"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:214
+msgid "Operacja"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:214
+msgid "Wartość / pole WooCommerce"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:239
+msgid "wymagany"
+msgstr ""
+
+#. translators: 1: type, 2: categories, 3: offers, 4: mapped shop field
+#: src/Admin/Screen/BulkAttributeScreen.php:243
+#, php-format
+msgid "%1$s · kategorie: %2$d · oferty: %3$d · pole: %4$s"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:247
+msgid "różne"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:247
+#: src/Admin/Table/CategoryMappingTable.php:190
+msgid "brak"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:266
+msgid "Podgląd zmian"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:285
+#: src/Admin/Screen/BulkAttributeScreen.php:305
+#: src/Admin/Screen/OrdersScreen.php:129
+msgid "Wartość"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:289
+msgid "— wybierz —"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:316
+msgid "Pole WooCommerce (dla mapowania)"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:317
+msgid "— pole WooCommerce (dla mapowania) —"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:340
+msgid "Podgląd"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:343
+msgid "Zaznacz co najmniej jeden atrybut i podaj wartość (dla „Ustaw wartość”) albo pole (dla mapowania)."
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:349
+msgid "Zmiany mapowania kategorii (dotyczą też innych i przyszłych ofert)"
+msgstr ""
+
+#. translators: 1: category name, 2: attribute, 3: old field, 4: new field
+#: src/Admin/Screen/BulkAttributeScreen.php:357
+#, php-format
+msgid "%1$s · %2$s: %3$s → %4$s"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:371
+msgid "zmiana"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:372
+msgid "bez zmian"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:373
+msgid "pominięta"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:377
+#: src/Admin/Screen/OfferFormScreen.php:96
+#: src/Admin/Table/EventTable.php:60
+msgid "Oferta"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:377
+msgid "Atrybut"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:377
+msgid "Teraz"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:377
+msgid "Po zmianie"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:377
+msgid "Wynik"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:410
+msgid "Zastosować zmiany do zaznaczonych ofert?"
+msgstr ""
+
+#. translators: %d: changes
+#: src/Admin/Screen/BulkAttributeScreen.php:414
+#, php-format
+msgid "Zastosuj (%d zmian)"
+msgstr ""
+
+#: src/Admin/Screen/BulkAttributeScreen.php:418
+msgid "Podgląd nie zawiera żadnej zmiany."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:71
+msgid "Mapowanie kategorii InPost"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:72
+msgid "Mapowanie kategorii"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:108
+msgid "Brak wyników."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:109
+msgid "Pokazano pierwsze 50 wyników — uściślij zapytanie."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:110
+msgid "Wczytuję…"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:111
+msgid "Nie udało się pobrać danych."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:112
+msgid "Wybrano:"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:113
+msgid "Tylko kategorie końcowe można mapować."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:114
+msgid "Znaleziono wyniki wyszukiwania."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:127
+msgid "InPost — mapowanie kategorii"
+msgstr ""
+
+#. translators: %d: number of processed categories
+#: src/Admin/Screen/CategoryMappingScreen.php:137
+#, php-format
+msgid "Synchronizacja atrybutów trwa. Liczba przetworzonych kategorii: %d. Nie uruchamiaj kolejnej synchronizacji — postęp jest widoczny na bieżąco."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:155
+msgid "Przejdź do statusu i uruchom synchronizację"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:156
+msgid "Zobacz postęp synchronizacji"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:169
+msgid "Oferta bez przypisanej kategorii InPost zostanie odrzucona. Mapowania dodasz w formularzu powyżej; mapować można wyłącznie kategorie końcowe — te bez podkategorii."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:192
+msgid "Edytuj powiązanie"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:193
+msgid "Nowe powiązanie"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:220
+msgid "nie wybrano"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:225
+msgid "szukaj kategorii końcowej…"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:232
+msgid "Przeglądaj drzewo"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:241
+#: src/Admin/Table/CategoryMappingTable.php:63
+msgid "Kategorie sklepu"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:246
+msgid "Możesz wskazać wiele kategorii sklepu. Produkt trafi do tej kategorii InPost, jeśli należy do którejkolwiek z nich."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:254
+msgid "Zapisz powiązanie"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:255
+msgid "Dodaj powiązanie"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:289
+msgid "Sklep nie ma jeszcze kategorii produktów."
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:338
+msgid "Istniejące powiązania"
+msgstr ""
+
+#: src/Admin/Screen/CategoryMappingScreen.php:342
+#: src/Admin/Screen/OfferFormScreen.php:921
+msgid "Szukaj"
+msgstr ""
+
+#: src/Admin/Screen/EventsScreen.php:57
+#: src/Admin/Screen/EventsScreen.php:77
+msgid "Zdarzenia InPost"
+msgstr ""
+
+#: src/Admin/Screen/EventsScreen.php:58
+msgid "Zdarzenia"
+msgstr ""
+
+#: src/Admin/Screen/EventsScreen.php:79
+msgid "Surowe zdarzenia pobrane z InPost dla ofert i zamówień — pomagają ustalić, dlaczego oferta została odrzucona lub zamówienie zmieniło status."
+msgstr ""
+
+#: src/Admin/Screen/EventsScreen.php:107
+#: src/Admin/Screen/OffersScreen.php:65
+#: src/Admin/Screen/SettingsScreen.php:474
+msgid "Oferty"
+msgstr ""
+
+#: src/Admin/Screen/EventsScreen.php:108
+#: src/Admin/Screen/OrdersScreen.php:50
+#: src/Admin/Screen/SettingsScreen.php:650
+msgid "Zamówienia"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:95
+#: src/Admin/Screen/OfferFormScreen.php:122
+#: src/Admin/Screen/OfferFormScreen.php:133
+msgid "Oferta InPost"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:125
+msgid "Wróć do listy ofert"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:159
+msgid "Zapisz"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:164
+msgid "Zapisz i wyślij do InPost"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:191
+#: src/Admin/Table/OfferTable.php:392
+msgid "robocza"
+msgstr ""
+
+#. translators: %s: command status
+#: src/Admin/Screen/OfferFormScreen.php:203
+#, php-format
+msgid "komenda: %s"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:215
+msgid "ID oferty w InPost:"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:222
+msgid "Produkt:"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:229
+msgid "Powiązany produkt nie istnieje. Oferta nie może zostać wysłana, dopóki nie zostanie powiązana z istniejącym produktem."
+msgstr ""
+
+#. translators: %s: message returned by InPost
+#: src/Admin/Screen/OfferFormScreen.php:259
+#, php-format
+msgid "InPost: %s"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:270
+msgid "Blokuje wysyłkę"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:271
+msgid "Ostrzeżenia"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:289
+msgid "Oferta przechodzi walidację wstępną."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:300
+msgid "Ustawienia oferty"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:318
+msgid "Produkt nie ma zmapowanej kategorii InPost."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:320
+msgid "Zmapuj kategorie"
+msgstr ""
+
+#. translators: 1: InPost category name, 2: shop category name
+#: src/Admin/Screen/OfferFormScreen.php:339
+#, php-format
+msgid "%1$s (przez „%2$s”)"
+msgstr ""
+
+#. translators: %s: category name
+#: src/Admin/Screen/OfferFormScreen.php:359
+#, php-format
+msgid "%s — mapowanie usunięte"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:369
+msgid "Dostępne są kategorie wynikające z mapowania kategorii sklepu tego produktu."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:381
+msgid "Wersja robocza"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:383
+msgid "Nie wysyłaj tej oferty automatycznie"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:384
+msgid "Synchronizacja pomija oferty robocze. „Zapisz i wyślij do InPost” oraz akcja „Wyślij” na liście ofert zdejmują to oznaczenie i wysyłają ofertę, jeśli walidacja na to pozwala."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:387
+msgid "Czas wysyłki (dni)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:401
+msgid "Dane produktu"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:402
+msgid "Wartości pobrane z produktu WooCommerce. Zmiany tutaj dotyczą wyłącznie oferty i zostaną nadpisane przy kolejnym odświeżeniu z produktu."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:405
+#: src/Admin/Screen/OfferFormScreen.php:732
+#: src/Admin/Screen/OfferFormScreen.php:918
+#: src/Config/Settings.php:687
+#: src/Mapping/ShopAttributeProvider.php:320
+#: src/Offer/OfferValidator.php:210
+#: src/Offer/OfferValidator.php:276
+msgid "Nazwa"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:406
+#: src/Config/Settings.php:689
+#: src/Offer/OfferValidator.php:212
+#: src/Offer/OfferValidator.php:278
+msgid "Marka"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:407
+#: src/Config/Settings.php:690
+msgid "Model"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:408
+#: src/Config/Settings.php:691
+msgid "Super model"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:409
+#: src/Config/Settings.php:692
+#: src/Mapping/ShopAttributeProvider.php:321
+msgid "SKU"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:413
+#: src/Config/Settings.php:693
+#: src/Offer/OfferValidator.php:211
+msgid "EAN"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:416
+msgid "Publikacja bez poprawnego EAN nie jest możliwa. Sprawdzana jest cyfra kontrolna."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:421
+#: src/Config/Settings.php:694
+msgid "Numer producenta"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:425
+#: src/Config/Settings.php:688
+#: src/Mapping/ShopAttributeProvider.php:323
+#: src/Offer/OfferValidator.php:214
+#: src/Offer/OfferValidator.php:277
+msgid "Opis"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:428
+msgid "Wymiary"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:433
+msgid "szerokość (mm)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:434
+msgid "wysokość (mm)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:435
+msgid "długość (mm)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:436
+msgid "waga (g)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:449
+msgid "Opcjonalne, ale zalecane — niektóre kategorie InPost mogą odrzucić ofertę bez nich. Milimetry i gramy — przeliczone z jednostek sklepu."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:465
+msgid "Stawka VAT"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:467
+msgid "Ustalana z klasy podatkowej produktu albo z domyślnej stawki w Ustawieniach."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:472
+#: src/Mapping/ShopAttributeProvider.php:330
+#: src/Offer/OfferValidator.php:220
+msgid "Stan magazynowy"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:474
+msgid "Pobierany z produktu i aktualizowany automatycznie."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:527
+msgid "Atrybuty kategorii"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:528
+msgid "Wypełnione automatycznie z mapowania atrybutów. Uzupełnij pozostałe — atrybuty wymagane blokują publikację."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:559
+msgid "— nie wybrano —"
+msgstr ""
+
+#. translators: %s: value(s) of the offer or product that match no dictionary option
+#: src/Admin/Screen/OfferFormScreen.php:598
+#, php-format
+msgid "Wartość „%s” nie występuje w słowniku InPost dla tego atrybutu i nie zostanie wysłana. Wybierz opcję z listy albo zmapuj tę wartość w Mapowaniu atrybutów."
+msgstr ""
+
+#. translators: %s: mapped shop field, e.g. "Zapach (pa_zapach)"
+#: src/Admin/Screen/OfferFormScreen.php:630
+#, php-format
+msgid "Wartość pobrana z produktu (%s) i aktualizowana po jego zmianie. Zmień ją tutaj, aby ustawić wartość na stałe."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:640
+msgid "Ten atrybut nie jest zmapowany na żadne pole produktu."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:642
+msgid "Zmapuj"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:658
+msgid "Polityki posprzedażowe"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:660
+msgid "Zwroty"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:661
+msgid "Reklamacje"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:679
+msgid "Instrukcje / Manuals"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:680
+msgid "Dodaj maksymalnie 20 instrukcji. Tytuł ma od 5 do 500 znaków (lokalnie zapisywany jest do 255), a adres musi mieć od 9 do 2048 znaków i zaczynać się od http:// lub https://."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:685
+msgid "Instrukcje"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:692
+msgid "Dodaj instrukcję"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:693
+msgid "Puste wiersze są pomijane. Kolejność wierszy zostanie zachowana."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:710
+msgid "Tytuł:"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:713
+msgid "URL:"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:716
+#: src/Admin/Table/OfferTable.php:455
+msgid "Usuń"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:728
+msgid "Producent"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:733
+#: src/Admin/Screen/SettingsScreen.php:594
+msgid "Ulica"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:734
+#: src/Admin/Screen/SettingsScreen.php:598
+msgid "Numer budynku"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:735
+#: src/Admin/Screen/SettingsScreen.php:602
+msgid "Numer lokalu"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:736
+#: src/Admin/Screen/SettingsScreen.php:606
+msgid "Kod pocztowy"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:737
+#: src/Admin/Screen/SettingsScreen.php:610
+msgid "Miasto"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:738
+#: src/Admin/Screen/SettingsScreen.php:614
+msgid "Kod kraju"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:739
+#: src/Admin/Screen/OrdersScreen.php:127
+msgid "E-mail"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:740
+msgid "Telefon"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:741
+msgid "Strona"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:745
+#: src/Admin/Screen/SettingsScreen.php:625
+msgid "Format międzynarodowy, np. +48123456789."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:746
+msgid "Dwuliterowy kod ISO, np. PL."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:765
+msgid "GPSR"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:766
+msgid "Wymagane przez rozporządzenie o bezpieczeństwie produktów, o ile produkt nie jest z niego wyłączony."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:771
+msgid "Wyłączony z GPSR"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:773
+msgid "Produkt nie wymaga danych GPSR"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:774
+msgid "Dotyczy produktów wprowadzonych do obrotu przed 13.12.2024. Zaznaczenie pomija walidację danych producenta."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:779
+#: src/Admin/Screen/SettingsScreen.php:636
+msgid "Oznaczenie CE"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:781
+msgid "Produkt posiada oznaczenie CE"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:784
+msgid "Numer partii"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:785
+#: src/Admin/Screen/SettingsScreen.php:632
+msgid "Informacje o bezpieczeństwie"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:803
+#: src/Offer/OfferValidator.php:223
+msgid "Zdjęcia"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:804
+msgid "Pobierane z galerii produktu. InPost sam ściąga pliki, więc adresy muszą działać po HTTPS i być dostępne z internetu."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:807
+#: src/Admin/Table/OfferTable.php:154
+msgid "Do wysłania"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:810
+msgid "Brak zdjęć, które można wysłać."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:866
+#: src/Admin/Screen/OfferFormScreen.php:875
+msgid "Zmień kategorię…"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:881
+msgid "Szukaj wśród wszystkich kategorii końcowych InPost"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:882
+msgid "np. koszulki"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:889
+msgid "Zastosuj też do pozostałych wariantów tego produktu"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:890
+msgid "Powiąż kategorię sklepu produktu z nową kategorią InPost (dotyczy też innych i przyszłych ofert z tej kategorii sklepu)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:907
+msgid "Katalog InPost"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:910
+msgid "Uzupełnij z katalogu InPost"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:915
+msgid "Szukaj po"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:920
+msgid "EAN albo nazwa produktu"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:927
+msgid "Nadpisz istniejące wartości (także kategorię, atrybuty i pola ustawione ręcznie)"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:928
+msgid "Uzupełnij ofertę"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:930
+msgid "Bez „Nadpisz” uzupełniane są tylko puste pola: marka, model, numer producenta, wymiary i atrybuty, których oferta nie ma ani z produktu, ani ustawionych ręcznie. Niezapisane zmiany w formularzu zostaną utracone — zapisz ofertę przed uzupełnieniem."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:949
+msgid "Cena InPost"
+msgstr ""
+
+#. translators: %s: automatic InPost price
+#: src/Admin/Screen/OfferFormScreen.php:959
+#, php-format
+msgid "Automatyczna: %s"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:968
+msgid "Ręczna (brutto):"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:970
+msgid "Cena ręczna brutto"
+msgstr ""
+
+#. translators: %s: price stored for InPost
+#: src/Admin/Screen/OfferFormScreen.php:978
+#, php-format
+msgid "Aktualna cena oferty: %s"
+msgstr ""
+
+#. translators: %s: shop price
+#: src/Admin/Screen/OfferFormScreen.php:986
+#, php-format
+msgid "Cena w sklepie: %s"
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:992
+msgid "Cena ręczna jest wysyłana bez zmian: nie zmieniają jej zmiany ceny w sklepie ani ustawienia cen."
+msgstr ""
+
+#: src/Admin/Screen/OfferFormScreen.php:993
+msgid "Cena automatyczna to cena produktu ze zmianą % i zaokrągleniem z Ustawień (zakładka Oferty, Ceny InPost)."
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:64
+#: src/Admin/Screen/OffersScreen.php:103
+msgid "Oferty InPost"
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:108
+msgid "Dodaj z listy produktów"
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:133
+msgid "Szukaj ofert"
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:153
+msgid "Integracja nie jest jeszcze skonfigurowana — wysyłka ofert będzie odrzucana."
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:155
+msgid "Przejdź do ustawień"
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:161
+msgid "Action Scheduler jest niedostępny — operacje masowe i wysyłka w tle nie będą działać."
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:173
+msgid "W kolejce są operacje na ofertach — statusy zaktualizują się po ich wykonaniu."
+msgstr ""
+
+#: src/Admin/Screen/OffersScreen.php:175
+msgid "Zobacz status kolejki"
+msgstr ""
+
+#. translators: 1: operation label, 2: number of offers that succeeded, 3: total number of offers
+#: src/Admin/Screen/OffersScreen.php:196
+#, php-format
+msgid "Zakończono operację „%1$s”: %2$d z %3$d ofert powiodło się."
+msgstr ""
+
+#. translators: 1: InPost offer id, 2: failure reason
+#: src/Admin/Screen/OffersScreen.php:213
+#, php-format
+msgid "Oferta #%1$d: %2$s"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:49
+#: src/Admin/Screen/OrdersScreen.php:90
+msgid "Zamówienia InPost"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:93
+#, php-format
+msgid "Wszystkie: %1$s · Oczekujące: %2$s · Zaimportowane do WooCommerce: %3$s · Błędy importu: %4$s"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:104
+msgid "Filtruj według statusu"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:105
+#: src/Admin/Table/OfferTable.php:330
+msgid "Wszystkie statusy"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:116
+#: src/Admin/Screen/OrdersScreen.php:118
+msgid "Szukaj zamówień"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:124
+msgid "ID InPost"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:125
+#: src/Admin/Screen/StatusScreen.php:59
+#: src/Admin/Screen/StatusScreen.php:255
+#: src/Admin/Table/OfferTable.php:69
+msgid "Status"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:126
+msgid "Kupujący"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:128
+msgid "Pozycje"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:130
+msgid "Utworzono"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:138
+msgid "Nie znaleziono zamówień."
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:173
+msgid "Dane kupującego pojawią się po opłaceniu zamówienia."
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:174
+msgid "InPost przekazuje dane kupującego dopiero po opłaceniu i akceptacji zamówienia."
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:229
+#, php-format
+msgid "%s zamówienie"
+msgid_plural "%s zamówień"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Screen/OrdersScreen.php:231
+msgid "Poprzednia"
+msgstr ""
+
+#: src/Admin/Screen/OrdersScreen.php:235
+msgid "Następna"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:132
+msgid "Ustawienia InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:151
+msgid "InPost — ustawienia"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:160
+msgid "Zapisz ustawienia"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:189
+msgid "•••••••• (zapisany — pozostaw puste, aby nie zmieniać)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:190
+msgid "wklej Client Secret"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:252
+msgid "— użyj wartości z WooCommerce —"
+msgstr ""
+
+#. translators: %s: offer field label
+#: src/Admin/Screen/SettingsScreen.php:378
+#, php-format
+msgid "Pominięto mapowanie pola „%s” — wskazane źródło danych nie istnieje."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:407
+msgid "Połączenie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:408
+msgid "Dane dostępowe otrzymane od InPost. Sekret jest przechowywany w postaci zaszyfrowanej."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:411
+msgid "Client ID"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:415
+msgid "Client Secret"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:419
+msgid "Sandbox InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:421
+msgid "Łącz ze środowiskiem testowym (stage) zamiast domyślnego"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:422
+msgid "Oba zestawy adresów poniżej są zapisane niezależnie — ten przełącznik tylko wybiera, który jest aktualnie używany. Aktywne środowisko widać też na ekranie Statusu."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:425
+msgid "Adres API"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:427
+msgid "Używany, gdy przełącznik sandbox powyżej jest wyłączony. Końcowy ukośnik jest usuwany automatycznie."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:430
+msgid "Adres usługi autoryzacji"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:432
+msgid "Pełny adres endpointu <code>/oauth2/authorize</code>. Adres tokenu jest z niego wyprowadzany."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:435
+msgid "Adres API — sandbox"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:437
+msgid "Używany, gdy przełącznik sandbox powyżej jest włączony."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:440
+msgid "Adres usługi autoryzacji — sandbox"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:442
+msgid "Pełny adres endpointu <code>/oauth2/authorize</code> dla środowiska testowego (stage)."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:445
+msgid "Endpoint organizacji (opcjonalnie)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:447
+msgid "Pozostaw puste, aby wyprowadzić z adresu API. Zasób organizacji leży w katalogu głównym hosta, nie pod <code>/inpsa/v1</code>."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:450
+#: src/Support/Health.php:298
+#: src/Support/Health.php:331
+msgid "Organizacja"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:456
+msgid "Język ofert"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:461
+msgid "API InPost przyjmuje obecnie wyłącznie język polski."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:465
+#: src/Support/Health.php:354
+msgid "Tryb testowy"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:467
+msgid "Wysyłaj nagłówek X-Mock-Bypass (usługa mock InPost)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:468
+msgid "Pozwala przejść pełny przepływ bez operowania na prawdziwych danych."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:478
+msgid "Automatyczna synchronizacja"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:480
+msgid "Oznaczaj oferty do wysłania po zmianie produktu"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:481
+msgid "Wyłącz, jeśli chcesz sterować wysyłką wyłącznie z listy ofert lub przez WP-CLI."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:484
+msgid "Podpowiedzi z katalogu InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:486
+msgid "Uzupełniaj kategorię i atrybuty na podstawie EAN"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:487
+msgid "Przy tworzeniu ofert roboczych z listy produktów: uzupełnia puste pola (marka, model, atrybuty) z katalogu InPost i mapuje niezmapowaną kategorię sklepu na kategorię z katalogu. Przycisk „Uzupełnij z katalogu InPost” w formularzu oferty działa niezależnie od tego ustawienia."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:490
+msgid "Atrybuty podpowiedzi po nazwie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:492
+msgid "Dopasowuj atrybuty z katalogu InPost po nazwie, gdy identyfikator atrybutu nie pasuje do kategorii oferty"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:493
+msgid "Katalog InPost zwraca atrybuty pod identyfikatorami, które często różnią się od identyfikatorów atrybutów kategorii (ten sam „Kolor” istnieje w każdej kategorii pod innym ID). Dopasowanie po znormalizowanej nazwie pozwala je skopiować."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:496
+msgid "Czas pamiętania podpowiedzi (s)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:500
+msgid "Jak długo odpowiedzi katalogu InPost (także „nie znaleziono”) są pamiętane, zanim zapytanie o ten sam EAN lub nazwę trafi znowu do API. 0 wyłącza pamięć. Domyślnie 86400 (24 h)."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:503
+msgid "Podpowiedzi po nazwie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:505
+msgid "Szukaj podpowiedzi w katalogu InPost po nazwie produktu, gdy produkt nie ma EAN"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:508
+msgid "Dopuść ofertę bez EAN"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:510
+msgid "Traktuj brak EAN jako ostrzeżenie, gdy podano markę i numer producenta"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:511
+msgid "Domyślnie wyłączone: publikacja bez EAN jest blokowana."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:514
+msgid "Alternatywny adres bazowy zdjęć"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:516
+msgid "Użyj, gdy sklep działa za reverse proxy i WordPress generuje adresy zdjęć bez HTTPS. InPost odrzuca zdjęcia linkowane bez HTTPS."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:519
+msgid "Test: nadpisanie adresu zdjęć"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:521
+msgid "<strong>Tylko do testów — wszystkie oferty zostaną wysłane z jednym zdjęciem zastępczym.</strong> Podaj publiczny adres https:// zdjęcia; w produkcji zostaw puste."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:524
+msgid "Sprawdzaj dostępność zdjęć"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:526
+msgid "Wykonuj zapytanie HEAD przed wysłaniem oferty"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:529
+msgid "Domyślny czas wysyłki (dni)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:535
+msgid "Domyślna stawka VAT"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:537
+msgid "Wysyłana do InPost jako taxRateInfo, np. „23%”, gdy stawki nie da się ustalić z klasy podatkowej produktu (podatki WooCommerce wyłączone albo brak stawki dla kraju sklepu)."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:540
+msgid "Domyślna polityka zwrotów"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:544
+msgid "Domyślna polityka reklamacji"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:551
+msgid "Ceny InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:552
+msgid "Cena oferty w InPost liczona z ceny produktu. Domyślnie (cena aktywna, 0%, bez zaokrąglenia) jest równa cenie w sklepie. Po zmianie wszystkie oferty z ceną automatyczną są przeliczane, a do InPost trafiają tylko te, których cena się zmieniła. Oferty z ceną ręczną się nie zmieniają."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:555
+msgid "Cena bazowa"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:558
+msgid "Cena aktywna (z promocją, jeśli trwa)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:559
+msgid "Cena regularna (bez promocji)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:563
+msgid "Zmiana ceny (%)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:565
+msgid "Np. 5 = o 5% drożej niż w sklepie, -5 = o 5% taniej. Od -90 do 500."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:568
+msgid "Zaokrąglenie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:571
+msgid "Bez zaokrąglenia"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:572
+msgid "Do ,99 (np. 110,00 → 109,99; 104,50 → 104,99)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:573
+msgid "Do pełnych złotych"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:580
+msgid "Mapowanie pól produktu"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:581
+msgid "Skąd brać wartość każdego pola oferty. Pozostaw puste, aby użyć odpowiednika z WooCommerce. Mapowanie per kategoria (atrybuty) ustawia się osobno."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:586
+msgid "Producent i GPSR"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:587
+msgid "Wartości domyślne dla nowych ofert. Wymagane przez rozporządzenie GPSR, o ile produkt nie jest z niego wyłączony."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:590
+msgid "Nazwa producenta"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:616
+msgid "Dwuliterowy kod ISO 3166-1, np. PL."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:619
+#: src/Offer/OfferValidator.php:221
+msgid "E-mail producenta"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:623
+#: src/Offer/OfferValidator.php:222
+msgid "Telefon producenta"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:628
+msgid "Strona producenta"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:638
+msgid "Produkty domyślnie posiadają oznaczenie CE"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:641
+msgid "Wyłączenie z GPSR"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:643
+msgid "Produkty domyślnie nie wymagają danych GPSR"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:644
+msgid "Dotyczy produktów wprowadzonych do obrotu przed 13.12.2024."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:654
+msgid "Klienci"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:657
+msgid "Podłącz istniejące konto, w przeciwnym razie zamówienie gościa"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:658
+msgid "Zawsze zamówienie gościa"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:659
+msgid "Twórz konta klientów"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:661
+msgid "Domyślnie nie tworzymy kont: kupujący z marketplace nigdy nie rejestrował się w sklepie."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:664
+msgid "Podatki"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:667
+msgid "Bez wyliczania podatku (kwota z marketplace jest nadrzędna)"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:668
+msgid "Wylicz według stawek sklepu"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:670
+msgid "InPost nie przekazuje rozbicia podatkowego. Włącz stawki sklepu tylko jeśli klasy podatkowe produktów odpowiadają temu, co naliczył marketplace."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:673
+msgid "Stany magazynowe"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:675
+msgid "Zmniejszaj stan magazynowy przy imporcie zamówienia"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:681
+msgid "E-maile transakcyjne"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:682
+msgid "Dotyczy wyłącznie zamówień pochodzących z InPost — zwykłe zamówienia sklepu działają standardowo. E-maile do administratora pozostają domyślnie włączone, bo o sprzedaży trzeba wiedzieć."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:685
+msgid "Blokowanie e-maili"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:687
+msgid "Blokuj wybrane e-maile dla zamówień z InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:690
+msgid "Blokowane wiadomości"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:695
+msgid "Logowanie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:697
+msgid "Zapisuj w logu każdą zablokowaną wiadomość"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:703
+msgid "Harmonogramy"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:704
+msgid "Zadania działają na Action Scheduler. Wymagany jest sprawnie działający cron — bez niego zadania pozostaną w kolejce."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:709
+msgid "Diagnostyka"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:713
+msgid "Rozszerzone logowanie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:715
+msgid "Zapisuj treść zapytań i odpowiedzi API"
+msgstr ""
+
+#. translators: %s: link to the WooCommerce logs screen
+#: src/Admin/Screen/SettingsScreen.php:718
+#, php-format
+msgid "Ostrzeżenia i błędy są logowane zawsze. Logi: %s."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:720
+msgid "WooCommerce → Status → Logi"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:768
+msgid "Synchronizacja kategorii i atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:769
+msgid "Synchronizacja zdarzeń"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:770
+msgid "Synchronizacja zamówień"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:771
+msgid "Wysyłka zmienionych ofert"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:772
+msgid "Sprawdzanie statusu komend"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:773
+msgid "Odświeżanie najstarszych ofert"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:774
+msgid "Porządkowanie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:784
+msgid "Godzina uruchamiania zadań dobowych"
+msgstr ""
+
+#. translators: %s: site timezone, e.g. Europe/Warsaw
+#: src/Admin/Screen/SettingsScreen.php:789
+#, php-format
+msgid "Zadania ustawione na „raz na dobę” startują codziennie o tej godzinie, w strefie czasowej witryny (%s). Pozostałe częstotliwości liczą się od poprzedniego uruchomienia."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:801
+msgid "Włączone"
+msgstr ""
+
+#. translators: %s: job name
+#: src/Admin/Screen/SettingsScreen.php:806
+#, php-format
+msgid "%s — częstotliwość"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:814
+msgid "Ofert w jednej partii wysyłki"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:815
+msgid "Zmienionych ofert na przebieg"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:816
+msgid "Kategorii rozwijanych w jednej partii"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:817
+msgid "Kategorii na partię synchronizacji atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:818
+msgid "Zdarzeń na stronę"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:819
+msgid "Stron zdarzeń na przebieg"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:820
+msgid "Zamówień na stronę"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:821
+msgid "Stron zamówień na przebieg"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:881
+msgid "Najpierw połącz się z InPost, aby pobrać listę organizacji."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:892
+msgid "Odśwież listę organizacji"
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "5 minutes"
+#: src/Admin/Screen/SettingsScreen.php:897
+#, php-format
+msgid "ostatnie odświeżenie: %s temu"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:924
+msgid "Stan połączenia"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:929
+msgid "Połączono"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:929
+msgid "Brak połączenia"
+msgstr ""
+
+#. translators: %d: seconds until the access token expires
+#: src/Admin/Screen/SettingsScreen.php:939
+#, php-format
+msgid "Token dostępu wygasa za %d s (odświeżany automatycznie)."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:952
+msgid "Połącz ponownie"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:957
+msgid "Rozłączyć integrację? Tokeny zostaną usunięte lokalnie."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:958
+msgid "Rozłącz"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:964
+msgid "Połącz z InPost"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:980
+msgid "Adres przekierowania do zgłoszenia w InPost:"
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:983
+msgid "Rozłączenie usuwa tokeny lokalnie — InPost nie udostępnia endpointu unieważniania autoryzacji."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:995
+msgid "SDK InPost nie jest zainstalowane. Uruchom <code>composer install</code> i <code>composer build</code> w katalogu wtyczki."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:999
+msgid "Action Scheduler jest niedostępny — zadania w tle nie będą działać."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1004
+msgid "Sklep działa na HTTP. InPost odrzuca oferty ze zdjęciami linkowanymi bez HTTPS — to najczęstsza przyczyna nieudanych publikacji. Włącz HTTPS albo ustaw alternatywny adres bazowy zdjęć poniżej."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1008
+msgid "WP-Cron jest wyłączony. Upewnij się, że systemowy cron uruchamia <code>wp action-scheduler run</code>, w przeciwnym razie synchronizacje nie wystartują."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1012
+msgid "Tylko test — wszystkie oferty będą wysyłane ze zdjęciem zastępczym (ustawienie „Test: nadpisanie adresu zdjęć”). Wyłącz je w sklepie produkcyjnym."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1035
+#: src/Auth/ConnectionManager.php:236
+msgid "Połączono z InPost."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1041
+msgid "InPost przerwał autoryzację (możliwe anulowanie przez użytkownika)."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1042
+msgid "Odpowiedź autoryzacji była niekompletna."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1043
+msgid "Nie udało się wymienić kodu na token — sprawdź Client ID/Secret i zgłoszony adres przekierowania."
+msgstr ""
+
+#: src/Admin/Screen/SettingsScreen.php:1044
+msgid "Nieoczekiwany błąd podczas autoryzacji. Szczegóły w logach WooCommerce."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:58
+msgid "Status integracji InPost"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:81
+msgid "InPost — status integracji"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:104
+msgid "Integracja nie jest gotowa — poniżej znajdziesz błędy do usunięcia."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:105
+msgid "Integracja działa, ale są rzeczy warte uwagi."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:106
+msgid "Integracja jest gotowa do pracy."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:136
+msgid "Synchronizuj kategorie"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:147
+msgid "Anuluj synchronizację kategorii"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:160
+msgid "Synchronizuj atrybuty"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:171
+msgid "Anuluj synchronizację atrybutów"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:180
+msgid "Odśwież bez odpytywania API"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:181
+msgid "Sprawdź łączność z API"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:189
+msgid "Anulowanie działa na granicy partii — bieżąca partia dokończy pracę, kolejna nie wystartuje."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:200
+msgid "Kontrole"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:213
+msgid "Błąd"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:214
+msgid "Uwaga"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:215
+msgid "OK"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:243
+msgid "Ostatnie synchronizacje"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:246
+msgid "Brak zapisanych przebiegów."
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:256
+msgid "Faza"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:257
+msgid "Przetworzono"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:258
+#: src/Offer/OfferStatus.php:219
+msgid "Błędy"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:260
+msgid "Czas"
+msgstr ""
+
+#: src/Admin/Screen/StatusScreen.php:261
+msgid "Komunikat"
+msgstr ""
+
+#. translators: %d: seconds
+#: src/Admin/Screen/StatusScreen.php:286
+#, php-format
+msgid "%d sekunda"
+msgid_plural "%d sekund"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: pending actions, 2: in-progress actions, 3: failed actions
+#: src/Admin/Screen/StatusScreen.php:320
+#, php-format
+msgid "Kolejka Action Scheduler: %1$s, %2$s, %3$s"
+msgstr ""
+
+#. translators: %d: number of pending actions
+#: src/Admin/Screen/StatusScreen.php:322
+#: src/Support/Health.php:490
+#, php-format
+msgid "%d oczekująca akcja"
+msgid_plural "%d oczekujących akcji"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of running actions
+#: src/Admin/Screen/StatusScreen.php:324
+#, php-format
+msgid "%d akcja w toku"
+msgid_plural "%d akcji w toku"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of failed actions
+#: src/Admin/Screen/StatusScreen.php:326
+#: src/Support/Health.php:492
+#, php-format
+msgid "%d nieudana akcja"
+msgid_plural "%d nieudanych akcji"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Table/CategoryMappingTable.php:62
+msgid "Ścieżka"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:64
+msgid "Liczba"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:122
+msgid "Brak zmapowanych kategorii. Użyj formularza poniżej, aby powiązać kategorię sklepu z kategorią InPost."
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:153
+#: src/Admin/Table/OfferTable.php:427
+msgid "Edytuj"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:158
+msgid "Usunąć wszystkie powiązania tej kategorii?"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:159
+msgid "Usuń powiązania"
+msgstr ""
+
+#. translators: %d: term id
+#: src/Admin/Table/CategoryMappingTable.php:207
+#, php-format
+msgid "usunięta (#%d)"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:234
+msgid "wycofana"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:239
+msgid "nie końcowa"
+msgstr ""
+
+#: src/Admin/Table/CategoryMappingTable.php:243
+msgid "aktywna"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:57
+msgid "Typ zdarzenia"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:59
+msgid "Zamówienie"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:61
+msgid "Wystąpiło"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:62
+msgid "Zarejestrowano"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:194
+msgid "Brak zarejestrowanych zdarzeń zamówień."
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:198
+msgid "Brak zarejestrowanych zdarzeń ofert."
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:220
+msgid "Filtruj po typie zdarzenia"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:222
+msgid "Wszystkie typy"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:238
+msgid "Od daty"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:240
+msgid "od"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:246
+msgid "Do daty"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:248
+msgid "do"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:294
+msgid "jeszcze niezaimportowane"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:304
+msgid "Zobacz ofertę"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:309
+msgid "brak lokalnej oferty"
+msgstr ""
+
+#: src/Admin/Table/EventTable.php:323
+msgid "nieznane"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:68
+msgid "SKU / EAN"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:70
+msgid "Walidacja"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:71
+msgid "Komenda"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:72
+msgid "Wysyłka"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:73
+#: src/Mapping/ShopAttributeProvider.php:325
+#: src/Offer/OfferValidator.php:219
+msgid "Cena"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:75
+msgid "Synchronizacja"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:99
+msgid "Wyślij do InPost"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:100
+#: src/Admin/Table/OfferTable.php:441
+msgid "Zamknij"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:101
+#: src/Admin/Table/OfferTable.php:445
+msgid "Wznów"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:102
+msgid "Oznacz jako gotowe"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:103
+msgid "Oznacz jako robocze"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:104
+msgid "Odśwież z InPost"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:105
+msgid "Edytuj atrybuty"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:106
+msgid "Usuń lokalnie"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:149
+msgid "Wszystkie"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:150
+msgid "Robocze"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:151
+msgid "Z błędami walidacji"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:152
+#: src/Offer/OfferStatus.php:78
+msgid "W przetwarzaniu"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:153
+msgid "Nieutworzone"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:155
+msgid "Produkt usunięty"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:308
+msgid "Brak ofert. Utwórz je z listy produktów WooCommerce, zaznaczając produkty i wybierając akcję masową InPost."
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:326
+msgid "Filtruj po statusie"
+msgstr ""
+
+#. translators: %d: offer id
+#: src/Admin/Table/OfferTable.php:377
+#, php-format
+msgid "Oferta #%d"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:397
+msgid "Produkt został usunięty, przeniesiony do kosza lub wycofany z publikacji w sklepie. Oferta jest zamykana w InPost; po ponownej publikacji produktu można ją wznowić."
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:398
+msgid "produkt usunięty"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:432
+msgid "Wyślij"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:435
+msgid "Oznacz jako gotową"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:437
+msgid "Oznacz jako roboczą"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:449
+msgid "Odśwież"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:456
+msgid "Usunąć tę ofertę lokalnie?"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:507
+msgid "brak EAN"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:601
+msgid "Błąd wysyłki"
+msgstr ""
+
+#. translators: %d: number of attempts
+#: src/Admin/Table/OfferTable.php:635
+#, php-format
+msgid "%d próba"
+msgid_plural "%d prób"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/Table/OfferTable.php:661
+msgid "ręczna"
+msgstr ""
+
+#. translators: 1: shop price, 2: currency
+#: src/Admin/Table/OfferTable.php:670
+#, php-format
+msgid "w sklepie: %1$s %2$s"
+msgstr ""
+
+#. translators: %s: human-readable time difference
+#: src/Admin/Table/OfferTable.php:707
+#, php-format
+msgid "%s temu"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:711
+msgid "nigdy"
+msgstr ""
+
+#: src/Admin/Table/OfferTable.php:715
+msgid "do wysłania"
+msgstr ""
+
+#: src/Api/ApiConnectionValidator.php:114
+msgid "Uzupełnij dane dostępowe i wybierz organizację w ustawieniach InPost, aby rozpocząć."
+msgstr ""
+
+#: src/Api/ApiConnectionValidator.php:117
+msgid "Nie udało się połączyć z API InPost, a katalog kategorii jest jeszcze pusty. Sprawdź połączenie w ustawieniach."
+msgstr ""
+
+#: src/Api/ApiConnectionValidator.php:120
+msgid "Katalog kategorii InPost nie został jeszcze zaimportowany. Uruchom synchronizację kategorii — pierwszy przebieg może potrwać kilka minut."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:233
+msgid "InPost odrzucił żądanie jako nieprawidłowe. Sprawdź dane oferty."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:234
+msgid "Brak autoryzacji w InPost. Połącz się ponownie w ustawieniach."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:235
+msgid "Konto InPost nie ma uprawnień do tej operacji."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:236
+msgid "Zasób nie został znaleziony w InPost."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:237
+msgid "Konflikt danych po stronie InPost — zasób mógł zostać już zmieniony."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:238
+msgid "InPost odrzucił dane — sprawdź listę błędów walidacji."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:239
+msgid "Przekroczono limit zapytań do InPost. Operacja zostanie ponowiona automatycznie."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:240
+msgid "Błąd serwera InPost. Operacja zostanie ponowiona automatycznie."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:241
+msgid "InPost jest chwilowo niedostępny (502). Operacja zostanie ponowiona."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:242
+msgid "Usługa InPost jest chwilowo niedostępna (503). Operacja zostanie ponowiona."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:243
+msgid "Przekroczono czas oczekiwania na odpowiedź InPost. Operacja zostanie ponowiona."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:244
+msgid "Nie udało się połączyć z InPost. Operacja zostanie ponowiona."
+msgstr ""
+
+#: src/Api/ApiErrorHandler.php:247
+#: src/Offer/SendOfferService.php:346
+msgid "Nieznany błąd komunikacji z InPost."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: src/Api/ApiErrorHandler.php:309
+#, php-format
+msgid "InPost zwrócił błąd HTTP %d."
+msgstr ""
+
+#: src/Api/OffersService.php:62
+msgid "Nie można zaktualizować oferty bez identyfikatora InPost."
+msgstr ""
+
+#: src/Auth/ConnectionManager.php:213
+msgid "Uzupełnij Client ID i Client Secret, następnie połącz się z InPost."
+msgstr ""
+
+#: src/Auth/ConnectionManager.php:219
+msgid "Zapisane dane logowania nie mogą zostać odszyfrowane — najprawdopodobniej zmieniły się klucze bezpieczeństwa WordPressa (salts). Połącz się ponownie."
+msgstr ""
+
+#: src/Auth/ConnectionManager.php:225
+msgid "Autoryzacja została unieważniona przez InPost. Połącz się ponownie."
+msgstr ""
+
+#: src/Auth/NotConnectedException.php:23
+msgid "Brak połączenia z InPost. Przejdź do ustawień i użyj przycisku „Połącz z InPost”."
+msgstr ""
+
+#: src/Auth/ReauthRequiredException.php:29
+msgid "Autoryzacja InPost wygasła lub została unieważniona. Połącz się ponownie w ustawieniach wtyczki."
+msgstr ""
+
+#: src/Auth/Rest/CallbackController.php:140
+msgid "Połączono z InPost"
+msgstr ""
+
+#: src/Auth/Rest/CallbackController.php:141
+msgid "Nie udało się połączyć"
+msgstr ""
+
+#: src/Auth/Rest/CallbackController.php:144
+msgid "Autoryzacja zakończona pomyślnie. To okno można zamknąć."
+msgstr ""
+
+#: src/Auth/Rest/CallbackController.php:145
+msgid "Autoryzacja nie została zakończona. Wróć do ustawień wtyczki i spróbuj ponownie."
+msgstr ""
+
+#: src/Auth/Rest/CallbackController.php:176
+msgid "Wróć do ustawień"
+msgstr ""
+
+#: src/Auth/TransientAuthException.php:26
+msgid "Usługa autoryzacji InPost jest chwilowo niedostępna. Spróbuj ponownie za kilka minut."
+msgstr ""
+
+#: src/Config/Settings.php:695
+#: src/Mapping/ShopAttributeProvider.php:328
+#: src/Offer/OfferValidator.php:216
+msgid "Szerokość"
+msgstr ""
+
+#: src/Config/Settings.php:696
+#: src/Mapping/ShopAttributeProvider.php:329
+#: src/Offer/OfferValidator.php:217
+msgid "Wysokość"
+msgstr ""
+
+#: src/Config/Settings.php:697
+#: src/Mapping/ShopAttributeProvider.php:327
+#: src/Offer/OfferValidator.php:218
+msgid "Długość"
+msgstr ""
+
+#: src/Config/Settings.php:698
+#: src/Mapping/ShopAttributeProvider.php:326
+#: src/Offer/OfferValidator.php:215
+msgid "Waga"
+msgstr ""
+
+#: src/Config/SettingsSanitizer.php:83
+msgid "Adres zdjęcia zastępczego musi być bezwzględnym, publicznym adresem https://."
+msgstr ""
+
+#. translators: 1: minimum percent, 2: maximum percent
+#: src/Config/SettingsSanitizer.php:219
+#, php-format
+msgid "Korekta ceny musi być liczbą od %1$s do %2$s (np. 5 albo -2,5). Zachowano poprzednią wartość."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:136
+msgid "Brak nowych zdarzeń."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:137
+msgid "Dotarliśmy do poprzedniego punktu — wszystkie nowe zdarzenia pobrane."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:138
+msgid "Pierwszy przebieg — pobrano dostępne zdarzenia."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:139
+msgid "Wyczerpano strumień zdarzeń przed osiągnięciem poprzedniego punktu (prawdopodobnie minęła retencja)."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:140
+msgid "Osiągnięto limit stron w jednym przebiegu — kursor nie został przesunięty, następny przebieg dokończy zaległość."
+msgstr ""
+
+#: src/Events/CursorAdvance.php:141
+msgid "Przebieg nie został ukończony — kursor pozostaje bez zmian."
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:49
+msgid "Pola produktu"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:53
+msgid "Atrybuty globalne"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:58
+msgid "Znane pola dodatkowe"
+msgstr ""
+
+#. translators: %s: attribute name
+#: src/Mapping/ShopAttributeProvider.php:134
+#, php-format
+msgid "Atrybut produktu „%s”"
+msgstr ""
+
+#. translators: %s: meta key
+#: src/Mapping/ShopAttributeProvider.php:139
+#, php-format
+msgid "Pole dodatkowe „%s”"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:322
+msgid "GTIN/EAN (pole WooCommerce)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:324
+msgid "Krótki opis"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:331
+msgid "Slug"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:377
+msgid "EAN (_ean)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:378
+msgid "GTIN (_gtin)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:379
+msgid "GTIN (Product GTIN plugin)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:380
+msgid "EAN (Barcodes plugin)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:381
+msgid "Bundle (_woosb_ids)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:382
+msgid "Producent (_manufacturer)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:383
+msgid "Marka (_brand)"
+msgstr ""
+
+#: src/Mapping/ShopAttributeProvider.php:384
+msgid "Numer producenta (_mpn)"
+msgstr ""
+
+#: src/Offer/BulkAttributeEditService.php:371
+msgid "Kategoria oferty nie ma tego atrybutu."
+msgstr ""
+
+#: src/Offer/BulkAttributeEditService.php:381
+msgid "Oferta jest w trakcie weryfikacji InPost."
+msgstr ""
+
+#: src/Offer/BulkAttributeEditService.php:387
+msgid "Produkt oferty został usunięty ze sklepu."
+msgstr ""
+
+#. translators: %s: value
+#: src/Offer/BulkAttributeEditService.php:412
+#, php-format
+msgid "Wartość „%s” nie występuje w słowniku tej kategorii."
+msgstr ""
+
+#: src/Offer/CommandDecision.php:176
+msgid "InPost potwierdził utworzenie oferty."
+msgstr ""
+
+#: src/Offer/CommandDecision.php:177
+msgid "InPost jeszcze przetwarza zgłoszenie."
+msgstr ""
+
+#: src/Offer/CommandDecision.php:178
+msgid "InPost nie podał jeszcze statusu komendy — czekamy."
+msgstr ""
+
+#: src/Offer/CommandDecision.php:179
+msgid "Nie udało się sprawdzić statusu komendy; próba nie została policzona."
+msgstr ""
+
+#. translators: 1: attempt number, 2: retry budget
+#: src/Offer/CommandDecision.php:182
+#, php-format
+msgid "Utworzenie oferty nie powiodło się — ponawiam (próba %1$d z %2$d)."
+msgstr ""
+
+#. translators: %d: retry budget
+#: src/Offer/CommandDecision.php:188
+#, php-format
+msgid "Utworzenie oferty nie powiodło się %d razy — oferta wymaga ręcznej weryfikacji."
+msgstr ""
+
+#: src/Offer/CommandDecision.php:191
+msgid "InPost zwrócił nieznany status komendy — czekamy i logujemy."
+msgstr ""
+
+#. translators: 1: attributes filled, 2: of which matched by name, 3: fields filled
+#: src/Offer/HintApplyService.php:318
+#, php-format
+msgid "Uzupełniono z katalogu InPost: %1$d atrybutów (w tym %2$d dopasowanych po nazwie) i %3$d pól produktu."
+msgstr ""
+
+#. translators: %d: attributes left as they were
+#: src/Offer/HintApplyService.php:328
+#, php-format
+msgid "Pominięto %d atrybutów, które oferta już ma (zaznacz „Nadpisz istniejące wartości”, aby je zastąpić)."
+msgstr ""
+
+#. translators: %s: category
+#: src/Offer/HintApplyService.php:334
+#, php-format
+msgid "Ustawiono kategorię „%s”."
+msgstr ""
+
+#. translators: %s: category
+#: src/Offer/HintApplyService.php:335
+#, php-format
+msgid "Zmieniono kategorię na „%s”."
+msgstr ""
+
+#. translators: %s: category
+#: src/Offer/HintApplyService.php:336
+#, php-format
+msgid "Katalog InPost wskazuje inną kategorię („%s”); zaznacz „Nadpisz istniejące wartości”, aby ją ustawić."
+msgstr ""
+
+#. translators: %s: category
+#: src/Offer/HintApplyService.php:337
+msgid "Kategorii z katalogu InPost nie ma w lokalnym drzewie — uruchom synchronizację kategorii."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:189
+msgid "Adres zdjęcia nie używa HTTPS — InPost odrzuci ofertę. Włącz HTTPS w sklepie albo ustaw alternatywny adres bazowy zdjęć w ustawieniach."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:190
+msgid "Adres zdjęcia wskazuje na host nieosiągalny z internetu (localhost, .local, .test lub adres prywatny). InPost musi móc pobrać plik."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:191
+msgid "Adres zdjęcia jest nieprawidłowy."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:192
+msgid "Adres zdjęcia przekracza 2048 znaków."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:193
+msgid "Załącznik nie ma pliku — prawdopodobnie został usunięty z biblioteki mediów."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:194
+msgid "Brak adresu zdjęcia."
+msgstr ""
+
+#: src/Offer/ImageCollector.php:195
+msgid "Zdjęcia nie można wysłać."
+msgstr ""
+
+#: src/Offer/OfferCategoryChangeService.php:67
+msgid "Oferta jest właśnie tworzona w InPost. Zmień kategorię, gdy InPost zakończy przetwarzanie."
+msgstr ""
+
+#: src/Offer/OfferCategoryChangeService.php:74
+msgid "Oferta jest w trakcie weryfikacji przez InPost. Kategorię można zmienić po zakończeniu weryfikacji albo gdy InPost ją odrzuci."
+msgstr ""
+
+#. translators: 1: category name, 2: number of offers
+#: src/Offer/OfferCategoryChangeService.php:276
+#, php-format
+msgid "Przeniesiono %2$d ofertę do kategorii „%1$s”."
+msgid_plural "Przeniesiono %2$d oferty do kategorii „%1$s”."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Offer/OfferCategoryChangeService.php:280
+msgid "Nie udało się zmienić kategorii oferty."
+msgstr ""
+
+#: src/Offer/OfferCategoryChangeService.php:496
+msgid "Wybierz aktywną kategorię końcową InPost."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:85
+msgid "Nie znaleziono produktu."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:93
+msgid "Produkt z wariantami nie może być ofertą — utwórz oferty dla poszczególnych wariantów."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:103
+msgid "Ten produkt ma już ofertę InPost."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:129
+msgid "Produkt nie ma zmapowanej kategorii InPost. Zmapuj jego kategorię sklepu i spróbuj ponownie."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:150
+msgid "Nie udało się utworzyć oferty."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:159
+msgid "Utworzono ofertę roboczą, ale nie udało się zapisać wszystkich danych produktu. Otwórz ją i uzupełnij dane."
+msgstr ""
+
+#: src/Offer/OfferCreationService.php:189
+msgid "Utworzono ofertę roboczą."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:64
+msgid "Tej oferty nie można zamknąć — nie jest opublikowana w InPost albo jest już zamknięta."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:92
+msgid "Ofertę zamknięto."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:93
+msgid "Zgłoszono zamknięcie do InPost; oczekiwanie na potwierdzenie."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:116
+msgid "Wznowić można tylko zamkniętą ofertę z przypisanym identyfikatorem InPost."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:144
+msgid "Ofertę wznowiono."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:145
+msgid "Zgłoszono wznowienie do InPost; oczekiwanie na potwierdzenie."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:176
+msgid "Oznaczono jako wersję roboczą."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:177
+msgid "Oznaczono jako gotową do wysyłki."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:224
+msgid "Oferta jest aktywna w InPost. Najpierw ją zamknij — usunięcie tylko lokalnie zostawiłoby ją w sprzedaży bez nadzoru."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:243
+msgid "Ofertę usunięto lokalnie."
+msgstr ""
+
+#: src/Offer/OfferLifecycle.php:244
+msgid "Nie udało się usunąć oferty."
+msgstr ""
+
+#: src/Offer/OfferStatus.php:76
+msgid "Robocza"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:77
+msgid "Wysłana"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:79
+msgid "Utworzona"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:80
+msgid "Opublikowana"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:81
+msgid "Aktywna"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:82
+msgid "Zaktualizowana"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:83
+msgid "Wznowiona"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:84
+msgid "Wyprzedana"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:85
+msgid "Zamknięta"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:86
+msgid "Wygasła"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:87
+msgid "Odrzucona"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:88
+msgid "Błąd walidacji"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:89
+msgid "Nie utworzono"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:217
+msgid "Niesprawdzona"
+msgstr ""
+
+#: src/Offer/OfferStatus.php:218
+msgid "Poprawna"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:255
+msgid "Brak kategorii InPost. Zmapuj kategorię sklepu albo wybierz kategorię w ofercie."
+msgstr ""
+
+#. translators: %s: field label
+#: src/Offer/OfferValidator.php:288
+#, php-format
+msgid "Pole „%s” jest wymagane."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:302
+msgid "Opis jest krótszy niż 100 znaków wymaganych przez InPost — oferta nie zostanie opublikowana, dopóki go nie wydłużysz."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:320
+msgid "Brak EAN. Wysyłamy z marką i numerem producenta, ale InPost może ofertę odrzucić."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:327
+msgid "Publikacja bez EAN nie jest możliwa."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:335
+msgid "EAN ma nieprawidłową cyfrę kontrolną — sprawdź, czy nie ma literówki."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:344
+msgid "Brak SKU. Utrudni to powiązanie zamówień z marketplace z produktami w sklepie."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:369
+msgid "Cena musi być większa od zera."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:378
+msgid "Stan magazynowy jest nieprawidłowy."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:385
+msgid "Stan magazynowy to zero — oferta zostanie oznaczona jako wyprzedana."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:419
+msgid "szerokość"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:420
+msgid "wysokość"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:421
+msgid "długość"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:422
+msgid "waga"
+msgstr ""
+
+#. translators: %s: comma-separated list of missing dimensions
+#: src/Offer/OfferValidator.php:434
+#, php-format
+msgid "Brakuje wymiarów: %s. Są zalecane — niektóre kategorie InPost mogą odrzucić ofertę bez nich."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:464
+msgid "Nazwa producenta jest wymagana przez GPSR."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:477
+msgid "GPSR wymaga kontaktu do producenta — podaj e-mail albo telefon."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:486
+msgid "E-mail producenta jest nieprawidłowy."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:495
+msgid "Telefon producenta musi być w formacie międzynarodowym, np. +48123456789."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:506
+msgid "Kod kraju producenta musi być dwuliterowy (ISO 3166-1), np. PL."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:512
+msgid "ulica"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:513
+msgid "miasto"
+msgstr ""
+
+#: src/Offer/OfferValidator.php:514
+msgid "kod pocztowy"
+msgstr ""
+
+#. translators: %s: address field label
+#: src/Offer/OfferValidator.php:524
+#, php-format
+msgid "Adres producenta jest niepełny — brakuje: %s."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:550
+msgid "Produkt oznaczono jako niewymagający danych GPSR."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:561
+msgid "Brak informacji o bezpieczeństwie (GPSR)."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:588
+msgid "Oferta może zawierać maksymalnie 20 instrukcji."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:607
+msgid "Instrukcja musi mieć tytuł."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:609
+msgid "Tytuł instrukcji musi mieć co najmniej 5 znaków."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:611
+msgid "Tytuł instrukcji nie może mieć więcej niż 255 znaków."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:615
+msgid "Instrukcja musi mieć adres URL."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:629
+msgid "Adres URL instrukcji musi być adresem HTTP lub HTTPS o długości od 9 do 2048 znaków."
+msgstr ""
+
+#. translators: 1: value(s), 2: attribute name
+#: src/Offer/OfferValidator.php:701
+#, php-format
+msgid "Wartość „%1$s” atrybutu „%2$s” nie ma odpowiednika w słowniku InPost i nie zostanie wysłana. Zmapuj ją na opcję słownika w Mapowaniu atrybutów albo wybierz opcję w formularzu oferty."
+msgstr ""
+
+#. translators: 1: attribute name, 2: mapped shop field
+#: src/Offer/OfferValidator.php:723
+#, php-format
+msgid "Wymagany atrybut „%1$s” jest zmapowany na „%2$s”, ale produkt nie ma tam wartości."
+msgstr ""
+
+#. translators: %s: attribute name
+#: src/Offer/OfferValidator.php:734
+#, php-format
+msgid "Wymagany atrybut „%s” nie jest zmapowany na żadne pole produktu."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:761
+msgid "Produkt nie ma żadnego zdjęcia."
+msgstr ""
+
+#: src/Offer/OfferValidator.php:762
+msgid "Żadnego zdjęcia produktu nie da się wysłać — szczegóły poniżej."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:72
+#: src/Offer/ProductPreValidation.php:70
+msgid "Produkt nie istnieje."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:82
+msgid "Brak EAN, a wyszukiwanie podpowiedzi po nazwie jest wyłączone."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:105
+msgid "Podaj EAN albo nazwę produktu."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:122
+msgid "InPost nie odpowiedział na zapytanie o podpowiedź."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:150
+#: src/Offer/ProductHintService.php:189
+msgid "InPost nie zna tego produktu — brak podpowiedzi."
+msgstr ""
+
+#: src/Offer/ProductHintService.php:198
+msgid "InPost zasugerował kategorię, której nie ma jeszcze w lokalnym drzewie — uruchom synchronizację kategorii."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:78
+msgid "Produkt z wariantami — wystaw poszczególne warianty."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:82
+msgid "Ma już ofertę InPost."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:96
+msgid "Brak zmapowanej kategorii InPost — przy tworzeniu oferty kategoria zostanie zmapowana z katalogu InPost, jeśli katalog zna ten produkt. W przeciwnym razie produkt zostanie pominięty."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:98
+msgid "Brak zmapowanej kategorii InPost."
+msgstr ""
+
+#. translators: %d: number of candidate categories
+#: src/Offer/ProductPreValidation.php:107
+#, php-format
+msgid "Pasuje %d kategorii InPost — wybrana zostanie najbardziej szczegółowa."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:121
+msgid "Brak EAN — publikacja może zostać odrzucona."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:122
+msgid "Brak EAN — publikacja będzie zablokowana."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:124
+msgid "EAN ma nieprawidłową cyfrę kontrolną."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:128
+msgid "Brak zdjęć."
+msgstr ""
+
+#: src/Offer/ProductPreValidation.php:134
+msgid "Brak ceny."
+msgstr ""
+
+#. translators: %d: number of missing dimensions
+#: src/Offer/ProductPreValidation.php:149
+#, php-format
+msgid "Brakuje %d wymiaru — wymiary są zalecane, niektóre kategorie InPost mogą odrzucić ofertę bez nich."
+msgid_plural "Brakuje %d wymiarów — wymiary są zalecane, niektóre kategorie InPost mogą odrzucić ofertę bez nich."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of unmapped required attributes
+#: src/Offer/ProductPreValidation.php:165
+#, php-format
+msgid "%d wymagany atrybut kategorii nie jest zmapowany."
+msgid_plural "%d wymaganych atrybutów kategorii nie jest zmapowanych."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Offer/SendOfferService.php:78
+msgid "Produkt tej oferty został usunięty lub wycofany ze sklepu. Opublikuj go ponownie, aby wysłać ofertę."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:88
+msgid "Oferta jest wersją roboczą — oznacz ją jako gotową, aby wysłać."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:97
+msgid "Poprzednie zgłoszenie tej oferty jest jeszcze przetwarzane przez InPost."
+msgstr ""
+
+#. translators: 1: number of blocking problems, 2: the problems, separated by semicolons
+#: src/Offer/SendOfferService.php:123
+#, php-format
+msgid "Oferta ma %1$d błąd blokujący wysyłkę: %2$s"
+msgid_plural "Oferta ma %1$d błędów blokujących wysyłkę: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Offer/SendOfferService.php:144
+msgid "Nie udało się zdjąć oznaczenia wersji roboczej. Nie wysłano oferty do InPost."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:208
+msgid "InPost przyjął ofertę, ale nie zwrócił jej identyfikatora. Sprawdź logi i spróbuj ponownie."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:263
+msgid "Ofertę zgłoszono. InPost potwierdzi utworzenie w ciągu kilku minut."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:264
+msgid "Ofertę utworzono."
+msgstr ""
+
+#: src/Offer/SendOfferService.php:311
+msgid "Ofertę zaktualizowano."
+msgstr ""
+
+#: src/Orders/MarketplaceGateway.php:35
+msgid "Zamówienia z marketplace InPost są opłacane w InPost. Ta metoda nie pojawia się w kasie sklepu."
+msgstr ""
+
+#: src/Orders/MarketplaceGateway.php:45
+msgid "InPost Von Halsky"
+msgstr ""
+
+#: src/Orders/OrderImporter.php:170
+msgid "Nie znaleziono zamówienia InPost."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:178
+msgid "Zamówienie zostało już zaimportowane."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:185
+msgid "Zamówienie anulowane lub odrzucone."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:188
+msgid "Zamówienie jest anulowane lub odrzucone, ale nie udało się zapisać lokalnego statusu. Ponów synchronizację."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:191
+msgid "Zamówienie anulowane lub odrzucone — nie tworzymy go w sklepie."
+msgstr ""
+
+#. translators: %s: InPost order status
+#: src/Orders/OrderImporter.php:202
+#, php-format
+msgid "Zamówienie ma status %s — czekamy na jego opłacenie."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:213
+msgid "Zamówienie jest właśnie importowane przez inny proces."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:252
+msgid "Zamówienie utworzone w WooCommerce."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:307
+msgid "Zapisany payload zamówienia jest nieczytelny."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:324
+msgid "WooCommerce nie utworzył zamówienia."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:366
+msgid "Zamówienie WooCommerce nie zostało zapisane."
+msgstr ""
+
+#. translators: %s: parcel locker code, e.g. KRA010
+#: src/Orders/OrderImporter.php:499
+#, php-format
+msgid "Paczkomat InPost %s"
+msgstr ""
+
+#. translators: %s: product SKU
+#: src/Orders/OrderImporter.php:747
+#, php-format
+msgid "Pozycja z InPost (SKU %s)"
+msgstr ""
+
+#: src/Orders/OrderImporter.php:748
+msgid "Pozycja z InPost"
+msgstr ""
+
+#. translators: %s: InPost offer id
+#: src/Orders/OrderImporter.php:782
+#, php-format
+msgid "(oferta InPost: %s)"
+msgstr ""
+
+#: src/Orders/OrderImporter.php:837
+msgid "InPost Paczkomat"
+msgstr ""
+
+#: src/Orders/OrderImporter.php:838
+msgid "InPost Kurier"
+msgstr ""
+
+#: src/Orders/OrderImporter.php:839
+msgid "InPost — dostawa"
+msgstr ""
+
+#. translators: 1: InPost order id, 2: InPost status
+#: src/Orders/OrderImporter.php:959
+#, php-format
+msgid "Zaimportowano z InPost. Identyfikator: %1$s, status: %2$s. Zamówienie zostało opłacone w marketplace."
+msgstr ""
+
+#. translators: %s: locker code
+#: src/Orders/OrderImporter.php:967
+#, php-format
+msgid "Paczkomat: %s."
+msgstr ""
+
+#. translators: %s: buyer's note for the courier
+#: src/Orders/OrderImporter.php:975
+#, php-format
+msgid "Uwaga dla kuriera: %s"
+msgstr ""
+
+#. translators: 1: company name, 2: tax identification number (NIP)
+#: src/Orders/OrderImporter.php:987
+#, php-format
+msgid "Kupujący prosi o fakturę: %1$s, NIP %2$s."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:992
+msgid "Kupujący prosi o fakturę bez NIP."
+msgstr ""
+
+#: src/Orders/OrderImporter.php:1000
+msgid "Uwaga: InPost nie przekazał czytelnych pozycji zamówienia. Uzupełnij je ręcznie na podstawie zamówienia w panelu InPost."
+msgstr ""
+
+#: src/Orders/OrderInvoiceDetails.php:52
+msgid "Faktura (InPost):"
+msgstr ""
+
+#: src/Orders/OrderInvoiceDetails.php:57
+msgid "NIP:"
+msgstr ""
+
+#: src/Orders/OrderInvoiceDetails.php:106
+msgid "tak, na firmę"
+msgstr ""
+
+#: src/Orders/OrderInvoiceDetails.php:107
+msgid "tak, imienna (osoba prywatna)"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:31
+msgid "Anulowane przez kupującego"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:34
+msgid "Oczekuje na płatność"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:35
+msgid "Zaakceptowane"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:36
+msgid "Odrzucone przez sprzedawcę"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:37
+msgid "Anulowane przez InPost"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:41
+msgid "Opłacone"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:42
+msgid "Wysłane"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:43
+msgid "Dostarczone"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:44
+msgid "Zakończone"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:45
+msgid "Zwrócone"
+msgstr ""
+
+#: src/Orders/OrderStatus.php:67
+msgid "Nowe zamówienie. InPost zaakceptuje je automatycznie po opłaceniu, a nieopłacone po 12 godzinach anuluje."
+msgstr ""
+
+#: src/Orders/OrderStatus.php:68
+msgid "Opłacone i zaakceptowane przez InPost — trafia do WooCommerce."
+msgstr ""
+
+#: src/Orders/OrderStatus.php:69
+msgid "Nieopłacone w ciągu 12 godzin albo odrzucone przez InPost z przyczyn technicznych."
+msgstr ""
+
+#. translators: 1: InPost status, 2: InPost order id
+#: src/Orders/OrderSyncService.php:393
+#, php-format
+msgid "Status zmieniony na podstawie zdarzenia InPost (%1$s, zamówienie %2$s)."
+msgstr ""
+
+#. translators: %s: organization identifier
+#: src/Organization/OrganizationNormalizer.php:92
+#, php-format
+msgid "Organizacja %s"
+msgstr ""
+
+#: src/Organization/OrganizationService.php:235
+msgid "— wybierz organizację —"
+msgstr ""
+
+#: src/Organization/OrganizationService.php:236
+msgid "Wyłączone (integracja nieaktywna)"
+msgstr ""
+
+#. translators: %s: organization name, or its id when the name is unknown
+#: src/Organization/OrganizationService.php:245
+#, php-format
+msgid "%s — brak dostępu"
+msgstr ""
+
+#: src/Requirements.php:64
+msgid "InPost VonHalsky nie może zostać uruchomiony:"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: src/Requirements.php:79
+#, php-format
+msgid "Wymagany PHP %1$s lub nowszy (obecnie %2$s)."
+msgstr ""
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: src/Requirements.php:95
+#, php-format
+msgid "Wymagany WordPress %1$s lub nowszy (obecnie %2$s)."
+msgstr ""
+
+#: src/Requirements.php:107
+msgid "Wtyczka WooCommerce musi być zainstalowana i aktywna."
+msgstr ""
+
+#. translators: 1: required WooCommerce version, 2: current WooCommerce version
+#: src/Requirements.php:114
+#, php-format
+msgid "Wymagane WooCommerce %1$s lub nowsze (obecnie %2$s)."
+msgstr ""
+
+#: src/Requirements.php:130
+msgid "Action Scheduler jest niedostępny. Zwykle dostarcza go WooCommerce — sprawdź poprawność instalacji WooCommerce."
+msgstr ""
+
+#. translators: %s: PHP extension name
+#: src/Requirements.php:148
+#, php-format
+msgid "Wymagane rozszerzenie PHP: %s."
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:155
+msgid "co 3 minuty"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:156
+msgid "co 5 minut"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:157
+msgid "co 10 minut"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:158
+msgid "co 15 minut"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:159
+msgid "co 30 minut"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:160
+msgid "co godzinę"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:161
+msgid "co 6 godzin"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:162
+msgid "co 12 godzin"
+msgstr ""
+
+#: src/Scheduler/Scheduler.php:163
+msgid "raz na dobę"
+msgstr ""
+
+#: src/Support/Health.php:120
+msgid "Wersja wtyczki"
+msgstr ""
+
+#. translators: 1: plugin version, 2: commit the build was made from
+#: src/Support/Health.php:124
+#, php-format
+msgid "%1$s, build %2$s"
+msgstr ""
+
+#. translators: %s: plugin version
+#: src/Support/Health.php:126
+#, php-format
+msgid "%s, bez identyfikatora buildu"
+msgstr ""
+
+#: src/Support/Health.php:131
+msgid "Wersja PHP"
+msgstr ""
+
+#: src/Support/Health.php:140
+msgid "WooCommerce"
+msgstr ""
+
+#: src/Support/Health.php:142
+msgid "nieaktywne"
+msgstr ""
+
+#: src/Support/Health.php:153
+msgid "Magazyn zamówień (HPOS)"
+msgstr ""
+
+#: src/Support/Health.php:156
+msgid "HPOS włączony"
+msgstr ""
+
+#: src/Support/Health.php:157
+msgid "tabele postów (obsługiwane)"
+msgstr ""
+
+#: src/Support/Health.php:164
+msgid "SDK InPost"
+msgstr ""
+
+#: src/Support/Health.php:167
+msgid "wbudowane, z prefiksem"
+msgstr ""
+
+#: src/Support/Health.php:168
+msgid "wbudowane, bez prefiksu — uruchom \"composer build\" przed wydaniem"
+msgstr ""
+
+#: src/Support/Health.php:169
+msgid "brak — uruchom \"composer install\" i \"composer build\""
+msgstr ""
+
+#: src/Support/Health.php:172
+msgid "Bez prefiksowania Guzzle z tej wtyczki może kolidować z inną wtyczką na tej samej instalacji."
+msgstr ""
+
+#. translators: %d: number of missing tables
+#: src/Support/Health.php:182
+#, php-format
+msgid "brakuje %d tabel"
+msgstr ""
+
+#: src/Support/Health.php:185
+msgid "wymagana migracja"
+msgstr ""
+
+#: src/Support/Health.php:188
+msgid "kompletne"
+msgstr ""
+
+#: src/Support/Health.php:193
+msgid "Tabele bazy danych"
+msgstr ""
+
+#: src/Support/Health.php:209
+msgid "Szyfrowanie sekretu"
+msgstr ""
+
+#: src/Support/Health.php:212
+msgid "klucz pochodny od soli WordPressa"
+msgstr ""
+
+#: src/Support/Health.php:213
+msgid "klucz z INPOST_VH_ENCRYPTION_KEY"
+msgstr ""
+
+#: src/Support/Health.php:216
+msgid "Sekret zaszyfrowano innym kluczem — prawdopodobnie zmieniono sole w wp-config.php. Wpisz Client Secret ponownie."
+msgstr ""
+
+#: src/Support/Health.php:227
+msgid "sklep na HTTPS"
+msgstr ""
+
+#: src/Support/Health.php:231
+msgid "sklep na HTTP, ustawiono alternatywny adres zdjęć"
+msgstr ""
+
+#: src/Support/Health.php:234
+msgid "sklep na HTTP"
+msgstr ""
+
+#: src/Support/Health.php:239
+msgid "Adresy zdjęć"
+msgstr ""
+
+#: src/Support/Health.php:244
+msgid "InPost odrzuca oferty ze zdjęciami linkowanymi bez HTTPS. To najczęstsza przyczyna nieudanych publikacji."
+msgstr ""
+
+#: src/Support/Health.php:264
+msgid "Środowisko API"
+msgstr ""
+
+#: src/Support/Health.php:267
+msgid "sandbox (stage)"
+msgstr ""
+
+#: src/Support/Health.php:268
+msgid "produkcja"
+msgstr ""
+
+#: src/Support/Health.php:270
+msgid "Oferty i zamówienia trafiają do środowiska testowego InPost, nie na produkcję."
+msgstr ""
+
+#: src/Support/Health.php:279
+msgid "Dane dostępowe"
+msgstr ""
+
+#: src/Support/Health.php:282
+msgid "Client ID i sekret ustawione"
+msgstr ""
+
+#: src/Support/Health.php:283
+msgid "uzupełnij Client ID i Client Secret"
+msgstr ""
+
+#: src/Support/Health.php:290
+msgid "Autoryzacja OAuth2"
+msgstr ""
+
+#: src/Support/Health.php:300
+msgid "integracja wyłączona w ustawieniach"
+msgstr ""
+
+#: src/Support/Health.php:307
+msgid "nie wybrano organizacji"
+msgstr ""
+
+#. translators: %s: organization name or id
+#: src/Support/Health.php:320
+#, php-format
+msgid "%s — konto nie ma już dostępu do tej organizacji"
+msgstr ""
+
+#: src/Support/Health.php:323
+msgid "Wybór został zachowany i nie zostanie podmieniony. Przywróć uprawnienia konta w panelu InPost i odśwież listę organizacji, albo wybierz w ustawieniach inną organizację."
+msgstr ""
+
+#: src/Support/Health.php:343
+msgid "Łączność z API"
+msgstr ""
+
+#: src/Support/Health.php:346
+msgid "API odpowiada"
+msgstr ""
+
+#: src/Support/Health.php:347
+msgid "brak odpowiedzi — sprawdź logi WooCommerce"
+msgstr ""
+
+#: src/Support/Health.php:356
+msgid "włączony — wysyłany jest nagłówek X-Mock-Bypass"
+msgstr ""
+
+#: src/Support/Health.php:357
+msgid "Wyłącz przed pracą na prawdziwych danych."
+msgstr ""
+
+#: src/Support/Health.php:381
+#, php-format
+msgid "%d aktywna kategoria"
+msgid_plural "%d aktywnych kategorii"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Support/Health.php:385
+#, php-format
+msgid "%d kategoria końcowa"
+msgid_plural "%d kategorii końcowych"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Support/Health.php:391
+msgid "Kategorie InPost"
+msgstr ""
+
+#. translators: 1: active category count, 2: leaf category count
+#. translators: 1: pending actions, 2: failed actions
+#: src/Support/Health.php:396
+#: src/Support/Health.php:488
+#, php-format
+msgid "%1$s, %2$s"
+msgstr ""
+
+#: src/Support/Health.php:400
+msgid "katalog jeszcze nie zaimportowany"
+msgstr ""
+
+#: src/Support/Health.php:408
+msgid "Spójność drzewa kategorii"
+msgstr ""
+
+#: src/Support/Health.php:411
+#, php-format
+msgid "%d kategoria bez rozwiązanego rodzica"
+msgid_plural "%d kategorii bez rozwiązanego rodzica"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Support/Health.php:419
+msgid "API opisało kategorię, której rodzica nie zwróciło. Zwykle mija po kolejnej synchronizacji."
+msgstr ""
+
+#: src/Support/Health.php:425
+msgid "Atrybuty InPost"
+msgstr ""
+
+#. translators: 1: attributes, 2: relations, 3: required
+#: src/Support/Health.php:430
+#, php-format
+msgid "%1$d atrybutów, %2$d powiązań (%3$d wymaganych)"
+msgstr ""
+
+#: src/Support/Health.php:435
+msgid "atrybuty jeszcze nie zaimportowane"
+msgstr ""
+
+#: src/Support/Health.php:440
+msgid "Mapowanie kategorii sklepu"
+msgstr ""
+
+#: src/Support/Health.php:444
+#, php-format
+msgid "%d kategoria InPost powiązana ze sklepem"
+msgid_plural "%d kategorii InPost powiązanych ze sklepem"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Support/Health.php:452
+msgid "brak mapowań — publikacja ofert będzie blokowana"
+msgstr ""
+
+#: src/Support/Health.php:469
+msgid "Action Scheduler"
+msgstr ""
+
+#: src/Support/Health.php:471
+msgid "niedostępny — zadania w tle nie będą działać"
+msgstr ""
+
+#: src/Support/Health.php:484
+msgid "Kolejka zadań"
+msgstr ""
+
+#: src/Support/Health.php:505
+#: src/Support/Health.php:511
+msgid "Cron"
+msgstr ""
+
+#: src/Support/Health.php:507
+msgid "WP-Cron wyłączony, zadania uruchamia systemowy cron"
+msgstr ""
+
+#. translators: %d: number of actions waiting past their due time
+#: src/Support/Health.php:515
+#, php-format
+msgid "WP-Cron wyłączony, %d zadanie czeka ponad 10 minut"
+msgid_plural "WP-Cron wyłączony, %d zadań czeka ponad 10 minut"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Support/Health.php:518
+msgid "Upewnij się, że systemowy cron uruchamia \"wp action-scheduler run\" — inaczej zadania pozostaną w kolejce."
+msgstr ""
+
+#. translators: 1: phase, 2: processed count
+#: src/Support/Health.php:533
+#, php-format
+msgid "w toku — faza %1$s, przetworzono %2$d"
+msgstr ""
+
+#. translators: %s: human-readable time difference
+#: src/Support/Health.php:549
+#, php-format
+msgid "ostatnio zakończono %s temu"
+msgstr ""
+
+#: src/Support/Health.php:552
+msgid "jeszcze nie uruchomiono"
+msgstr ""
+
+#: src/Support/Health.php:567
+msgid "Synchronizacja kategorii"
+msgstr ""
+
+#: src/Support/Health.php:568
+msgid "Synchronizacja atrybutów"
+msgstr ""
+
+#: src/Support/Security.php:66
+msgid "Nie masz uprawnień do wykonania tej operacji."
+msgstr ""
+
+#: src/Support/Security.php:67
+msgid "Brak uprawnień"
+msgstr ""
+
+#: src/Support/Security.php:125
+msgid "Zarządzanie integracją InPost"
+msgstr ""
+
+#: src/Support/Security.php:126
+msgid "Mapowanie kategorii i atrybutów"
+msgstr ""
+
+#: src/Support/Security.php:127
+msgid "Edycja ofert"
+msgstr ""
+
+#: src/Support/Security.php:128
+msgid "Wysyłanie ofert do InPost"
+msgstr ""
+
+#: src/Support/Security.php:129
+msgid "Zamykanie ofert"
+msgstr ""
+
+#: src/Support/Security.php:130
+msgid "Wznawianie ofert"
+msgstr ""
+
+#: src/Support/Security.php:131
+msgid "Usuwanie ofert"
+msgstr ""
+
+#: src/Support/Security.php:132
+msgid "Masowe tworzenie ofert roboczych"
+msgstr ""
+
+#: src/Support/Security.php:133
+msgid "Zarządzanie zamówieniami InPost"
+msgstr ""
+
+#: src/Support/SiteHealth.php:158
+msgid "Otwórz status integracji InPost"
+msgstr ""
+
+#: src/Sync/AttributeSyncService.php:368
+msgid "Wszystkie kategorie w partii zakończyły się błędem API."
+msgstr ""
+
+#. translators: 1: attribute count, 2: relation count, 3: required count
+#: src/Sync/AttributeSyncService.php:412
+#, php-format
+msgid "Zsynchronizowano %1$d atrybutów, %2$d powiązań z kategoriami (%3$d wymaganych)."
+msgstr ""
+
+#: src/Sync/CategorySyncService.php:172
+#: src/Sync/CategorySyncService.php:304
+msgid "Nie udało się zapisać katalogu kategorii InPost w bazie danych."
+msgstr ""
+
+#. translators: 1: total categories, 2: leaf categories
+#: src/Sync/CategorySyncService.php:407
+#, php-format
+msgid "Zaimportowano %1$d kategorii, w tym %2$d końcowych."
+msgstr ""
+
+#: src/Sync/CategorySyncService.php:413
+msgid "Wycofywanie nieobecnych kategorii wstrzymano — odpowiedź API wyglądała na niekompletną."
+msgstr ""
+
+#: src/Sync/SyncRunRepository.php:336
+msgid "Anulowano z panelu."
+msgstr ""
+
+#: src/Sync/SyncRunRepository.php:366
+msgid "Przebieg przerwany — brak sygnału życia."
+msgstr ""

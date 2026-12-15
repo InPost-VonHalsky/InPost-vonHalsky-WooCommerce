@@ -1,0 +1,142 @@
+/**
+ * InPost VonHalsky — admin styles.
+ *
+ * Deliberately small and built on core classes so the screens look native and keep working when
+ * WordPress restyles the admin.
+ *
+ * @package Inpost\VonHalsky
+ */
+
+.inpost-vh-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 10px;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	text-transform: uppercase;
+	letter-spacing: .02em;
+	vertical-align: middle;
+}
+
+.inpost-vh-pill--ok {
+	background: #d5f5e3;
+	color: #135e2b;
+}
+
+.inpost-vh-pill--off,
+.inpost-vh-pill--pending {
+	background: #eaeaea;
+	color: #50575e;
+}
+
+.inpost-vh-pill--warning {
+	background: #fcf3d4;
+	color: #7a5c00;
+}
+
+.inpost-vh-pill--error {
+	background: #fbe0e0;
+	color: #8a1f1f;
+}
+
+.inpost-vh-settings .card {
+	margin-bottom: 1.5em;
+}
+
+.inpost-vh-settings .notice.inline {
+	margin: 0 0 1em;
+}
+
+/* Validation feedback on the offer form. */
+.inpost-vh-field-error {
+	margin: .35em 0 0;
+	color: #d63638;
+	font-weight: 600;
+}
+
+.inpost-vh-disabled {
+	color: #a7aaad;
+	cursor: not-allowed;
+}
+
+/* Per-image HTTPS markers in the offer form's gallery preview. */
+.inpost-vh-image-ok::before {
+	content: "\2705";
+	margin-right: .35em;
+}
+
+.inpost-vh-image-bad::before {
+	content: "\274C";
+	margin-right: .35em;
+}
+
+/* Monospace identifiers (offer/order UUIDs) so they can be compared by eye. */
+.inpost-vh-uuid {
+	font-family: Consolas, Monaco, monospace;
+	font-size: 11px;
+}
+
+/* InPost's category suggestion, shown under the "suggest a category" button on bulk listing (F11). */
+.inpost-vh-hint {
+	margin-top: .5em;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.inpost-vh-dimensions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: .75em 1em;
+	align-items: flex-start;
+}
+
+.inpost-vh-dimensions__field {
+	display: flex;
+	flex-direction: column;
+	gap: .25em;
+	min-width: 10em;
+}
+
+.inpost-vh-dimensions__label {
+	display: block;
+	line-height: 1.4;
+}
+
+.inpost-vh-dimensions__field .inpost-vh-dimensions__input {
+	width: 100%;
+	min-width: 10em;
+	margin: 0;
+}
+
+
+/* Manual rows on the offer form. */
+.inpost-vh-manual-row {
+	display: flex;
+	align-items: center;
+	gap: .5em;
+	margin-bottom: .5em;
+}
+
+.inpost-vh-manual-row label {
+	font-weight: 600;
+}
+
+/* Offer category change (GOKINT-1136). */
+.inpost-vh-category-change {
+	max-width: 720px;
+	margin-top: 8px;
+	padding: 8px 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.inpost-vh-category-results {
+	max-height: 240px;
+	overflow: auto;
+	margin: 0;
+}
+
+.inpost-vh-category-results .button-link {
+	text-align: left;
+}

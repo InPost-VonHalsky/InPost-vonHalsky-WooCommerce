@@ -1,0 +1,39 @@
+# PHPStan configuration.
+#
+# Level 6 rather than max: WordPress and WooCommerce return mixed from most APIs, so levels 7-9 produce
+# thousands of "cannot call method on mixed" notices that say nothing about this plugin's correctness.
+# Level 6 still catches undefined methods, wrong argument types, dead branches and unreachable code.
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - inpost-vonhalsky.php
+        - uninstall.php
+    excludePaths:
+        - vendor
+        - vendor-prefixed
+        - tests/pure-tests.php
+    scanFiles:
+        - .phpstan/constants.stub.php
+        - .phpstan/wp-cli.stub.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
+        # WP_CLI and WP_CLI\Utils::format_items() are only defined when running under the wp-cli binary
+        # (never during a normal request), so PHPStan cannot discover them from the plugin's own autoload
+        # the way it does WordPress/WooCommerce globals — hence the stub, same reasoning as the two above.
+        - vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        # wp-cli-stubs types WP_CLI::error() as never-returning, so PHPStan now (correctly, per that stub)
+        # sees every explicit `return;` immediately following a WP_CLI::error() call as unreachable. Those
+        # returns are deliberate, not dead code: WP_CLI::error() only calls exit(1) inside the real WP-CLI
+        # runtime; every command here still returns explicitly so the method halts safely if ever invoked
+        # outside it (see the reasoning in src/Cli/AttributeSyncCommand.php's class docblock). Scoped to
+        # src/Cli/ only, so an unreachable statement anywhere else in the plugin still fails analysis.
+        - message: '#^Unreachable statement - code above always terminates\.$#'
+          path: src/Cli/*
+    # No other ignoreErrors: the SDK resolves at runtime via SdkFactory but is present in vendor/ during
+    # analysis, so PHPStan sees it and no suppression is needed.

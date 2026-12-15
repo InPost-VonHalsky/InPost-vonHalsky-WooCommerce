@@ -1,0 +1,53 @@
+name: Release
+
+# Builds the installable plugin package (prefixed dependencies included, no Composer
+# needed on the target host) for a version tag and attaches it to the GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+
+      - name: Check version
+        run: |
+          sh bin/check-version.sh "${GITHUB_REF_NAME}"
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Unit tests
+        run: |
+          vendor/bin/phpunit --testsuite=unit
+          php tests/pure-tests.php
+
+      # composer dist = PHP-Scoper prefixing, a deserialization smoke test of the scoped SDK
+      # and the zip in dist/inpost-vonhalsky-<version>.zip.
+      - name: Build package
+        run: |
+          composer dist
+          test -f "dist/inpost-vonhalsky-${VERSION}.zip"
+
+      - name: Release notes from CHANGELOG
+        run: |
+          awk -v v="${VERSION}" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/ && f {exit} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Release ${VERSION}" > notes.md
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ env.VERSION }}
+          body_path: notes.md
+          files: dist/inpost-vonhalsky-${{ env.VERSION }}.zip

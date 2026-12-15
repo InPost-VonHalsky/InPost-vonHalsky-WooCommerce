@@ -1,0 +1,12 @@
+{
+    "name": "inpost/test-guzzle-companion",
+    "description": "Disposable integration fixture for global Guzzle 7 coexisting with the scoped InPost SDK.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1745777e-c34d-40b3-bb94-6451abf7aca7",
+    "type": "NUMERIC_FLOAT",
+    "lang": "pl",
+    "expectedValue": "NULL_OR_ONE",
+    "name": "Fixture",
+    "description": "Fixture",
+    "unitOfMeasureDetails": {
+      "code": "Fixture",
+      "symbol": "Fixture",
+      "group": "Fixture",
+      "translation": "Fixture"
+    }
+  }
+]

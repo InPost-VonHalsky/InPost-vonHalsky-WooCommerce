@@ -1,0 +1,34 @@
+# macOS metadata
+.DS_Store
+._*
+.AppleDouble
+.LSOverride
+Icon
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+.apdisk
+
+# Composer-generated dependencies
+vendor/
+vendor-prefixed/
+
+# Distribution archives built by bin/make-dist.sh
+dist/
+
+# Written by the Docker image build (INPOST_VH_BUILD)
+/build.php
+
+.env
+.env.*
+!.env.example
+.phpunit.result.cache
+
+# Build output, tool caches and IDE files
+/build/
+/node_modules/
+.phpcs-cache
+.composer-cache/
+.idea/
+.vscode/
