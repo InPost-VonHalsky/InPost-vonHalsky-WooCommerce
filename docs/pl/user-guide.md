@@ -1,12 +1,32 @@
 # Wtyczka InPost dla WooCommerce - instrukcja użytkownika
 
-Wersja wtyczki 1.0.0 · WordPress 7.1 · WooCommerce 10.9
+> 🇬🇧 English version: [../en/user-guide.md](../en/user-guide.md)
+
+Wersja wtyczki 1.0.1 · WordPress 6.5+ · WooCommerce 8.0–11.1 · PHP 8.1+
+
+> **Jak korzystać z tej instrukcji.** Instrukcja ma trzy części:
+>
+> 1. **[Szybki start](#szybki-start--10-kroków)** — 10 kroków od instalacji do pierwszej opublikowanej oferty i pierwszego zamówienia. Każdy krok kończy się punktem kontrolnym **„✅ Sukces, gdy…”**. Zacznij tutaj.
+> 2. **[Dokumentacja szczegółowa](#dokumentacja-szczegółowa)** — opis każdego ekranu i ustawienia. Linki **„Więcej”** w Szybkim starcie prowadzą do właściwego miejsca.
+> 3. **[Funkcje zaawansowane](#funkcje-zaawansowane)** — uzupełnianie ofert z katalogu InPost i edycja atrybutów wielu ofert naraz. Nie są potrzebne do startu.
+>
+> Przy każdym kroku podajemy, **kto** go wykonuje: **Ty** (osoba obsługująca sklep) albo **IT** (administrator serwera lub firma hostingowa). Pojęcia techniczne wyjaśnia [Słowniczek](#słowniczek).
+>
+> **Nazwy na ekranie.** Panel wtyczki wyświetla się w języku WordPressa. Instrukcja podaje etykiety w wersji angielskiej, bo z takiego panelu pochodzą zrzuty ekranu. W Szybkim starcie obok angielskiej etykiety podajemy w nawiasie polską, np. **Connect to InPost** (*Połącz z InPost*).
 
 ## Spis treści
 
+**Część I — Start**
+
+- [Kto co robi](#kto-co-robi)
+- [Wymagania wstępne](#wymagania-wstępne)
+- [Szybki start — 10 kroków](#szybki-start--10-kroków)
+
+**Część II — [Dokumentacja szczegółowa](#dokumentacja-szczegółowa)**
+
 - [Wprowadzenie](#wprowadzenie)
-- [1. Instalacja](#1-instalacja)
-- [2. Połączenie z InPost](#2-połączenie-z-inpost)
+- [1. Instalacja](#1-instalacja) (w tym [Zadania w tle (cron)](#zadania-w-tle-cron) z [wiadomością do IT](#wiadomość-do-administratora--hostingu))
+- [2. Połączenie z InPost](#2-połączenie-z-inpost) (w tym [aplikacja w Merchant Portalu](#utwórz-aplikację-w-merchant-portalu))
 - [3. Ustawienia](#3-ustawienia)
 - [4. Mapowanie kategorii](#4-mapowanie-kategorii)
 - [5. Mapowanie atrybutów](#5-mapowanie-atrybutów)
@@ -16,8 +36,216 @@ Wersja wtyczki 1.0.0 · WordPress 7.1 · WooCommerce 10.9
 - [9. Zamówienia z InPost](#9-zamówienia-z-inpost)
 - [10. E-maile WooCommerce przy zamówieniach InPost](#10-e-maile-woocommerce-przy-zamówieniach-inpost)
 - [11. Status integracji i diagnostyka](#11-status-integracji-i-diagnostyka)
-- [12. Komendy WP-CLI](#12-komendy-wp-cli)
-- [13. Najczęstsze problemy](#13-najczęstsze-problemy)
+- [12. Komendy WP-CLI](#12-komendy-wp-cli) (dla IT)
+- [13. Najczęstsze problemy](#13-najczęstsze-problemy) (w tym [Pułapki Redirect URI](#pułapki-redirect-uri) i [Kontakt ze wsparciem](#kontakt-ze-wsparciem))
+
+**Część III — [Funkcje zaawansowane](#funkcje-zaawansowane)**
+
+- [Uzupełnianie ofert z katalogu InPost](#uzupełnianie-ofert-z-katalogu-inpost)
+- [Edycja atrybutów wielu ofert](#edycja-atrybutów-wielu-ofert)
+- [Inne funkcje opisane w części II](#inne-funkcje-opisane-w-części-ii)
+
+**[Słowniczek](#słowniczek)**
+
+---
+
+## Kto co robi
+
+| Zadanie | Kto | Gdzie |
+|---|---|---|
+| Instalacja wtyczki z pliku `.zip` | Ty (lub IT) | Panel WordPress → **Plugins** |
+| Systemowy cron — tylko przy małym ruchu w sklepie albo wyłączonym WP-Cron | **IT** / hosting | Serwer sklepu |
+| Utworzenie aplikacji i danych dostępowych (Client ID, Client Secret) | Ty | Merchant Portal InPost |
+| Połączenie wtyczki z InPost, mapowanie kategorii i atrybutów, wystawianie ofert | Ty | Panel WordPress → **InPost** |
+| Obsługa zamówień i przesyłek | Ty | Panel WordPress → **WooCommerce → Orders**, **InPost → Orders**, Twoja wtyczka wysyłkowa (np. ShipX) |
+| Komendy WP-CLI, logi serwera | **IT** | Serwer sklepu |
+
+---
+
+## Wymagania wstępne
+
+Sprawdź przed rozpoczęciem — braki z tej listy są najczęstszą przyczyną problemów przy pierwszej ofercie.
+
+**Konto i dane dostępowe (Ty)**
+
+- Konto w **Merchant Portalu InPost** z dostępem do tworzenia aplikacji API. Jeśli go nie masz, zwróć się do swojego opiekuna w InPost.
+- **Client ID i Client Secret generujesz samodzielnie** w Merchant Portalu, tworząc aplikację dla sklepu ([krok 3](#krok-3--aplikacja-w-merchant-portalu)). InPost nie przesyła tych danych.
+- Konto administratora WordPressa (albo rola z uprawnieniem do zarządzania WooCommerce).
+
+**Serwer sklepu (IT)**
+
+- WordPress 6.5 lub nowszy, WooCommerce 8.0 lub nowszy (sprawdzone do 11.1), PHP 8.1 lub nowszy z rozszerzeniami `curl`, `json`, `mbstring` i `openssl`.
+- Sklep dostępny publicznie pod adresem **HTTPS** (InPost pobiera zdjęcia ofert tylko po HTTPS, a adres powrotu po logowaniu też musi być HTTPS).
+- Działające **zadania w tle**. Zwykle wystarcza wbudowany WP-Cron, który działa przy odwiedzinach strony. Przy małym ruchu albo wyłączonym WP-Cron potrzebny jest systemowy cron uruchamiany co minutę ([Zadania w tle (cron)](#zadania-w-tle-cron)).
+
+**Produkty (Ty)** — przed wystawieniem ofert:
+
+- waluta sklepu **PLN** (InPost sprzedaje w PLN; wtyczka wysyła cenę w walucie sklepu),
+- **cena** większa od zera i ustawiona **klasa podatkowa** produktu (gdy stawki nie da się ustalić, wtyczka użyje **Default VAT rate** — domyślnie 23%),
+- co najmniej jedno **zdjęcie** dostępne z internetu pod adresem **HTTPS** (zdjęć po HTTP InPost nie przyjmuje),
+- **EAN/GTIN** z poprawną cyfrą kontrolną albo **marka + numer producenta (MPN)** — [Co produkt musi spełniać](#co-produkt-musi-spełniać),
+- nazwa, marka i opis (opis krótszy niż 100 znaków daje ostrzeżenie),
+- **kategoria produktu** WooCommerce, którą zmapujesz na kategorię InPost,
+- dla produktów objętych GPSR — dane producenta (nazwa oraz e-mail lub telefon) i informacje o bezpieczeństwie.
+
+**Przesyłki (Ty, opcjonalnie)**
+
+- Wtyczka importuje zamówienia z typem dostawy i kodem paczkomatu, ale **nie tworzy przesyłek ani etykiet**. Przesyłki przygotowujesz w swoim zwykłym procesie, np. we wtyczce **InPost ShipX** — [ShipX i zamówienia z marketplace](#shipx-i-zamówienia-z-marketplace).
+
+---
+
+## Szybki start — 10 kroków
+
+Wykonuj kroki po kolei. Każdy kończy się punktem kontrolnym **✅ Sukces, gdy…** — nie przechodź dalej, dopóki go nie zobaczysz. Szczegóły są pod linkiem **Więcej**.
+
+### Krok 1 — Instalacja wtyczki
+
+**Kto:** Ty (plik `.zip`) albo IT.
+
+1. Pobierz plik ZIP wtyczki z [GitHub Releases](https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce/releases) (sekcja *Assets*). Nie używaj przycisku **Code → Download ZIP** — taki plik nie zawiera potrzebnych bibliotek.
+2. W panelu WordPress otwórz **Plugins → Add New → Upload Plugin** (*Wtyczki → Dodaj nową → Wyślij wtyczkę na serwer*), wskaż plik i kliknij **Install Now**, a potem **Activate Plugin**.
+
+✅ **Sukces, gdy** w menu po lewej widzisz pozycję **InPost** z podmenu **Start**, **Offers**, **Orders**, **Category mapping**, **Attribute mapping**, **Events**, **Settings** i **Status**, a u góry ekranu nie ma czerwonego komunikatu o brakujących wymaganiach.
+
+Więcej: [1. Instalacja](#1-instalacja).
+
+### Krok 2 — Zadania w tle (cron)
+
+**Kto:** Ty (sprawdzenie). IT / hosting — tylko jeśli potrzebny jest systemowy cron.
+
+Wtyczka wykonuje w tle pobieranie zamówień, wysyłanie zmian ofert oraz odświeżanie statusów i katalogu. **Bez działających zadań w tle oferty nie zmieniają statusu, a zamówienia nie trafiają do sklepu.**
+
+**Zwykle nie musisz nic konfigurować.** WordPress ma wbudowany WP-Cron, który uruchamia zadania przy odwiedzinach sklepu. WooCommerce uruchamia je także wtedy, gdy ktoś pracuje w panelu administracyjnym. Przy regularnym ruchu w sklepie to wystarcza.
+
+Systemowy cron (harmonogram serwera, niezależny od ruchu) jest potrzebny, gdy:
+
+- sklep ma mały ruch — zadania czekają wtedy na kolejne odwiedziny, np. zamówienie opłacone w nocy trafi do WooCommerce dopiero rano;
+- hosting wyłączył WP-Cron (`DISABLE_WP_CRON`) — bez systemowego crona zadania nie ruszą wcale;
+- poniższy punkt kontrolny pokazuje opóźnienia.
+
+Wtedy prześlij administratorowi lub firmie hostingowej [gotową wiadomość](#wiadomość-do-administratora--hostingu) z prośbą o systemowego crona co minutę.
+
+✅ **Sukces, gdy** w **InPost → Status** (*InPost → Stan*) w tabeli kontroli wiersze **Action Scheduler**, **Job queue** i **Cron** (jeśli jest widoczny) nie pokazują ostrzeżeń, a w **WooCommerce → Status → Scheduled Actions**, karta **Pending**, zadania z grupy `inpost-vonhalsky` nie czekają dłużej niż kilka minut po terminie.
+
+Więcej: [Zadania w tle (cron)](#zadania-w-tle-cron).
+
+### Krok 3 — Aplikacja w Merchant Portalu
+
+**Kto:** Ty.
+
+1. W WordPressie otwórz **InPost → Settings** (*InPost → Ustawienia*). W panelu **Connection status** (*Stan połączenia*) zaznacz i skopiuj adres z wiersza **Redirect URL to register with InPost** (*Adres przekierowania do zgłoszenia w InPost*).
+2. Zaloguj się do [Merchant Portalu](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1) i utwórz aplikację zgodnie z [dokumentacją API InPost](https://inpsa-api-portal.inpost-group.com/#) (menu **Docs → Configuration**).
+3. Jako **Redirect URI** wklej adres skopiowany w punkcie 1 — bez żadnych zmian.
+4. W sekcji **Scope** zaznacz **wszystkie pięć** zakresów z [listy wymaganych scope'ów](#utwórz-aplikację-w-merchant-portalu) i kliknij **Zapisz zmiany**.
+5. Skopiuj **Client ID** i **Client Secret**. Secret traktuj jak hasło.
+
+✅ **Sukces, gdy** masz Client ID i Client Secret, a aplikacja w portalu ma zapisany Redirect URI i 5 zaznaczonych scope'ów.
+
+Więcej: [Utwórz aplikację w Merchant Portalu](#utwórz-aplikację-w-merchant-portalu).
+
+### Krok 4 — Połączenie z InPost
+
+**Kto:** Ty.
+
+1. W **InPost → Settings**, sekcja **Connection** (*Połączenie*), sprawdź, że pole **InPost sandbox** (*Sandbox InPost*) jest **wyłączone**. Dane z Merchant Portalu są produkcyjne, a wtyczka domyślnie łączy się z produkcją — nie zmieniaj adresów API.
+2. Wpisz **Client ID** i **Client Secret** → kliknij **Save settings** (*Zapisz ustawienia*).
+3. W panelu **Connection status** kliknij **Connect to InPost** (*Połącz z InPost*). Otworzy się strona logowania InPost: zaloguj się kontem Merchant Portalu i zatwierdź dostęp aplikacji do konta (ekran zgody). Okno zamknie się samo.
+4. Z listy **Organization** (*Organizacja*) wybierz organizację sklepu (gdy lista jest pusta, kliknij **Refresh organization list** — *Odśwież listę organizacji*) → **Save settings**.
+5. Kliknij **Test connection** (*Testuj połączenie*), a potem **Test API** (*Testuj API*).
+
+✅ **Sukces, gdy** panel pokazuje stan **CONNECTED** i komunikat **Connected to InPost.** (*Połączono z InPost.*), **Test connection** kończy się sukcesem, a **Test API** pokazuje liczbę pobranych kategorii.
+
+Więcej: [2. Połączenie z InPost](#2-połączenie-z-inpost). Błąd przy logowaniu? [Pułapki Redirect URI](#pułapki-redirect-uri).
+
+### Krok 5 — Pierwsze pobranie kategorii
+
+**Kto:** Ty.
+
+Wtyczka odświeża katalog kategorii InPost automatycznie raz na dobę (domyślnie o 02:00). Nie czekaj do nocy — pierwsze pobranie uruchom ręcznie:
+
+1. Otwórz **InPost → Status** i kliknij **Sync categories** (*Synchronizuj kategorie*).
+2. Po pobraniu kategorii wtyczka sama uruchomi pobieranie atrybutów. Pierwsze pobranie atrybutów obejmuje wszystkie kategorie InPost i może trwać nawet kilkadziesiąt minut — w tym czasie możesz przejść do kroku 6.
+
+✅ **Sukces, gdy** w sekcji **Recent syncs** (*Ostatnie synchronizacje*) przebieg kategorii ma status **COMPLETED**, a **InPost → Category mapping** pokazuje formularz **New mapping** (*Nowe powiązanie*).
+
+Więcej: [Kiedy możesz rozpocząć mapowanie](#kiedy-możesz-rozpocząć-mapowanie).
+
+### Krok 6 — Domyślne dane ofert
+
+**Kto:** Ty.
+
+W **InPost → Settings** uzupełnij raz dane, które trafiają do każdej oferty:
+
+- **Offers** (*Oferty*) — **Default shipping time (days)**, **Default VAT rate**, **Default returns policy** i **Default complaints policy**,
+- **Product field mapping** (*Mapowanie pól produktu*) — z których pól produktu brać EAN, markę i numer producenta, jeśli sklep trzyma je w niestandardowych polach,
+- **Manufacturer and GPSR** (*Producent i GPSR*) — domyślne dane producenta i informacje o bezpieczeństwie produktu (albo zaznacz, że produkty nie wymagają informacji GPSR),
+- **InPost prices** (*Ceny InPost*) — zostaw domyślne (ceny jak w sklepie) albo ustaw zmianę procentową i zaokrąglenie.
+
+Kliknij **Save settings**.
+
+✅ **Sukces, gdy** po zapisie u góry ekranu widać komunikat o zapisaniu ustawień, bez czerwonych błędów pól.
+
+Więcej: [3. Ustawienia](#3-ustawienia).
+
+### Krok 7 — Mapowanie kategorii
+
+**Kto:** Ty.
+
+1. Otwórz **InPost → Category mapping** (*Mapowanie kategorii*).
+2. W **New mapping** wpisz co najmniej dwa znaki nazwy kategorii InPost i wybierz kategorię końcową (albo kliknij **Browse tree** — *Przeglądaj drzewo*).
+3. W **Store categories** (*Kategorie sklepu*) zaznacz kategorie WooCommerce z produktami do wystawienia → **Add mapping** (*Dodaj powiązanie*).
+4. Powtórz dla każdej kategorii sklepu, z której chcesz wystawiać.
+
+✅ **Sukces, gdy** kategorie produktów pilotażowych są na liście **Existing mappings** (*Istniejące powiązania*), a w **InPost → Status** kontrola **Store category mapping** nie pokazuje ostrzeżenia.
+
+Więcej: [4. Mapowanie kategorii](#4-mapowanie-kategorii).
+
+### Krok 8 — Mapowanie atrybutów
+
+**Kto:** Ty.
+
+1. Otwórz **InPost → Attribute mapping** (*Mapowanie atrybutów*). Kategorie z brakami są na górze listy.
+2. Kliknij kategorię i dla każdego atrybutu **wymaganego** wskaż źródło wartości: atrybut WooCommerce, pole produktu albo stałą wartość, i zapisz zmiany.
+3. Dla atrybutów słownikowych (lista wartości InPost) sprawdź, czy wartości sklepu mają odpowiedniki — [Wartości słownikowe](#wartości-słownikowe).
+
+✅ **Sukces, gdy** kategorie produktów pilotażowych mają status **COMPLETE** (zamiast np. **4 MISSING**).
+
+Więcej: [5. Mapowanie atrybutów](#5-mapowanie-atrybutów).
+
+### Krok 9 — Pilotaż: 1–3 produkty
+
+**Kto:** Ty.
+
+Zanim wystawisz cały katalog, sprawdź proces na kilku produktach:
+
+1. **Products → All Products** (*Produkty → Wszystkie produkty*) — zaznacz 1–3 produkty → z **Bulk actions** wybierz **List on InPost** (*Wystaw na InPost*) → **Apply**.
+2. Sprawdź podgląd: **Ready** (gotowy), **With warnings** (z ostrzeżeniami), **Blocked** (zablokowany — zostanie pominięty). Kliknij przycisk tworzenia ofert roboczych (**Create draft offers for N products**).
+3. Otwórz **InPost → Offers** (*InPost → Oferty*), kliknij **Edit** przy ofercie, popraw błędy z panelu walidacji i kliknij **Save and send to InPost** (*Zapisz i wyślij do InPost*). Możesz też zaznaczyć oferty na liście i użyć akcji masowej **Send to InPost** (*Wyślij do InPost*).
+4. Obserwuj status na liście ofert: **Sent** → **Processing** (InPost sprawdza ofertę) → **Created** → **Published**.
+
+✅ **Sukces, gdy** oferty mają status **Published** (*Opublikowana*). Sprawdzenie przez InPost może chwilę potrwać — wtyczka odświeża statusy sama (domyślnie co 3–5 minut); przy pojedynczej ofercie możesz kliknąć **Refresh**. Status **Rejected**, **Validation error** lub **Not created**: [Rozpoznaj status oferty](#rozpoznaj-status-oferty).
+
+Potem wystaw resztę produktów tak samo. Więcej: [6. Wystawianie produktów na InPost](#6-wystawianie-produktów-na-inpost), [7. Edycja oferty](#7-edycja-oferty).
+
+### Krok 10 — Zamówienia i przesyłki
+
+**Kto:** Ty.
+
+1. Zamówienia z InPost pojawiają się w **InPost → Orders** (*InPost → Zamówienia*) oraz jako zwykłe zamówienia w **WooCommerce → Orders** — po opłaceniu przez kupującego, zwykle w ciągu kilkunastu minut (import co 10 minut, zdarzenia co 5 minut). Zamówienia nieopłacone (**Awaiting payment**) nie są jeszcze tworzone w sklepie.
+2. W **InPost → Settings → Transactional emails** (*E-maile transakcyjne*) zostaw włączone **Block selected emails for InPost orders** (*Blokuj wybrane e-maile dla zamówień z InPost*) — InPost sam powiadamia kupującego.
+3. Przesyłkę przygotuj w swoim zwykłym procesie (np. we wtyczce InPost ShipX), korzystając z kodu paczkomatu widocznego w zamówieniu.
+
+✅ **Sukces, gdy** pierwsze zamówienie z InPost jest widoczne w **WooCommerce → Orders** ze statusem **Processing** (*W trakcie realizacji*).
+
+Więcej: [9. Zamówienia z InPost](#9-zamówienia-z-inpost), [10. E-maile WooCommerce przy zamówieniach InPost](#10-e-maile-woocommerce-przy-zamówieniach-inpost).
+
+> **Na bieżąco:** **InPost → Status** pokazuje, czy wszystko działa i co wymaga uwagi — [11. Status integracji i diagnostyka](#11-status-integracji-i-diagnostyka).
+
+---
+
+## Dokumentacja szczegółowa
+
+Poniżej opis każdego ekranu i ustawienia wtyczki, w kolejności Szybkiego startu.
 
 ## Wprowadzenie
 
@@ -40,16 +268,7 @@ Po aktywacji wtyczki w panelu WordPress pojawia się menu **InPost**. Strona **S
 
 Polecenie **List products on InPost** nie jest osobną pozycją menu. Otwierasz je z listy produktów WooCommerce.
 
-### Zalecana kolejność pierwszej konfiguracji
-
-1. Zainstaluj i aktywuj wtyczkę.
-2. Połącz sklep z InPost i wybierz organizację.
-3. Sprawdź ustawienia domyślne.
-4. Połącz kategorie sklepu z kategoriami InPost.
-5. Ustaw mapowania atrybutów.
-6. Wybierz produkty i wystaw je na InPost.
-7. Sprawdzaj statusy ofert i poprawiaj dane, gdy panel pokazuje błąd lub ostrzeżenie.
-8. Sprawdzaj listę zamówień pobranych z marketplace.
+Kolejność pierwszej konfiguracji opisuje [Szybki start — 10 kroków](#szybki-start--10-kroków).
 
 ### Co dzieje się automatycznie po konfiguracji
 
@@ -74,7 +293,7 @@ Ty nadal synchronizujesz kategorie i atrybuty, tworzysz mapowania, wybierasz pro
 
 ### Jak czytać tę instrukcję
 
-- Pogrubiony tekst oznacza etykietę widoczną na ekranie. Panel wtyczki jest wyświetlany po angielsku, dlatego nazwy przycisków, pól i ekranów pozostają po angielsku.
+- Pogrubiony tekst oznacza etykietę widoczną na ekranie. Panel wtyczki wyświetla się w języku WordPressa; instrukcja podaje etykiety z panelu w wersji angielskiej (z takiego panelu pochodzą zrzuty ekranu). W WordPressie po polsku te same pola i przyciski mają polskie nazwy, np. **Settings** to *Ustawienia*, a **Connect to InPost** to *Połącz z InPost*.
 - Zapis **InPost -> Settings** oznacza, że najpierw otwierasz menu **InPost**, a potem wybierasz **Settings**.
 - Kroki są zapisane jako listy numerowane. Wykonuj je w podanej kolejności.
 
@@ -111,6 +330,39 @@ Menu **InPost** wymaga uprawnienia WordPressa `manage_inpost_vonhalsky`. Wtyczka
 ![Wiersz wtyczki na liście wtyczek WordPress](../img/user-guide/01-01-plugin-row.png)
 *Rys. Wiersz wtyczki po aktywacji. Link Deactivate oznacza, że wtyczka jest aktywna.*
 
+### Zadania w tle (cron)
+
+**Cron** to harmonogram zadań — automatycznie uruchamia wskazane polecenie, np. co minutę. Wtyczka wykonuje w tle całą synchronizację z InPost: pobiera zamówienia i zdarzenia, wysyła zmiany ofert, sprawdza wyniki wysłanych poleceń i odświeża katalog kategorii. Zadania trafiają do kolejki WooCommerce (**WooCommerce -> Status -> Scheduled Actions**, grupa `inpost-vonhalsky`). Kolejkę uruchamia WP-Cron przy odwiedzinach sklepu, a WooCommerce dodatkowo przy pracy w panelu administracyjnym (najwyżej raz na minutę).
+
+**Systemowy cron nie jest obowiązkowy.** Przy regularnym ruchu w sklepie WP-Cron wystarcza i nie trzeba nic konfigurować. Ma jednak dwa ograniczenia:
+
+- gdy przez dłuższy czas nikt nie odwiedza sklepu ani panelu, zadania czekają — zamówienia i zmiany statusów ofert pojawią się dopiero po kolejnych odwiedzinach;
+- na niektórych hostingach WP-Cron jest wyłączony (stała `DISABLE_WP_CRON` w `wp-config.php`) — wtedy bez systemowego crona zadania nie ruszają wcale.
+
+Dlatego w sklepach o małym ruchu, a zawsze przy wyłączonym WP-Cron, zalecamy, aby **administrator serwera lub firma hostingowa** ustawili systemowego crona uruchamianego co minutę. W panelu WordPress nie da się tego zrobić — najprościej przekazać im gotową wiadomość poniżej.
+
+**Ręcznie robisz tylko konfigurację połączenia, mapowania i wybór produktów do wystawienia** — po tym aktualizacje ofert i import zamówień odbywają się automatycznie.
+
+#### Wiadomość do administratora / hostingu
+
+Skopiuj, uzupełnij adres sklepu i wyślij administratorowi lub do pomocy technicznej hostingu:
+
+> Dzień dobry,
+>
+> proszę o dodanie zadania cron dla sklepu WordPress/WooCommerce pod adresem [adres sklepu]. Zadanie ma być uruchamiane **co minutę**, z konta użytkownika, na którym działa sklep. Jeśli na serwerze jest WP-CLI:
+>
+> `* * * * * cd /ścieżka/do/wordpressa && wp cron event run --due-now --quiet`
+>
+> gdzie `/ścieżka/do/wordpressa` to katalog, w którym jest plik `wp-config.php`. Jeśli WP-CLI nie jest dostępne, proszę o wywoływanie co minutę adresu:
+>
+> `* * * * * curl -s "https://[adres sklepu]/wp-cron.php?doing_wp_cron" > /dev/null 2>&1`
+>
+> Po uruchomieniu crona można dodać w `wp-config.php` wiersz `define( 'DISABLE_WP_CRON', true );`, aby WordPress nie uruchamiał zadań przy odwiedzinach strony.
+>
+> Dziękuję.
+
+Po ustawieniu crona sprawdź **InPost -> Status**. Gdy WP-Cron jest wyłączony, w tabeli kontroli pojawia się wiersz **Cron**: **OK** oznacza, że systemowy cron uruchamia zadania, a **WARNING** — że zadania czekają ponad 10 minut. Szczegóły: [Zadania działające w tle](#zadania-działające-w-tle).
+
 ### Aktualizacja wtyczki
 
 1. Pobierz paczkę ZIP nowszej wersji z [GitHub Releases](https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce/releases).
@@ -136,18 +388,40 @@ Jeśli administrator witryny wcześniej włączył usuwanie danych integracji pr
 
 ## 2. Połączenie z InPost
 
-Dane dostępowe do połączenia, czyli **Client ID** i **Client Secret**, otrzymujesz od InPost. Nie wpisuj w te pola danych logowania do panelu WordPress ani do konta klienta.
+Wtyczka łączy się z InPost przez **aplikację** utworzoną w Merchant Portalu InPost. **Client ID i Client Secret generujesz samodzielnie** w Merchant Portalu, tworząc aplikację dla sklepu — InPost nie przesyła tych danych. Nie wpisuj w te pola danych logowania do panelu WordPress ani do konta klienta.
+
+Potrzebujesz konta w **Merchant Portalu InPost** z dostępem do tworzenia aplikacji API. Jeśli go nie masz, zwróć się do swojego opiekuna w InPost.
+
+### Utwórz aplikację w Merchant Portalu
+
+1. W WordPressie otwórz **InPost -> Settings** i w panelu **Connection status** skopiuj adres z wiersza **Redirect URL to register with InPost**. Zwykle ma postać `https://twoj-sklep.pl/wp-json/inpost-vonhalsky/v1/oauth/callback`.
+2. Zaloguj się do [Merchant Portalu](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1) i utwórz aplikację zgodnie z [dokumentacją API InPost](https://inpsa-api-portal.inpost-group.com/#) (menu **Docs → Configuration**).
+3. Jako **Redirect URI** wklej adres skopiowany w punkcie 1. Adres musi być **identyczny** — ten sam protokół (`https`), domena (z `www` lub bez) i ścieżka, bez dodatkowego ukośnika na końcu.
+4. W sekcji **Scope** zaznacz **wszystkie pięć** zakresów z tabeli poniżej i kliknij **Zapisz zmiany**.
+5. Skopiuj wygenerowany **Client ID** i **Client Secret**.
+
+| Scope | Po co wtyczce |
+|---|---|
+| `api:categories:read` | Pobieranie drzewa kategorii i atrybutów InPost |
+| `api:offers:read` | Odczyt ofert: statusy, wyniki weryfikacji, zdarzenia ofert |
+| `api:offers:write` | Tworzenie i aktualizacja ofert: ceny, stany, zdjęcia, atrybuty, zamykanie i wznawianie |
+| `api:orders:read` | Import zamówień i zdarzeń zamówień |
+| `api:orders:write` | Operacje na zamówieniach — wtyczka prosi o ten zakres przy połączeniu |
+
+> **Brakujący scope** objawia się zwykle tak, że połączenie się udaje, a potem część operacji kończy się błędem uprawnień (np. brak kategorii albo błąd przy wysyłaniu oferty). Zaznacz brakujące zakresy w portalu, kliknij **Zapisz zmiany**, a we wtyczce kliknij **Reconnect**.
+
+**Client Secret traktuj jak hasło**: nie przesyłaj go e-mailem ani czatem, przechowuj w menedżerze haseł. Jeśli w portalu wygenerujesz Client Secret ponownie, poprzedni przestaje działać — wpisz nowy we wtyczce, zapisz ustawienia i połącz sklep ponownie.
 
 ### Wpisz dane dostępowe i rozpocznij autoryzację
 
 1. Otwórz **InPost -> Settings**.
-2. Wpisz otrzymany **Client ID** i **Client Secret**.
+2. Wpisz **Client ID** i **Client Secret** wygenerowane w Merchant Portalu.
 3. Kliknij **Save settings**.
 4. W panelu **Connection status** kliknij **Connect to InPost**.
 5. W otwartym oknie InPost zaloguj się, jeśli zostanie wyświetlona prośba, a następnie potwierdź dostęp wymagany do obsługi ofert i zamówień sklepu.
 6. Po zakończeniu autoryzacji okno zamknie się, a ekran ustawień pokaże stan **CONNECTED** oraz komunikat **Connected to InPost.**
 
-Jeśli przeglądarka zablokuje dodatkowe okno, autoryzacja otworzy się w bieżącej karcie. Po powrocie do ustawień sprawdź, czy stan zmienił się na **CONNECTED**. Jeśli autoryzacja nie zakończy się, przeczytaj komunikat obok statusu, popraw dane albo poproś InPost o sprawdzenie konfiguracji dostępu.
+Jeśli przeglądarka zablokuje dodatkowe okno, autoryzacja otworzy się w bieżącej karcie. Po powrocie do ustawień sprawdź, czy stan zmienił się na **CONNECTED**. Jeśli autoryzacja nie zakończy się, przeczytaj komunikat obok statusu, popraw dane albo sprawdź w Merchant Portalu Redirect URI i zakresy (scope) aplikacji.
 
 Po zapisaniu **Client Secret** panel nie pokazuje jego wartości. Pole pozostaje puste, a zapisany sekret jest oznaczony jako zachowany. Pozostaw to pole puste podczas kolejnych zapisów ustawień, jeśli nie chcesz zmieniać sekretu.
 
@@ -181,7 +455,7 @@ Są to dwa różne sprawdzenia. Użyj **Test connection**, gdy podejrzewasz prob
 
 ### Gdy test się nie powiedzie
 
-1. Jeśli **Test connection** kończy się błędem, sprawdź **Client ID**, **Client Secret** oraz adresy w aktywnym środowisku. Zapisz poprawki i kliknij **Reconnect**.
+1. Jeśli **Test connection** kończy się błędem, sprawdź **Client ID**, **Client Secret** (porównaj je z aplikacją w Merchant Portalu) oraz adresy w aktywnym środowisku. Zapisz poprawki i kliknij **Reconnect**.
 2. Jeśli **Test connection** działa, ale **Test API** nie, sprawdź wybraną wartość **Organization**, adres **API URL** oraz dostęp konta InPost do API. Kliknij **Reconnect**, a potem ponów **Test API**.
 3. Otwórz **InPost -> Status** i logi w **WooCommerce -> Status -> Logs**. Jeśli komunikat nadal nie wskazuje przyczyny, przekaż go administratorowi sklepu lub opiekunowi konta InPost.
 
@@ -218,12 +492,12 @@ Otwórz **InPost -> Settings**. Ustawienia pogrupowano według ich przeznaczenia
 
 ### Connection
 
-Tutaj wpisujesz dane otrzymane od InPost, wybierasz organizację i wskazujesz, z którego zestawu adresów korzystać. Szczegóły samego łączenia sklepu opisuje rozdział 2.
+Tutaj wpisujesz dane wygenerowane w Merchant Portalu, wybierasz organizację i wskazujesz, z którego zestawu adresów korzystać. Szczegóły samego łączenia sklepu opisuje rozdział 2.
 
 | Pole | Do czego służy | Domyślnie / zalecenie |
 |---|---|---|
-| **Client ID** | Identyfikuje sklep w konfiguracji dostępu InPost. | Puste. Wpisz wartość otrzymaną od InPost. |
-| **Client Secret** | Druga część danych dostępowych sklepu. | Puste. Wpisz sekret otrzymany od InPost; po zapisaniu nie jest wyświetlany ponownie. |
+| **Client ID** | Identyfikuje sklep w konfiguracji dostępu InPost. | Puste. Wpisz wartość wygenerowaną w Merchant Portalu. |
+| **Client Secret** | Druga część danych dostępowych sklepu. | Puste. Wpisz sekret wygenerowany w Merchant Portalu; po zapisaniu nie jest wyświetlany ponownie. |
 | **InPost sandbox** | Wybiera testowy zestaw adresów zamiast zestawu standardowego. | Wyłączone. Włącz tylko wtedy, gdy InPost przekazał dane do testów. |
 | **API URL** | Adres podstawowej usługi InPost, używany, gdy **InPost sandbox** jest wyłączone. | Wstępnie ustawiony adres produkcyjny. Nie zmieniaj, jeśli InPost nie zaleci inaczej. |
 | **Authorization service URL** | Adres usługi, która otwiera logowanie i zgodę na połączenie z InPost. | Wstępnie ustawiony adres produkcyjny. Zostaw bez zmian, o ile InPost nie zaleci inaczej. |
@@ -626,34 +900,7 @@ Jeśli InPost nie zna produktu, zobaczysz komunikat **InPost does not know this 
 
 ### Uzupełnianie z katalogu InPost
 
-Gdy w **InPost -> Settings -> Offers** zaznaczono **InPost catalogue hints**, przy tworzeniu ofert roboczych z listy produktów wtyczka pyta katalog InPost o każdy produkt (po EAN, a bez EAN po nazwie):
-
-- produkt bez zmapowanej kategorii, ale z EAN, nie jest blokowany na ekranie wystawiania. Jeśli katalog zna produkt i jego kategoria jest zsynchronizowana, najbardziej szczegółowa kategoria sklepu produktu zostaje powiązana z tą kategorią InPost (pozostałe produkty tej kategorii też z tego skorzystają). Jeśli katalog go nie zna, produkt jest pomijany;
-- puste pola nowej oferty (marka, model, super model, numer producenta, wymiary) i atrybuty bez wartości są uzupełniane z katalogu.
-
-**Atrybuty z katalogu** są dopasowywane najpierw po identyfikatorze, a potem po nazwie. Katalog InPost często zwraca ten sam atrybut (np. „Kolor”) pod identyfikatorem z innej kategorii, więc dopasowanie po nazwie (**Hint attributes by name**, domyślnie włączone) jest zwykle tym, co pozwala skopiować wartości. Wartości słownikowe są dopasowywane do słownika kategorii tak jak w mapowaniu wartości; wartość bez odpowiednika i wartość nieliczbowa dla atrybutu liczbowego są pomijane.
-
-W formularzu oferty, w wierszu **InPost catalogue**, przycisk **Fill from the InPost catalogue** działa niezależnie od ustawienia:
-
-1. Wyszukaj po EAN albo po nazwie (pole jest wypełnione EAN-em oferty) i wybierz produkt z listy.
-2. Bez **Overwrite existing values** uzupełniane są tylko puste pola i atrybuty, których oferta nie wysyła. Z zaznaczoną opcją nadpisywane są także wartości ustawione ręcznie, a oferta przechodzi do kategorii z katalogu (jak przy **Change category…**).
-3. Kliknij **Fill in the offer**. Strona się przeładuje z podsumowaniem: ile atrybutów uzupełniono, ile dopasowano po nazwie i ile pominięto. Zapisz wcześniej zmiany w formularzu.
-
-Odpowiedzi katalogu są pamiętane przez **Hint cache lifetime** (domyślnie 24 h), więc ponowne zapytanie o ten sam EAN nie trafia do API. Wartości z katalogu są zapisywane jako osobne źródło: zmiany produktu ich nie nadpisują.
-
-![Ekran wystawiania: produkty bez zmapowanej kategorii z ostrzeżeniem o kategorii z katalogu](../img/user-guide/06-06-wystawianie-z-katalogu.png)
-
-![Panel Fill from the InPost catalogue w formularzu oferty](../img/user-guide/07-05-uzupelnij-z-katalogu.png)
-
-Przykład wystawienia z katalogu:
-
-1. W **Products** zaznacz produkty z kategorii sklepu, która nie ma jeszcze mapowania (np. „Kawa”), wybierz **List on InPost** i kliknij **Apply**.
-2. Na ekranie wystawiania produkty z EAN mają status **WARNINGS** z uwagą, że kategoria zostanie pobrana z katalogu InPost. Kliknij **Create draft offers**.
-3. Wtyczka pyta katalog o pierwszy produkt, mapuje kategorię „Kawa” na kategorię z katalogu (np. **Supermarket › Produkty spożywcze › Kawy › Kawa mielona**) i uzupełnia markę, model i atrybuty oferty.
-4. Kolejne produkty z „Kawy” korzystają już z tego mapowania; ich puste pola i atrybuty pasujące do tej kategorii też są uzupełniane z katalogu.
-5. Sprawdź utworzone szkice w **InPost -> Offers**. Produkty, których katalog nie zna, zostają pominięte z komunikatem – zmapuj ich kategorię ręcznie.
-
-Ponieważ mapowanie dotyczy całej kategorii sklepu, sprawdzaj kategorię pierwszej oferty z danej kategorii sklepu. Jeśli w jednej kategorii sklepu są różne rodzaje produktów, zmień kategorię oferty przez **Change category…** albo zmapuj kategorie sklepu ręcznie przed wystawieniem.
+Wtyczka może uzupełniać kategorię, pola i atrybuty nowych ofert danymi z katalogu InPost (po EAN albo nazwie produktu). Opis tej funkcji znajdziesz w części III: [Uzupełnianie ofert z katalogu InPost](#uzupełnianie-ofert-z-katalogu-inpost).
 
 ### Co produkt musi spełniać
 
@@ -927,38 +1174,13 @@ Możesz wznowić ofertę tylko wtedy, gdy jej status to **Closed**, **Expired** 
 | **Mark as draft** | Oznacza zaznaczone oferty jako robocze w sklepie. Nie zatrzymuje ich sprzedaży w InPost. |
 | **Refresh from InPost** | Pobiera aktualne statusy zaznaczonych ofert z InPost. |
 | **Delete locally** | Usuwa lokalne rekordy zaznaczonych ofert. Nie usuwa ofert z InPost. |
-| **Edit attributes** | Otwiera edycję atrybutów InPost zaznaczonych ofert (do 200), opisaną niżej. |
+| **Edit attributes** | Otwiera edycję atrybutów InPost zaznaczonych ofert (do 200), opisaną w części [Edycja atrybutów wielu ofert](#edycja-atrybutów-wielu-ofert). |
 
 Akcje wymagające połączenia z InPost są wykonywane w tle, w mniejszych partiach. Zmiana wersji roboczej jest lokalna i wykonuje się od razu. Jeśli oferta jest aktywna, najpierw użyj **Close**, a dopiero potem **Delete locally**.
 
 ### Edytuj atrybuty wielu ofert
 
-Zaznacz oferty (do 200, także z różnych kategorii InPost), wybierz akcję masową **Edit attributes** i kliknij **Apply**. Na ekranie edycji:
-
-- lista zawiera atrybuty kategorii zaznaczonych ofert; atrybut o tej samej nazwie i typie w kilku kategoriach (np. „Kolor”) jest jedną pozycją, edytowaną we wszystkich; przy atrybucie widać typ, liczbę kategorii i ofert oraz zmapowane pole WooCommerce,
-- zaznacz do 20 atrybutów i dla każdego wybierz operację:
-  - **Set value** – wartość wpisana albo wybrana ze słownika; zapisana na stałe, synchronizacja produktu jej nie nadpisze; wartość słownikowa jest dopasowywana po nazwie w słowniku każdej kategorii,
-  - **Clear** – czyści wartość; wartość z produktu jej nie uzupełni,
-  - **Restore from product** – usuwa wartość ustawioną w ofercie; atrybut znów pochodzi z mapowania produktu,
-  - **Map to a WooCommerce field** – zapisuje wybrane pole w mapowaniu atrybutu we wszystkich kategoriach zaznaczonych ofert (dotyczy też innych i przyszłych ofert tych kategorii) i pobiera wartości z produktów,
-- kliknij **Preview changes**: tabela pokazuje dla każdej oferty i atrybutu wartość obecną i nową oraz wynik **change**, **no change** albo **skipped** z powodem, a nad nią zmiany mapowania kategorii,
-- **Apply** jest aktywne tylko wtedy, gdy podgląd zawiera zmianę, i wymaga potwierdzenia.
-
-Pomijane są oferty w trakcie weryfikacji InPost, oferty usuniętych produktów, oferty, których kategoria nie ma danego atrybutu, oraz wartości spoza słownika danej kategorii. Zmienione oferty już wystawione w InPost wysyła zadanie **Submission of changed offers**; szkice zmieniają się tylko w sklepie. Każda zmiana jest zapisywana w logu wtyczki.
-
-![Ekran edycji atrybutów wielu ofert](../img/user-guide/08-04-edycja-atrybutow.png)
-
-![Podgląd zmian przed zastosowaniem](../img/user-guide/08-05-podglad-zmian-atrybutow.png)
-
-#### Przykłady
-
-**Ta sama wartość w wielu ofertach.** Wszystkie kubki z kolekcji są produkowane w Polsce. Zaznacz ich oferty, wybierz **Edit attributes**, przy **Kraj pochodzenia** zaznacz pole wyboru, zostaw **Set value** i wpisz `Polska`. Kliknij **Preview changes**: przy każdej ofercie zobaczysz **—** → **Polska** i wynik **change**. Kliknij **Apply (N changes)** i potwierdź.
-
-**Pobieranie wartości z pola produktu.** Kod producenta jest w sklepie zapisany w SKU. Przy **Kod producenta** wybierz **Map to a WooCommerce field** i w drugiej liście **SKU**. Podgląd pokaże nad tabelą zmianę mapowania kategorii (np. **Kawa mielona · Kod producenta: — not mapped — → SKU**), a w tabeli SKU każdego produktu jako nową wartość. Po **Apply** także przyszłe oferty z tej kategorii będą pobierać kod producenta z SKU.
-
-**Usunięcie błędnej wartości.** Atrybut **Certyfikat** został wypełniony omyłkowo. Wybierz **Clear** – oferta przestanie go wysyłać, a zmiany produktu go nie uzupełnią. Jeśli wartość ma znów pochodzić z produktu, wybierz **Restore from product**.
-
-**Oferty z różnych kategorii.** Gdy zaznaczysz kawę i herbatę, atrybut **Kraj pochodzenia** występujący tylko w kategorii kawy zostanie zmieniony w ofertach kawy, a przy ofertach herbaty podgląd pokaże **skipped** z powodem „Kategoria oferty nie ma tego atrybutu”. To nie jest błąd – te oferty po prostu zostaną bez zmian.
+Akcja masowa **Edit attributes** zmienia wartości atrybutów InPost w wielu ofertach naraz (do 200). Opis znajdziesz w części III: [Edycja atrybutów wielu ofert](#edycja-atrybutów-wielu-ofert).
 
 ### Status polecenia i automatyczne ponawianie
 
@@ -1182,7 +1404,7 @@ Niżej znajduje się tabela kontroli. Każdy wiersz podaje nazwę sprawdzanego o
 | **Secret encryption** | **ERROR**, gdy zapisany sekret nie może zostać odczytany. | W **InPost -> Settings** wpisz ponownie **Client Secret**, zapisz ustawienia i połącz sklep ponownie. Jeśli niedawno zmieniano zabezpieczenia WordPressa, poproś administratora o sprawdzenie tej zmiany. |
 | **Image URLs** | **WARNING**, gdy adresy sklepu nie używają HTTPS i nie ustawiono alternatywnego adresu zdjęć. | Włącz HTTPS w sklepie. Jeśli adresy zdjęć wymagają osobnej konfiguracji, uzupełnij **Alternative image base URL** w **InPost -> Settings**. |
 | **API environment** | **WARNING** informuje, że sklep korzysta z testowego środowiska InPost. Oferty i zamówienia z tego środowiska nie trafiają na produkcję. | Jeśli sklep ma obsługiwać prawdziwe transakcje, sprawdź ustawienie **InPost sandbox** w **InPost -> Settings**. |
-| **Credentials** | **ERROR**, gdy brakuje **Client ID** lub **Client Secret**. | Uzupełnij dane otrzymane od InPost w **InPost -> Settings**. Nie udostępniaj ich w zgłoszeniu ani zrzucie ekranu. |
+| **Credentials** | **ERROR**, gdy brakuje **Client ID** lub **Client Secret**. | Uzupełnij dane wygenerowane w Merchant Portalu w **InPost -> Settings**. Nie udostępniaj ich w zgłoszeniu ani zrzucie ekranu. |
 | **OAuth2 authorization** | **ERROR**, gdy sklep nie ma aktywnego połączenia z InPost. | Otwórz **InPost -> Settings** i wybierz **Reconnect** albo **Connect to InPost**, zależnie od przycisku widocznego na ekranie. |
 | **Organization** | **ERROR**, gdy nie wybrano organizacji. **WARNING** oznacza wyłączenie integracji albo brak dostępu konta do wybranej organizacji. | W sekcji **Connection** wybierz właściwą **Organization**. Jeśli konto utraciło dostęp, przywróć uprawnienia po stronie InPost, użyj **Refresh organization list** albo wybierz organizację, do której konto ma dostęp. |
 | **API connectivity** | Ten wiersz pojawia się po użyciu **Check API connectivity**. **ERROR** oznacza brak odpowiedzi, **OK** oznacza, że API odpowiada. | Otwórz logi WooCommerce i sprawdź, czy połączenie z InPost oraz sieć sklepu działają prawidłowo. W razie powtarzającego się błędu poproś administratora sklepu o sprawdzenie połączenia. |
@@ -1526,6 +1748,17 @@ Dla `status` wynik **WARNING** sam w sobie nie powoduje niezerowego kodu. Wynik 
 
 Każdy opis zawiera objaw, możliwą przyczynę i kolejny krok. W komunikatach po angielsku pozostawiono dokładne brzmienie z panelu.
 
+### Połączenie i logowanie do InPost
+
+| Problem | Rozwiązanie |
+|---|---|
+| Logowanie do InPost kończy się błędem przekierowania (np. *redirect_uri mismatch*, *invalid redirect*) | Redirect URI w aplikacji w Merchant Portalu różni się od adresu pokazanego we wtyczce — [Pułapki Redirect URI](#pułapki-redirect-uri). |
+| InPost odrzuca poprawne Client ID / Client Secret | Sprawdź, czy **InPost sandbox** jest wyłączone. Dane z Merchant Portalu działają tylko w środowisku produkcyjnym. Zapisz ustawienia i kliknij **Reconnect**. |
+| Połączenie się udaje, ale część operacji kończy się błędem uprawnień (np. brak kategorii, błąd wysyłki oferty) | Aplikacja w portalu nie ma wszystkich [scope'ów](#utwórz-aplikację-w-merchant-portalu). Zaznacz brakujące, kliknij **Zapisz zmiany** w portalu, a we wtyczce **Reconnect**. |
+| Po ponownym wygenerowaniu Client Secret w portalu wtyczka traci połączenie | Poprzedni sekret przestał działać. Wpisz nowy w **InPost -> Settings**, zapisz ustawienia i kliknij **Reconnect**. |
+| Lista **Organization** jest pusta | Kliknij **Refresh organization list**. Jeśli nadal jest pusta, konto Merchant Portalu nie ma dostępu do organizacji — skontaktuj się z opiekunem w InPost. |
+| Oferty nie zmieniają statusu, zamówienia nie przychodzą | Zadania w tle nie są uruchamiane — [Zadania w tle (cron)](#zadania-w-tle-cron). |
+
 ### Oferty
 
 #### 1. Oferta nie przechodzi walidacji z powodu kategorii
@@ -1659,3 +1892,142 @@ Każdy opis zawiera objaw, możliwą przyczynę i kolejny krok. W komunikatach p
 **Przyczyna:** Twoja rola nie ma uprawnienia `manage_inpost_vonhalsky`, którego wtyczka wymaga do wyświetlenia menu i otwarcia ekranów.
 
 **Co zrobić:** Poproś administratora WordPressa o przyznanie roli uprawnienia `manage_inpost_vonhalsky`. Jeśli używasz własnej roli, samo prawo do zarządzania zamówieniami WooCommerce może nie wystarczyć. Po zmianie roli wyloguj się i zaloguj ponownie.
+
+### Pułapki Redirect URI
+
+Logowanie do InPost kończy się błędem, gdy Redirect URI w aplikacji w Merchant Portalu **choć trochę** różni się od adresu, który pokazuje wtyczka w **InPost -> Settings**, w panelu **Connection status**, w wierszu **Redirect URL to register with InPost**. Najczęstsze różnice:
+
+| Pułapka | Przykład błędu | Jak powinno być |
+|---|---|---|
+| `http` zamiast `https` | `http://sklep.pl/wp-json/inpost-vonhalsky/v1/oauth/callback` | `https://sklep.pl/wp-json/inpost-vonhalsky/v1/oauth/callback` |
+| `www` vs bez `www` | `https://www.sklep.pl/...` przy sklepie działającym na `https://sklep.pl` | Domena dokładnie taka jak w adresie sklepu |
+| Ukośnik na końcu | `.../oauth/callback/` | `.../oauth/callback` |
+| Zmiana bezpośrednich odnośników | Adres z `/wp-json/...` zapisany w portalu, a sklep ma w **Settings -> Permalinks** ustawienie **Plain** (wtedy adres ma postać `https://sklep.pl/?rest_route=/inpost-vonhalsky/v1/oauth/callback`) | Po każdej zmianie ustawień bezpośrednich odnośników skopiuj adres z wtyczki ponownie i zaktualizuj go w portalu |
+| Prefiks językowy (WPML, Polylang) | `https://sklep.pl/en/wp-json/...` | Dokładnie adres pokazany przez wtyczkę |
+| Literówka lub spacja przy wklejaniu | ` https://sklep.pl/...` | Skopiuj adres z wtyczki i wklej bez zmian |
+
+> Najpewniej: **zawsze kopiuj adres z panelu Connection status**, nie wpisuj go ręcznie. Po zmianie Redirect URI w portalu kliknij **Zapisz zmiany**, a we wtyczce **Reconnect**.
+
+### Kontakt ze wsparciem
+
+Jeśli problem nie ustępuje:
+
+1. Otwórz **InPost -> Status** i zrób zrzut ekranu tabeli kontroli oraz sekcji **Recent syncs**.
+2. Zapisz dokładną treść komunikatu błędu (z ekranu wtyczki albo z **WooCommerce -> Status -> Logs**, źródło `inpost-vonhalsky`).
+3. Skontaktuj się ze swoim opiekunem w InPost; pytania o API i Merchant Portal kieruj na [apiportal@inpost.pl](mailto:apiportal@inpost.pl). Dołącz opis problemu, zrzuty ekranu i komunikat błędu.
+
+> **Nie wysyłaj** Client Secret ani tokenów. Przed wysłaniem zrzutu ekranu zamaż Client ID i dane kupujących.
+
+---
+
+## Funkcje zaawansowane
+
+Funkcje poniżej nie są potrzebne do wystawienia pierwszej oferty. Sięgnij po nie, gdy podstawowa integracja działa.
+
+### Uzupełnianie ofert z katalogu InPost
+
+**Kto:** Ty. Funkcja jest domyślnie włączona; nie musisz jej konfigurować, żeby wystawić pierwszą ofertę.
+
+Gdy w **InPost -> Settings -> Offers** zaznaczono **InPost catalogue hints**, przy tworzeniu ofert roboczych z listy produktów wtyczka pyta katalog InPost o każdy produkt (po EAN, a bez EAN po nazwie):
+
+- produkt bez zmapowanej kategorii, ale z EAN, nie jest blokowany na ekranie wystawiania. Jeśli katalog zna produkt i jego kategoria jest zsynchronizowana, najbardziej szczegółowa kategoria sklepu produktu zostaje powiązana z tą kategorią InPost (pozostałe produkty tej kategorii też z tego skorzystają). Jeśli katalog go nie zna, produkt jest pomijany;
+- puste pola nowej oferty (marka, model, super model, numer producenta, wymiary) i atrybuty bez wartości są uzupełniane z katalogu.
+
+**Atrybuty z katalogu** są dopasowywane najpierw po identyfikatorze, a potem po nazwie. Katalog InPost często zwraca ten sam atrybut (np. „Kolor”) pod identyfikatorem z innej kategorii, więc dopasowanie po nazwie (**Hint attributes by name**, domyślnie włączone) jest zwykle tym, co pozwala skopiować wartości. Wartości słownikowe są dopasowywane do słownika kategorii tak jak w mapowaniu wartości; wartość bez odpowiednika i wartość nieliczbowa dla atrybutu liczbowego są pomijane.
+
+W formularzu oferty, w wierszu **InPost catalogue**, przycisk **Fill from the InPost catalogue** działa niezależnie od ustawienia:
+
+1. Wyszukaj po EAN albo po nazwie (pole jest wypełnione EAN-em oferty) i wybierz produkt z listy.
+2. Bez **Overwrite existing values** uzupełniane są tylko puste pola i atrybuty, których oferta nie wysyła. Z zaznaczoną opcją nadpisywane są także wartości ustawione ręcznie, a oferta przechodzi do kategorii z katalogu (jak przy **Change category…**).
+3. Kliknij **Fill in the offer**. Strona się przeładuje z podsumowaniem: ile atrybutów uzupełniono, ile dopasowano po nazwie i ile pominięto. Zapisz wcześniej zmiany w formularzu.
+
+Odpowiedzi katalogu są pamiętane przez **Hint cache lifetime** (domyślnie 24 h), więc ponowne zapytanie o ten sam EAN nie trafia do API. Wartości z katalogu są zapisywane jako osobne źródło: zmiany produktu ich nie nadpisują.
+
+![Ekran wystawiania: produkty bez zmapowanej kategorii z ostrzeżeniem o kategorii z katalogu](../img/user-guide/06-06-wystawianie-z-katalogu.png)
+
+![Panel Fill from the InPost catalogue w formularzu oferty](../img/user-guide/07-05-uzupelnij-z-katalogu.png)
+
+Przykład wystawienia z katalogu:
+
+1. W **Products** zaznacz produkty z kategorii sklepu, która nie ma jeszcze mapowania (np. „Kawa”), wybierz **List on InPost** i kliknij **Apply**.
+2. Na ekranie wystawiania produkty z EAN mają status **WARNINGS** z uwagą, że kategoria zostanie pobrana z katalogu InPost. Kliknij **Create draft offers**.
+3. Wtyczka pyta katalog o pierwszy produkt, mapuje kategorię „Kawa” na kategorię z katalogu (np. **Supermarket › Produkty spożywcze › Kawy › Kawa mielona**) i uzupełnia markę, model i atrybuty oferty.
+4. Kolejne produkty z „Kawy” korzystają już z tego mapowania; ich puste pola i atrybuty pasujące do tej kategorii też są uzupełniane z katalogu.
+5. Sprawdź utworzone szkice w **InPost -> Offers**. Produkty, których katalog nie zna, zostają pominięte z komunikatem – zmapuj ich kategorię ręcznie.
+
+Ponieważ mapowanie dotyczy całej kategorii sklepu, sprawdzaj kategorię pierwszej oferty z danej kategorii sklepu. Jeśli w jednej kategorii sklepu są różne rodzaje produktów, zmień kategorię oferty przez **Change category…** albo zmapuj kategorie sklepu ręcznie przed wystawieniem.
+
+### Edycja atrybutów wielu ofert
+
+**Kto:** Ty. Otwierasz ją z listy **InPost -> Offers**.
+
+Zaznacz oferty (do 200, także z różnych kategorii InPost), wybierz akcję masową **Edit attributes** i kliknij **Apply**. Na ekranie edycji:
+
+- lista zawiera atrybuty kategorii zaznaczonych ofert; atrybut o tej samej nazwie i typie w kilku kategoriach (np. „Kolor”) jest jedną pozycją, edytowaną we wszystkich; przy atrybucie widać typ, liczbę kategorii i ofert oraz zmapowane pole WooCommerce,
+- zaznacz do 20 atrybutów i dla każdego wybierz operację:
+  - **Set value** – wartość wpisana albo wybrana ze słownika; zapisana na stałe, synchronizacja produktu jej nie nadpisze; wartość słownikowa jest dopasowywana po nazwie w słowniku każdej kategorii,
+  - **Clear** – czyści wartość; wartość z produktu jej nie uzupełni,
+  - **Restore from product** – usuwa wartość ustawioną w ofercie; atrybut znów pochodzi z mapowania produktu,
+  - **Map to a WooCommerce field** – zapisuje wybrane pole w mapowaniu atrybutu we wszystkich kategoriach zaznaczonych ofert (dotyczy też innych i przyszłych ofert tych kategorii) i pobiera wartości z produktów,
+- kliknij **Preview changes**: tabela pokazuje dla każdej oferty i atrybutu wartość obecną i nową oraz wynik **change**, **no change** albo **skipped** z powodem, a nad nią zmiany mapowania kategorii,
+- **Apply** jest aktywne tylko wtedy, gdy podgląd zawiera zmianę, i wymaga potwierdzenia.
+
+Pomijane są oferty w trakcie weryfikacji InPost, oferty usuniętych produktów, oferty, których kategoria nie ma danego atrybutu, oraz wartości spoza słownika danej kategorii. Zmienione oferty już wystawione w InPost wysyła zadanie **Submission of changed offers**; szkice zmieniają się tylko w sklepie. Każda zmiana jest zapisywana w logu wtyczki.
+
+![Ekran edycji atrybutów wielu ofert](../img/user-guide/08-04-edycja-atrybutow.png)
+
+![Podgląd zmian przed zastosowaniem](../img/user-guide/08-05-podglad-zmian-atrybutow.png)
+
+#### Przykłady
+
+**Ta sama wartość w wielu ofertach.** Wszystkie kubki z kolekcji są produkowane w Polsce. Zaznacz ich oferty, wybierz **Edit attributes**, przy **Kraj pochodzenia** zaznacz pole wyboru, zostaw **Set value** i wpisz `Polska`. Kliknij **Preview changes**: przy każdej ofercie zobaczysz **—** → **Polska** i wynik **change**. Kliknij **Apply (N changes)** i potwierdź.
+
+**Pobieranie wartości z pola produktu.** Kod producenta jest w sklepie zapisany w SKU. Przy **Kod producenta** wybierz **Map to a WooCommerce field** i w drugiej liście **SKU**. Podgląd pokaże nad tabelą zmianę mapowania kategorii (np. **Kawa mielona · Kod producenta: — not mapped — → SKU**), a w tabeli SKU każdego produktu jako nową wartość. Po **Apply** także przyszłe oferty z tej kategorii będą pobierać kod producenta z SKU.
+
+**Usunięcie błędnej wartości.** Atrybut **Certyfikat** został wypełniony omyłkowo. Wybierz **Clear** – oferta przestanie go wysyłać, a zmiany produktu go nie uzupełnią. Jeśli wartość ma znów pochodzić z produktu, wybierz **Restore from product**.
+
+**Oferty z różnych kategorii.** Gdy zaznaczysz kawę i herbatę, atrybut **Kraj pochodzenia** występujący tylko w kategorii kawy zostanie zmieniony w ofertach kawy, a przy ofertach herbaty podgląd pokaże **skipped** z powodem „Kategoria oferty nie ma tego atrybutu”. To nie jest błąd – te oferty po prostu zostaną bez zmian.
+
+### Inne funkcje opisane w części II
+
+| Funkcja | Gdzie |
+|---|---|
+| Ceny InPost: zmiana procentowa i zaokrąglenie dla wszystkich ofert | [3. Ustawienia → InPost prices](#inpost-prices) |
+| Cena ręczna pojedynczej oferty | [7. Edycja oferty → Sekcje formularza](#sekcje-formularza) |
+| Zmiana kategorii InPost istniejącej oferty | [Zmiana kategorii InPost](#zmiana-kategorii-inpost) |
+| Ręczne dopasowanie wartości sklepu do słownika InPost | [Mapowanie wartości na słownik](#mapowanie-wartości-na-słownik) |
+| Kopiowanie mapowania atrybutów z innej kategorii | [Kopiowanie mapowania z innej kategorii](#kopiowanie-mapowania-z-innej-kategorii) |
+| Komendy serwera (dla IT) | [12. Komendy WP-CLI](#12-komendy-wp-cli) |
+
+---
+
+## Słowniczek
+
+| Pojęcie | Znaczenie |
+|---|---|
+| **Merchant Portal** | Panel InPost dla sprzedawców; tworzysz w nim aplikację i dane dostępowe dla wtyczki. |
+| **Aplikacja (API)** | Wpis w Merchant Portalu, przez który wtyczka łączy się z InPost; ma Client ID, Client Secret, Redirect URI i scope'y. |
+| **Client ID / Client Secret** | Login i hasło aplikacji do API InPost. Secret jest poufny jak hasło. |
+| **OAuth2** | Standard bezpiecznego logowania: wtyczka przekierowuje do InPost, logujesz się tam i zatwierdzasz dostęp, a wtyczka dostaje token (bez poznawania Twojego hasła). |
+| **Token** | Przepustka do API wydana po połączeniu; wtyczka odnawia ją automatycznie. |
+| **Redirect URI** | Adres w Twoim sklepie, na który InPost wraca po zalogowaniu; musi być identyczny we wtyczce i w portalu. |
+| **Scope** | Zakres uprawnień aplikacji, np. `api:offers:write` = prawo do tworzenia i zmiany ofert. |
+| **Sandbox / produkcja** | Środowisko testowe InPost / środowisko prawdziwej sprzedaży. Dane z Merchant Portalu są produkcyjne. |
+| **Organizacja** | Konto sprzedawcy w InPost, w ramach którego wystawiasz oferty. |
+| **Cron / WP-Cron** | Harmonogram zadań. WP-Cron to wbudowany harmonogram WordPressa, uruchamiany przy odwiedzinach strony; systemowy cron uruchamia go niezależnie od ruchu. |
+| **Scheduled Actions (Action Scheduler)** | Kolejka zadań WooCommerce, w której wtyczka zapisuje swoje zadania w tle (**WooCommerce -> Status -> Scheduled Actions**). |
+| **WP-CLI / komenda** | Polecenie wpisywane na serwerze (np. `wp inpost-vh status`) — robi to IT. |
+| **HPOS** | Nowy sposób przechowywania zamówień w WooCommerce; wtyczka obsługuje go i klasyczny sposób. |
+| **SKU** | Twój wewnętrzny kod produktu. |
+| **EAN / GTIN** | Kod kreskowy produktu (8, 12, 13 lub 14 cyfr). |
+| **MPN (numer producenta)** | Numer katalogowy nadany przez producenta. |
+| **GPSR** | Unijne rozporządzenie o ogólnym bezpieczeństwie produktów — wymaga m.in. danych producenta i informacji o bezpieczeństwie. |
+| **Kategoria końcowa (liść)** | Najniższy poziom drzewa kategorii InPost; tylko do niej można przypisać ofertę. |
+| **Atrybut WooCommerce** | Cecha produktu w sklepie, np. kolor albo rozmiar (**Products -> Attributes**). |
+| **Wariant** | Wersja produktu zmiennego, np. rozmiar M; każdy wariant to osobna oferta InPost. |
+| **Atrybut InPost** | Parametr wymagany lub opcjonalny w kategorii InPost (np. „Kolor”); jego wartość wtyczka bierze z atrybutu, pola produktu albo stałej wartości. |
+| **Słownik** | Zamknięta lista dopuszczalnych wartości atrybutu InPost. |
+| **Oferta robocza (Draft)** | Oferta zapisana tylko w sklepie, jeszcze niewysłana do InPost. |
+| **Weryfikacja** | Sprawdzenie oferty przez InPost po wysłaniu (statusy **Sent** / **Processing**) przed publikacją. |
+| **Katalog InPost** | Baza produktów InPost, z której wtyczka może uzupełniać dane ofert po EAN albo nazwie. |
+| **ShipX** | Wtyczka InPost do tworzenia przesyłek i etykiet. |

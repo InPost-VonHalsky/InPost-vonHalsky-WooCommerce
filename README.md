@@ -24,7 +24,7 @@ WordPress 6.5+ · WooCommerce 8.0 – 11.1 · PHP 8.1+ · User guide: [English](
 - **WooCommerce** 8.0 or later (tested up to 11.1), active before the plugin is activated
 - **PHP** 8.1 or later, with `curl`, `json`, `mbstring` and `openssl`
 - Working WP-Cron, or a system cron that runs WP-Cron every minute
-- **InPost von Halsky API credentials** (Client ID and Client Secret)
+- **InPost von Halsky API credentials** (Client ID and Client Secret) — you generate them yourself by creating an application in the [InPost Merchant Portal](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1); see the [user guide](docs/en/user-guide.md#2-connecting-to-inpost)
 - **Composer** 2 is needed only to build the plugin from source
 
 ## Installation

@@ -3,7 +3,7 @@
  * Plugin Name:       InPost VonHalsky
  * Plugin URI:        https://inpost.pl/
  * Description:       Integracja WooCommerce z marketplace InPost (InPost Buy): synchronizacja kategorii i atrybutów, mapowanie, oferty, zamówienia i zdarzenia.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
@@ -28,7 +28,7 @@ if ( defined( 'INPOST_VH_VERSION' ) ) {
 	return;
 }
 
-const INPOST_VH_VERSION     = '1.0.0';
+const INPOST_VH_VERSION     = '1.0.1';
 const INPOST_VH_DB_VERSION  = '1.1.3';
 const INPOST_VH_PLUGIN_FILE = __FILE__;
 

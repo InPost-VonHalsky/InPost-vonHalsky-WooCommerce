@@ -1,12 +1,32 @@
 # InPost plugin for WooCommerce - user guide
 
-Plugin version 1.0.0 · WordPress 7.1 · WooCommerce 10.9
+> 🇵🇱 Wersja polska: [../pl/user-guide.md](../pl/user-guide.md)
+
+Plugin version 1.0.1 · WordPress 6.5+ · WooCommerce 8.0–11.1 · PHP 8.1+
+
+> **How to use this guide.** The guide has three parts:
+>
+> 1. **[Quick start](#quick-start--10-steps)** — 10 steps from installation to your first published offer and first order. Each step ends with a **"✅ Success when…"** checkpoint. Start here.
+> 2. **[Detailed documentation](#detailed-documentation)** — a description of every screen and setting. The **"More"** links in the Quick start lead to the right place.
+> 3. **[Advanced features](#advanced-features)** — filling offers from the InPost catalogue and editing the attributes of many offers at once. You do not need them to get started.
+>
+> Each step says **who** does it: **You** (the person running the store) or **IT** (the server administrator or hosting company). Technical terms are explained in the [Glossary](#glossary).
+>
+> **Labels on screen.** The plugin panel follows the WordPress language. This guide uses the English labels, which is also the language of the screenshots. In a WordPress installation set to Polish, the same fields and buttons have Polish names.
 
 ## Contents
 
+**Part I — Getting started**
+
+- [Who does what](#who-does-what)
+- [Prerequisites](#prerequisites)
+- [Quick start — 10 steps](#quick-start--10-steps)
+
+**Part II — [Detailed documentation](#detailed-documentation)**
+
 - [Introduction](#introduction)
-- [1. Installation](#1-installation)
-- [2. Connecting to InPost](#2-connecting-to-inpost)
+- [1. Installation](#1-installation) (including [Background jobs (cron)](#background-jobs-cron) with a [message for IT](#message-for-the-administrator--hosting-company))
+- [2. Connecting to InPost](#2-connecting-to-inpost) (including [the Merchant Portal application](#create-an-application-in-the-merchant-portal))
 - [3. Settings](#3-settings)
 - [4. Category mapping](#4-category-mapping)
 - [5. Attribute mapping](#5-attribute-mapping)
@@ -16,8 +36,216 @@ Plugin version 1.0.0 · WordPress 7.1 · WooCommerce 10.9
 - [9. Orders from InPost](#9-orders-from-inpost)
 - [10. WooCommerce emails for InPost orders](#10-woocommerce-emails-for-inpost-orders)
 - [11. Integration status and diagnostics](#11-integration-status-and-diagnostics)
-- [12. WP-CLI commands](#12-wp-cli-commands)
-- [13. Troubleshooting](#13-troubleshooting)
+- [12. WP-CLI commands](#12-wp-cli-commands) (for IT)
+- [13. Troubleshooting](#13-troubleshooting) (including [Redirect URI pitfalls](#redirect-uri-pitfalls) and [Contacting support](#contacting-support))
+
+**Part III — [Advanced features](#advanced-features)**
+
+- [Filling offers from the InPost catalogue](#filling-offers-from-the-inpost-catalogue)
+- [Editing the attributes of many offers](#editing-the-attributes-of-many-offers)
+- [Other features described in Part II](#other-features-described-in-part-ii)
+
+**[Glossary](#glossary)**
+
+---
+
+## Who does what
+
+| Task | Who | Where |
+|---|---|---|
+| Installing the plugin from a `.zip` file | You (or IT) | WordPress admin → **Plugins** |
+| System cron — only for a low-traffic store or when WP-Cron is disabled | **IT** / hosting | Store server |
+| Creating the application and credentials (Client ID, Client Secret) | You | InPost Merchant Portal |
+| Connecting the plugin to InPost, mapping categories and attributes, listing offers | You | WordPress admin → **InPost** |
+| Handling orders and shipments | You | WordPress admin → **WooCommerce → Orders**, **InPost → Orders**, your shipping plugin (e.g. ShipX) |
+| WP-CLI commands, server logs | **IT** | Store server |
+
+---
+
+## Prerequisites
+
+Check these before you start — gaps in this list are the most common cause of problems with the first offer.
+
+**Account and credentials (You)**
+
+- An **InPost Merchant Portal** account with access to creating API applications. If you do not have one, contact your InPost account manager.
+- **You generate the Client ID and Client Secret yourself** in the Merchant Portal by creating an application for your store ([step 3](#step-3--application-in-the-merchant-portal)). InPost does not send these credentials.
+- A WordPress administrator account (or a role that can manage WooCommerce).
+
+**Store server (IT)**
+
+- WordPress 6.5 or later, WooCommerce 8.0 or later (tested up to 11.1), PHP 8.1 or later with the `curl`, `json`, `mbstring` and `openssl` extensions.
+- The store is publicly available over **HTTPS** (InPost downloads offer images over HTTPS only, and the return address after sign-in must also be HTTPS).
+- Working **background jobs**. The built-in WP-Cron, which runs on site visits, is usually enough. With low traffic or when WP-Cron is disabled, you need a system cron run every minute ([Background jobs (cron)](#background-jobs-cron)).
+
+**Products (You)** — before listing offers:
+
+- store currency **PLN** (InPost sells in PLN; the plugin sends prices in the store currency),
+- a **price** above zero and a product **tax class** (when the rate cannot be determined, the plugin uses **Default VAT rate** — 23% by default),
+- at least one **image** reachable from the internet over **HTTPS** (InPost does not accept images over HTTP),
+- an **EAN/GTIN** with a valid check digit, or **brand + manufacturer part number (MPN)** — [Product requirements](#product-requirements),
+- a name, brand and description (a description shorter than 100 characters gives a warning),
+- a WooCommerce **product category** that you will map to an InPost category,
+- for products covered by GPSR — manufacturer details (name and email or phone) and safety information.
+
+**Shipments (You, optional)**
+
+- The plugin imports orders with the delivery type and parcel locker code, but **does not create shipments or labels**. You prepare shipments in your usual process, e.g. in the **InPost ShipX** plugin — [ShipX and marketplace orders](#shipx-and-marketplace-orders).
+
+---
+
+## Quick start — 10 steps
+
+Follow the steps in order. Each one ends with a **✅ Success when…** checkpoint — do not move on until you see it. Details are behind the **More** link.
+
+### Step 1 — Install the plugin
+
+**Who:** You (`.zip` file) or IT.
+
+1. Download the plugin ZIP file from [GitHub Releases](https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce/releases) (the *Assets* section). Do not use the **Code → Download ZIP** button — that file does not contain the required libraries.
+2. In the WordPress admin, open **Plugins → Add New → Upload Plugin**, select the file and click **Install Now**, then **Activate Plugin**.
+
+✅ **Success when** the left menu shows **InPost** with the submenu **Start**, **Offers**, **Orders**, **Category mapping**, **Attribute mapping**, **Events**, **Settings** and **Status**, and there is no red notice about missing requirements at the top of the screen.
+
+More: [1. Installation](#1-installation).
+
+### Step 2 — Background jobs (cron)
+
+**Who:** You (check). IT / hosting — only if a system cron is needed.
+
+The plugin downloads orders, sends offer changes and refreshes statuses and the catalogue in the background. **Without working background jobs, offers do not change status and orders do not reach the store.**
+
+**Usually you do not need to configure anything.** WordPress has a built-in WP-Cron that runs jobs when someone visits the store. WooCommerce also runs them while someone works in the admin panel. With regular store traffic this is enough.
+
+A system cron (a server scheduler that does not depend on traffic) is needed when:
+
+- the store has little traffic — jobs then wait for the next visit, e.g. an order paid at night reaches WooCommerce only in the morning;
+- the hosting provider has disabled WP-Cron (`DISABLE_WP_CRON`) — without a system cron, jobs do not run at all;
+- the checkpoint below shows delays.
+
+In that case, send your administrator or hosting company the [ready-made message](#message-for-the-administrator--hosting-company) asking for a system cron every minute.
+
+✅ **Success when** in **InPost → Status** the **Action Scheduler**, **Job queue** and **Cron** (if shown) rows of the checks table show no warnings, and in **WooCommerce → Status → Scheduled Actions**, **Pending** tab, jobs in the `inpost-vonhalsky` group are not more than a few minutes overdue.
+
+More: [Background jobs (cron)](#background-jobs-cron).
+
+### Step 3 — Application in the Merchant Portal
+
+**Who:** You.
+
+1. In WordPress, open **InPost → Settings**. In the **Connection status** panel, select and copy the address next to **Redirect URL to register with InPost**.
+2. Log in to the [Merchant Portal](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1) and create an application as described in the [InPost API documentation](https://inpsa-api-portal.inpost-group.com/#) (**Docs → Configuration** menu).
+3. Paste the address copied in step 1 as the **Redirect URI** — without any changes.
+4. In the **Scope** section, tick **all five** scopes from the [list of required scopes](#create-an-application-in-the-merchant-portal) and click **Save changes**.
+5. Copy the **Client ID** and **Client Secret**. Treat the secret like a password.
+
+✅ **Success when** you have the Client ID and Client Secret, and the application in the portal has the Redirect URI saved and 5 scopes ticked.
+
+More: [Create an application in the Merchant Portal](#create-an-application-in-the-merchant-portal).
+
+### Step 4 — Connect to InPost
+
+**Who:** You.
+
+1. In **InPost → Settings**, **Connection** section, check that **InPost sandbox** is **disabled**. Merchant Portal credentials are production credentials, and the plugin connects to production by default — do not change the API URLs.
+2. Enter the **Client ID** and **Client Secret** → click **Save settings**.
+3. In the **Connection status** panel, click **Connect to InPost**. The InPost sign-in page opens: sign in with your Merchant Portal account and approve the application's access to your account (consent screen). The window closes by itself.
+4. In the **Organization** list, select your store's organization (if the list is empty, click **Refresh organization list**) → **Save settings**.
+5. Click **Test connection**, then **Test API**.
+
+✅ **Success when** the panel shows **CONNECTED** and the message **Connected to InPost.**, **Test connection** succeeds, and **Test API** shows the number of downloaded categories.
+
+More: [2. Connecting to InPost](#2-connecting-to-inpost). Sign-in error? [Redirect URI pitfalls](#redirect-uri-pitfalls).
+
+### Step 5 — First category download
+
+**Who:** You.
+
+The plugin refreshes the InPost category catalogue automatically once a day (02:00 by default). Do not wait until the night — start the first download manually:
+
+1. Open **InPost → Status** and click **Sync categories**.
+2. After the categories are downloaded, the plugin starts downloading attributes by itself. The first attribute download covers every InPost category and can take up to tens of minutes — you can move on to step 6 meanwhile.
+
+✅ **Success when** the category run in **Recent syncs** has the status **COMPLETED**, and **InPost → Category mapping** shows the **New mapping** form.
+
+More: [When you can start mapping](#when-you-can-start-mapping).
+
+### Step 6 — Default offer data
+
+**Who:** You.
+
+In **InPost → Settings**, fill in once the data that goes into every offer:
+
+- **Offers** — **Default shipping time (days)**, **Default VAT rate**, **Default returns policy** and **Default complaints policy**,
+- **Product field mapping** — which product fields hold the EAN, brand and manufacturer number, if your store keeps them in custom fields,
+- **Manufacturer and GPSR** — default manufacturer details and product safety information (or tick that your products do not require GPSR information),
+- **InPost prices** — keep the defaults (prices as in the store) or set a percentage change and rounding.
+
+Click **Save settings**.
+
+✅ **Success when** a settings-saved notice appears at the top of the screen after saving, with no red field errors.
+
+More: [3. Settings](#3-settings).
+
+### Step 7 — Category mapping
+
+**Who:** You.
+
+1. Open **InPost → Category mapping**.
+2. In **New mapping**, type at least two characters of an InPost category name and select a leaf category (or click **Browse tree**).
+3. In **Store categories**, select the WooCommerce categories with the products you want to list → **Add mapping**.
+4. Repeat for every store category you want to list from.
+
+✅ **Success when** the categories of your pilot products are on the **Existing mappings** list, and the **Store category mapping** check in **InPost → Status** shows no warning.
+
+More: [4. Category mapping](#4-category-mapping).
+
+### Step 8 — Attribute mapping
+
+**Who:** You.
+
+1. Open **InPost → Attribute mapping**. Categories with gaps are at the top of the list.
+2. Click a category and, for every **required** attribute, choose the value source: a WooCommerce attribute, a product field or a fixed value, and save your changes.
+3. For dictionary attributes (a list of InPost values), check that your store values have matches — [Dictionary values](#dictionary-values).
+
+✅ **Success when** the categories of your pilot products have the status **COMPLETE** (instead of e.g. **4 MISSING**).
+
+More: [5. Attribute mapping](#5-attribute-mapping).
+
+### Step 9 — Pilot: 1–3 products
+
+**Who:** You.
+
+Before listing your whole catalogue, test the process on a few products:
+
+1. **Products → All Products** — select 1–3 products → choose **List on InPost** in **Bulk actions** → **Apply**.
+2. Check the preview: **Ready**, **With warnings**, **Blocked** (will be skipped). Click the button that creates draft offers (**Create draft offers for N products**).
+3. Open **InPost → Offers**, click **Edit** next to an offer, fix the errors from the validation panel and click **Save and send to InPost**. You can also select offers on the list and use the **Send to InPost** bulk action.
+4. Watch the status on the offer list: **Sent** → **Processing** (InPost is checking the offer) → **Created** → **Published**.
+
+✅ **Success when** the offers have the status **Published**. InPost's check can take a while — the plugin refreshes statuses by itself (every 3–5 minutes by default); for a single offer you can click **Refresh**. **Rejected**, **Validation error** or **Not created**: [Understand offer statuses](#understand-offer-statuses).
+
+Then list the rest of your products the same way. More: [6. Listing products on InPost](#6-listing-products-on-inpost), [7. Editing an offer](#7-editing-an-offer).
+
+### Step 10 — Orders and shipments
+
+**Who:** You.
+
+1. InPost orders appear in **InPost → Orders** and as regular orders in **WooCommerce → Orders** — after the buyer pays, usually within a quarter of an hour (orders are imported every 10 minutes, events every 5 minutes). Unpaid orders (**Awaiting payment**) are not created in the store yet.
+2. In **InPost → Settings → Transactional emails**, keep **Block selected emails for InPost orders** enabled — InPost notifies the buyer itself.
+3. Prepare the shipment in your usual process (e.g. in the InPost ShipX plugin), using the parcel locker code shown on the order.
+
+✅ **Success when** the first InPost order is visible in **WooCommerce → Orders** with the status **Processing**.
+
+More: [9. Orders from InPost](#9-orders-from-inpost), [10. WooCommerce emails for InPost orders](#10-woocommerce-emails-for-inpost-orders).
+
+> **Day to day:** **InPost → Status** shows whether everything works and what needs attention — [11. Integration status and diagnostics](#11-integration-status-and-diagnostics).
+
+---
+
+## Detailed documentation
+
+Below is a description of every screen and setting of the plugin, in the order of the Quick start.
 
 ## Introduction
 
@@ -40,16 +268,7 @@ After you activate the plugin, the **InPost** menu appears in the WordPress admi
 
 The **List products on InPost** command is not a separate menu item. Open it from the WooCommerce product list.
 
-### Recommended first-time setup order
-
-1. Install and activate the plugin.
-2. Connect your store to InPost and select an organization.
-3. Check the default settings.
-4. Map your store's categories to InPost categories.
-5. Set up attribute mappings.
-6. Select products and list them on InPost.
-7. Check offer statuses and correct product data when the panel shows an error or warning.
-8. Check the list of orders imported from the marketplace.
+The order of the first-time setup is described in [Quick start — 10 steps](#quick-start--10-steps).
 
 ### What happens automatically after setup
 
@@ -74,7 +293,7 @@ You still sync categories and attributes, create mappings, select products, chec
 
 ### How to read this guide
 
-- Bold text indicates a label shown on screen. The plugin panel is displayed in English, so button, field, and screen names remain in English.
+- Bold text indicates a label shown on screen. The plugin panel follows the WordPress language; this guide uses the English labels, which is also the language of the screenshots. In a WordPress installation set to Polish, the same fields and buttons have Polish names.
 - **InPost -> Settings** means you first open **InPost**, then select **Settings**.
 - Steps are numbered. Follow them in the order shown.
 
@@ -111,6 +330,39 @@ The **InPost** menu requires the WordPress `manage_inpost_vonhalsky` capability.
 ![Plugin row in the WordPress plugin list](../img/user-guide/01-01-plugin-row.png)
 *Fig. Plugin row after activation. The Deactivate link means the plugin is active.*
 
+### Background jobs (cron)
+
+**Cron** is a job scheduler — it runs a given command automatically, e.g. every minute. The plugin does all of its InPost synchronisation in the background: it downloads orders and events, sends offer changes, checks the results of submitted commands and refreshes the category catalogue. The jobs go into the WooCommerce queue (**WooCommerce -> Status -> Scheduled Actions**, group `inpost-vonhalsky`). WP-Cron runs the queue on store visits, and WooCommerce also runs it while someone works in the admin panel (at most once a minute).
+
+**A system cron is not mandatory.** With regular store traffic WP-Cron is enough and nothing needs to be configured. It has two limitations, though:
+
+- when nobody visits the store or the admin panel for a long time, jobs wait — orders and offer status changes appear only after the next visits;
+- some hosting providers disable WP-Cron (the `DISABLE_WP_CRON` constant in `wp-config.php`) — without a system cron, jobs then do not run at all.
+
+That is why, for low-traffic stores and always when WP-Cron is disabled, we recommend that the **server administrator or hosting company** set up a system cron that runs every minute. This cannot be done in the WordPress admin — the easiest way is to send them the ready-made message below.
+
+**You only do the connection setup, the mappings and the choice of products to list by hand** — after that, offer updates and order imports happen automatically.
+
+#### Message for the administrator / hosting company
+
+Copy it, fill in the store address and send it to your administrator or the hosting company's technical support:
+
+> Hello,
+>
+> please add a cron job for the WordPress/WooCommerce store at [store address]. The job should run **every minute**, under the user account the store runs as. If WP-CLI is available on the server:
+>
+> `* * * * * cd /path/to/wordpress && wp cron event run --due-now --quiet`
+>
+> where `/path/to/wordpress` is the directory containing `wp-config.php`. If WP-CLI is not available, please call this address every minute:
+>
+> `* * * * * curl -s "https://[store address]/wp-cron.php?doing_wp_cron" > /dev/null 2>&1`
+>
+> Once the cron job runs, you can add the line `define( 'DISABLE_WP_CRON', true );` to `wp-config.php` so that WordPress does not run jobs on page visits.
+>
+> Thank you.
+
+After the cron job is set up, check **InPost -> Status**. When WP-Cron is disabled, a **Cron** row appears in the checks table: **OK** means the system cron runs the jobs, and **WARNING** means jobs have been waiting for more than 10 minutes. Details: [Background jobs](#background-jobs).
+
 ### Update the plugin
 
 1. Download the ZIP package for the newer version from [GitHub Releases](https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce/releases).
@@ -136,18 +388,40 @@ If the site administrator previously enabled the option to delete integration da
 
 ## 2. Connecting to InPost
 
-InPost provides the connection credentials, **Client ID** and **Client Secret**. Do not enter your WordPress admin or customer account login details in these fields.
+The plugin connects to InPost through an **application** created in the InPost Merchant Portal. **You generate the Client ID and Client Secret yourself** in the Merchant Portal by creating an application for your store — InPost does not send these credentials. Do not enter your WordPress admin or customer account login details in these fields.
+
+You need an **InPost Merchant Portal** account with access to creating API applications. If you do not have one, contact your InPost account manager.
+
+### Create an application in the Merchant Portal
+
+1. In WordPress, open **InPost -> Settings** and, in the **Connection status** panel, copy the address shown next to **Redirect URL to register with InPost**. It usually looks like `https://your-store.com/wp-json/inpost-vonhalsky/v1/oauth/callback`.
+2. Log in to the [Merchant Portal](https://account.inpost-group.com/auth?client_id=merchant-portal&nrc=1) and create an application as described in the [InPost API documentation](https://inpsa-api-portal.inpost-group.com/#) (**Docs → Configuration** menu).
+3. Paste the address copied in step 1 as the **Redirect URI**. It must be **identical** — same protocol (`https`), same domain (with or without `www`) and same path, with no extra trailing slash.
+4. In the **Scope** section, tick **all five** scopes from the table below and click **Save changes**.
+5. Copy the generated **Client ID** and **Client Secret**.
+
+| Scope | What the plugin uses it for |
+|---|---|
+| `api:categories:read` | Downloading the InPost category and attribute tree |
+| `api:offers:read` | Reading offers: statuses, verification results, offer events |
+| `api:offers:write` | Creating and updating offers: prices, stock, images, attributes, closing and resuming |
+| `api:orders:read` | Importing orders and order events |
+| `api:orders:write` | Order operations — the plugin requests this scope when connecting |
+
+> **A missing scope** usually shows up like this: the connection succeeds, but some operations then fail with a permission error (e.g. no categories, or an error when sending an offer). Tick the missing scopes in the portal, click **Save changes**, then click **Reconnect** in the plugin.
+
+**Treat the Client Secret like a password**: do not send it by e-mail or chat, keep it in a password manager. If you regenerate the Client Secret in the portal, the previous one stops working — enter the new one in the plugin, save the settings and reconnect the store.
 
 ### Enter your credentials and start authorization
 
 1. Open **InPost -> Settings**.
-2. Enter the **Client ID** and **Client Secret** you received.
+2. Enter the **Client ID** and **Client Secret** generated in the Merchant Portal.
 3. Click **Save settings**.
 4. In the **Connection status** panel, click **Connect to InPost**.
 5. In the InPost window that opens, sign in if prompted, then approve the access needed to manage your store's offers and orders.
 6. When authorization is complete, the window closes and the settings screen shows **CONNECTED** and the message **Connected to InPost.**
 
-If your browser blocks the pop-up window, authorization opens in the current tab. When you return to settings, check that the status has changed to **CONNECTED**. If authorization does not complete, read the message next to the status, correct the details, or ask InPost to check the access configuration.
+If your browser blocks the pop-up window, authorization opens in the current tab. When you return to settings, check that the status has changed to **CONNECTED**. If authorization does not complete, read the message next to the status, correct the details, or check the application's Redirect URI and scopes in the Merchant Portal.
 
 After you save the **Client Secret**, the panel does not show its value. The field stays blank, and the saved secret is marked as retained. Leave this field blank when saving settings again if you do not want to change the secret.
 
@@ -181,7 +455,7 @@ These are two different checks. Use **Test connection** if you suspect an author
 
 ### If a test fails
 
-1. If **Test connection** returns an error, check **Client ID**, **Client Secret**, and the URLs for the active environment. Save your changes and click **Reconnect**.
+1. If **Test connection** returns an error, check **Client ID**, **Client Secret** (compare them with the application in the Merchant Portal), and the URLs for the active environment. Save your changes and click **Reconnect**.
 2. If **Test connection** works but **Test API** does not, check the selected **Organization**, the **API URL**, and whether your InPost account has API access. Click **Reconnect**, then try **Test API** again.
 3. Open **InPost -> Status** and the logs in **WooCommerce -> Status -> Logs**. If the message still does not point to the cause, share it with your store administrator or InPost account manager.
 
@@ -218,12 +492,12 @@ Open **InPost -> Settings**. Settings are grouped by purpose. The screenshots sh
 
 ### Connection
 
-Enter the credentials you received from InPost, select an organization, and choose which set of URLs to use here. Chapter 2 explains how to connect your store.
+Enter the credentials generated in the Merchant Portal, select an organization, and choose which set of URLs to use here. Chapter 2 explains how to connect your store.
 
 | Field | Purpose | Default / recommendation |
 |---|---|---|
-| **Client ID** | Identifies the store in the InPost access configuration. | Blank. Enter the value you received from InPost. |
-| **Client Secret** | The other part of the store's connection credentials. | Blank. Enter the secret you received from InPost. It is not displayed again after you save it. |
+| **Client ID** | Identifies the store in the InPost access configuration. | Blank. Enter the value generated in the Merchant Portal. |
+| **Client Secret** | The other part of the store's connection credentials. | Blank. Enter the secret generated in the Merchant Portal. It is not displayed again after you save it. |
 | **InPost sandbox** | Selects the test URL set instead of the standard set. | Disabled. Enable it only if InPost gave you test credentials. |
 | **API URL** | The address of the main InPost service, used when **InPost sandbox** is disabled. | Production URL set by default. Do not change it unless InPost advises you to. |
 | **Authorization service URL** | The address of the service that opens the InPost sign-in and connection consent screens. | Production URL set by default. Leave it unchanged unless InPost advises you otherwise. |
@@ -623,34 +897,7 @@ If InPost does not know the product, you will see **InPost does not know this pr
 
 ### Filling from the InPost catalogue
 
-When **InPost catalogue hints** is selected in **InPost -> Settings -> Offers**, creating draft offers from the products list asks the InPost catalogue about every product (by EAN, or by name when there is no EAN):
-
-- a product without a mapped category but with an EAN is not blocked on the listing screen. If the catalogue knows the product and its category is synced, the product's most specific store category is linked to that InPost category (other products of that store category benefit too). If the catalogue does not know it, the product is skipped;
-- empty fields of the new offer (brand, model, super model, manufacturer number, dimensions) and attributes without a value are filled from the catalogue.
-
-**Catalogue attributes** are matched by ID first, then by name. The InPost catalogue often returns the same attribute (e.g. “Kolor”) under an ID from another category, so matching by name (**Hint attributes by name**, enabled by default) is usually what lets the values be copied. Dictionary values are matched against the category's dictionary as in value mapping; a value without a match and a non-numeric value for a numeric attribute are skipped.
-
-On the offer form, in the **InPost catalogue** row, the **Fill from the InPost catalogue** button works regardless of the setting:
-
-1. Search by EAN or by name (the field is pre-filled with the offer's EAN) and choose a product from the list.
-2. Without **Overwrite existing values** only empty fields and attributes the offer does not send are filled. With it, values set manually are replaced as well and the offer moves to the catalogue's category (as with **Change category…**).
-3. Click **Fill in the offer**. The page reloads with a summary: how many attributes were filled, how many were matched by name and how many were skipped. Save your changes on the form first.
-
-Catalogue answers are kept for **Hint cache lifetime** (24 h by default), so asking about the same EAN again does not reach the API. Values from the catalogue are stored as a source of their own: product changes do not overwrite them.
-
-![Listing screen: products without a mapped category, with the catalogue category warning](../img/user-guide/06-06-wystawianie-z-katalogu.png)
-
-![Fill from the InPost catalogue panel in the offer form](../img/user-guide/07-05-uzupelnij-z-katalogu.png)
-
-Example of listing from the catalogue:
-
-1. In **Products**, select products from a store category that has no mapping yet (e.g. "Coffee"), choose **List on InPost** and click **Apply**.
-2. On the listing screen, products with an EAN have the **WARNINGS** status with a note that the category will be taken from the InPost catalogue. Click **Create draft offers**.
-3. The plugin asks the catalogue about the first product, maps "Coffee" to the catalogue category (e.g. **Supermarket › Produkty spożywcze › Kawy › Kawa mielona**) and fills in the offer's brand, model and attributes.
-4. The other products from "Coffee" use that mapping; their empty fields and the attributes that fit this category are filled from the catalogue as well.
-5. Check the created drafts in **InPost -> Offers**. Products the catalogue does not know are skipped with a message – map their category manually.
-
-Because the mapping covers the whole store category, check the category of the first offer from each store category. If one store category holds different kinds of products, change the offer's category with **Change category…** or map the store categories manually before listing.
+The plugin can fill the category, fields and attributes of new offers with data from the InPost catalogue (by EAN or product name). This feature is described in Part III: [Filling offers from the InPost catalogue](#filling-offers-from-the-inpost-catalogue).
 
 ### Product requirements
 
@@ -921,38 +1168,13 @@ You can reopen an offer only when its status is **Closed**, **Expired**, or **So
 | **Mark as draft** | Marks the selected offers as drafts in the store. It does not stop their sales in InPost. |
 | **Refresh from InPost** | Retrieves the current status of the selected offers from InPost. |
 | **Delete locally** | Deletes the local records for the selected offers. It does not delete the offers from InPost. |
-| **Edit attributes** | Opens the InPost attribute edit for the selected offers (up to 200), described below. |
+| **Edit attributes** | Opens the InPost attribute edit for the selected offers (up to 200), described in [Editing the attributes of many offers](#editing-the-attributes-of-many-offers). |
 
 Actions that require a connection to InPost run in the background in smaller batches. Changing the draft status is a local action and happens immediately. If an offer is active, use **Close** before **Delete locally**.
 
 ### Edit attributes of many offers
 
-Select offers (up to 200, also from different InPost categories), choose the **Edit attributes** bulk action and click **Apply**. On the edit screen:
-
-- the list shows the attributes of the selected offers' categories; an attribute with the same name and type in several categories (e.g. “Kolor”) is one entry, edited in all of them; each shows its type, the number of categories and offers, and the mapped WooCommerce field,
-- select up to 20 attributes and choose an operation for each:
-  - **Set value** – a typed value or one chosen from the dictionary; saved permanently, the product sync does not overwrite it; a dictionary value is matched by name in each category's dictionary,
-  - **Clear** – clears the value; the product's value does not fill it again,
-  - **Restore from product** – removes the value set on the offer; the attribute comes from the product mapping again,
-  - **Map to a WooCommerce field** – saves the chosen field in the attribute mapping of every category of the selected offers (it also applies to other and future offers of those categories) and reads the values from the products,
-- click **Preview changes**: the table shows the current and new value of every offer and attribute with the result **change**, **no change** or **skipped** with the reason, and above it the category mapping changes,
-- **Apply** is enabled only when the preview contains a change, and asks for confirmation.
-
-Skipped are offers under InPost review, offers of removed products, offers whose category does not have the attribute, and values outside a category's dictionary. Changed offers already listed at InPost are sent by the **Submission of changed offers** job; drafts change only in the store. Every change is written to the plugin log.
-
-![Edit attributes of many offers screen](../img/user-guide/08-04-edycja-atrybutow.png)
-
-![Preview of the changes before applying them](../img/user-guide/08-05-podglad-zmian-atrybutow.png)
-
-#### Examples
-
-**The same value in many offers.** All mugs of a collection are made in Poland. Select their offers, choose **Edit attributes**, tick **Kraj pochodzenia** (country of origin), keep **Set value** and type `Polska`. Click **Preview changes**: each offer shows **—** → **Polska** with the result **change**. Click **Apply (N changes)** and confirm.
-
-**Taking the value from a product field.** The store keeps the manufacturer code in the SKU. For **Kod producenta** choose **Map to a WooCommerce field** and **SKU** in the second list. Above the table the preview shows the category mapping change (e.g. **Kawa mielona · Kod producenta: — not mapped — → SKU**), and the table shows each product's SKU as the new value. After **Apply**, future offers in that category also take the manufacturer code from the SKU.
-
-**Removing a wrong value.** The **Certyfikat** attribute was filled in by mistake. Choose **Clear** – the offer stops sending it and product changes do not fill it in again. If the value should come from the product again, choose **Restore from product**.
-
-**Offers from different categories.** When you select coffee and tea, an attribute that only the coffee category has, such as **Kraj pochodzenia**, changes in the coffee offers, and the preview shows **skipped** for the tea offers with the reason "The offer's category does not have this attribute". This is not an error – those offers simply stay unchanged.
+The **Edit attributes** bulk action changes InPost attribute values in many offers at once (up to 200). It is described in Part III: [Editing the attributes of many offers](#editing-the-attributes-of-many-offers).
 
 ### Command status and automatic retries
 
@@ -1173,7 +1395,7 @@ Below that is a table of checks. Each row shows the area being checked, its stat
 | **Secret encryption** | **ERROR** if the saved secret cannot be read. | In **InPost -> Settings**, enter **Client Secret** again, save the settings, and reconnect the store. If WordPress security settings were changed recently, ask your administrator to check that change. |
 | **Image URLs** | **WARNING** if your store URLs do not use HTTPS and no alternative image URL is set. | Enable HTTPS for your store. If image URLs need separate configuration, fill in **Alternative image base URL** in **InPost -> Settings**. |
 | **API environment** | **WARNING** indicates that your store is using the InPost test environment. Offers and orders from this environment do not go to production. | If your store should handle real transactions, check **InPost sandbox** in **InPost -> Settings**. |
-| **Credentials** | **ERROR** if **Client ID** or **Client Secret** is missing. | Enter the credentials you received from InPost in **InPost -> Settings**. Do not share them in a support request or screenshot. |
+| **Credentials** | **ERROR** if **Client ID** or **Client Secret** is missing. | Enter the credentials generated in the Merchant Portal in **InPost -> Settings**. Do not share them in a support request or screenshot. |
 | **OAuth2 authorization** | **ERROR** if the store does not have an active connection to InPost. | Open **InPost -> Settings** and select **Reconnect** or **Connect to InPost**, depending on which button appears on the screen. |
 | **Organization** | **ERROR** if no organization is selected. **WARNING** means the integration is disabled or the account does not have access to the selected organization. | In the **Connection** section, select the correct **Organization**. If the account has lost access, restore its permissions in InPost, use **Refresh organization list**, or select an organization the account can access. |
 | **API connectivity** | This row appears after you use **Check API connectivity**. **ERROR** means there was no response. **OK** means the API is responding. | Open the WooCommerce logs and check that the connection to InPost and your store's network are working correctly. If the error keeps occurring, ask your store administrator to check the connection. |
@@ -1517,6 +1739,17 @@ For `status`, a **WARNING** result by itself does not cause a nonzero code. An *
 
 Each entry describes a symptom, a possible cause, and the next step. English messages are quoted exactly as they appear in the panel.
 
+### Connecting and signing in to InPost
+
+| Problem | Solution |
+|---|---|
+| Signing in to InPost ends with a redirect error (e.g. *redirect_uri mismatch*, *invalid redirect*) | The Redirect URI in the Merchant Portal application differs from the address shown in the plugin — [Redirect URI pitfalls](#redirect-uri-pitfalls). |
+| InPost rejects a correct Client ID / Client Secret | Check that **InPost sandbox** is disabled. Merchant Portal credentials only work in the production environment. Save the settings and click **Reconnect**. |
+| The connection succeeds, but some operations fail with a permission error (e.g. no categories, an error when sending an offer) | The application in the portal does not have all the [scopes](#create-an-application-in-the-merchant-portal). Tick the missing ones, click **Save changes** in the portal, then **Reconnect** in the plugin. |
+| After regenerating the Client Secret in the portal, the plugin loses the connection | The previous secret stopped working. Enter the new one in **InPost -> Settings**, save the settings and click **Reconnect**. |
+| The **Organization** list is empty | Click **Refresh organization list**. If it is still empty, your Merchant Portal account has no access to an organization — contact your InPost account manager. |
+| Offers do not change status, orders do not arrive | Background jobs are not running — [Background jobs (cron)](#background-jobs-cron). |
+
 ### Offers
 
 #### 1. An offer fails validation because of its category
@@ -1650,3 +1883,142 @@ Each entry describes a symptom, a possible cause, and the next step. English mes
 **Cause:** Your role does not have the `manage_inpost_vonhalsky` capability, which the plugin requires to display the menu and open its screens.
 
 **What to do:** Ask your WordPress administrator to grant your role the `manage_inpost_vonhalsky` capability. If you use a custom role, WooCommerce order management permissions alone may not be enough. Log out and sign in again after your role changes.
+
+### Redirect URI pitfalls
+
+Signing in to InPost fails when the Redirect URI in the Merchant Portal application differs **even slightly** from the address the plugin shows in **InPost -> Settings**, **Connection status** panel, next to **Redirect URL to register with InPost**. The most common differences:
+
+| Pitfall | Wrong example | Correct |
+|---|---|---|
+| `http` instead of `https` | `http://shop.com/wp-json/inpost-vonhalsky/v1/oauth/callback` | `https://shop.com/wp-json/inpost-vonhalsky/v1/oauth/callback` |
+| `www` vs no `www` | `https://www.shop.com/...` for a store running at `https://shop.com` | The domain exactly as in the store address |
+| Trailing slash | `.../oauth/callback/` | `.../oauth/callback` |
+| Permalink change | An address with `/wp-json/...` saved in the portal while **Settings -> Permalinks** is set to **Plain** (the address is then `https://shop.com/?rest_route=/inpost-vonhalsky/v1/oauth/callback`) | After every permalink change, copy the address from the plugin again and update it in the portal |
+| Language prefix (WPML, Polylang) | `https://shop.com/en/wp-json/...` | Exactly the address shown by the plugin |
+| Typo or space when pasting | ` https://shop.com/...` | Copy the address from the plugin and paste it unchanged |
+
+> Safest: **always copy the address from the Connection status panel**, do not type it by hand. After changing the Redirect URI in the portal, click **Save changes**, then **Reconnect** in the plugin.
+
+### Contacting support
+
+If the problem persists:
+
+1. Open **InPost -> Status** and take a screenshot of the checks table and the **Recent syncs** section.
+2. Note the exact error message (from the plugin screen or from **WooCommerce -> Status -> Logs**, source `inpost-vonhalsky`).
+3. Contact your InPost account manager; send questions about the API and the Merchant Portal to [apiportal@inpost.pl](mailto:apiportal@inpost.pl). Include a description of the problem, the screenshots and the error message.
+
+> **Do not send** the Client Secret or tokens. Before sending a screenshot, blur the Client ID and buyer data.
+
+---
+
+## Advanced features
+
+You do not need the features below to list your first offer. Use them once the basic integration works.
+
+### Filling offers from the InPost catalogue
+
+**Who:** You. The feature is enabled by default; you do not need to configure it to list your first offer.
+
+When **InPost catalogue hints** is selected in **InPost -> Settings -> Offers**, creating draft offers from the products list asks the InPost catalogue about every product (by EAN, or by name when there is no EAN):
+
+- a product without a mapped category but with an EAN is not blocked on the listing screen. If the catalogue knows the product and its category is synced, the product's most specific store category is linked to that InPost category (other products of that store category benefit too). If the catalogue does not know it, the product is skipped;
+- empty fields of the new offer (brand, model, super model, manufacturer number, dimensions) and attributes without a value are filled from the catalogue.
+
+**Catalogue attributes** are matched by ID first, then by name. The InPost catalogue often returns the same attribute (e.g. “Kolor”) under an ID from another category, so matching by name (**Hint attributes by name**, enabled by default) is usually what lets the values be copied. Dictionary values are matched against the category's dictionary as in value mapping; a value without a match and a non-numeric value for a numeric attribute are skipped.
+
+On the offer form, in the **InPost catalogue** row, the **Fill from the InPost catalogue** button works regardless of the setting:
+
+1. Search by EAN or by name (the field is pre-filled with the offer's EAN) and choose a product from the list.
+2. Without **Overwrite existing values** only empty fields and attributes the offer does not send are filled. With it, values set manually are replaced as well and the offer moves to the catalogue's category (as with **Change category…**).
+3. Click **Fill in the offer**. The page reloads with a summary: how many attributes were filled, how many were matched by name and how many were skipped. Save your changes on the form first.
+
+Catalogue answers are kept for **Hint cache lifetime** (24 h by default), so asking about the same EAN again does not reach the API. Values from the catalogue are stored as a source of their own: product changes do not overwrite them.
+
+![Listing screen: products without a mapped category, with the catalogue category warning](../img/user-guide/06-06-wystawianie-z-katalogu.png)
+
+![Fill from the InPost catalogue panel in the offer form](../img/user-guide/07-05-uzupelnij-z-katalogu.png)
+
+Example of listing from the catalogue:
+
+1. In **Products**, select products from a store category that has no mapping yet (e.g. "Coffee"), choose **List on InPost** and click **Apply**.
+2. On the listing screen, products with an EAN have the **WARNINGS** status with a note that the category will be taken from the InPost catalogue. Click **Create draft offers**.
+3. The plugin asks the catalogue about the first product, maps "Coffee" to the catalogue category (e.g. **Supermarket › Produkty spożywcze › Kawy › Kawa mielona**) and fills in the offer's brand, model and attributes.
+4. The other products from "Coffee" use that mapping; their empty fields and the attributes that fit this category are filled from the catalogue as well.
+5. Check the created drafts in **InPost -> Offers**. Products the catalogue does not know are skipped with a message – map their category manually.
+
+Because the mapping covers the whole store category, check the category of the first offer from each store category. If one store category holds different kinds of products, change the offer's category with **Change category…** or map the store categories manually before listing.
+
+### Editing the attributes of many offers
+
+**Who:** You. You open it from the **InPost -> Offers** list.
+
+Select offers (up to 200, also from different InPost categories), choose the **Edit attributes** bulk action and click **Apply**. On the edit screen:
+
+- the list shows the attributes of the selected offers' categories; an attribute with the same name and type in several categories (e.g. “Kolor”) is one entry, edited in all of them; each shows its type, the number of categories and offers, and the mapped WooCommerce field,
+- select up to 20 attributes and choose an operation for each:
+  - **Set value** – a typed value or one chosen from the dictionary; saved permanently, the product sync does not overwrite it; a dictionary value is matched by name in each category's dictionary,
+  - **Clear** – clears the value; the product's value does not fill it again,
+  - **Restore from product** – removes the value set on the offer; the attribute comes from the product mapping again,
+  - **Map to a WooCommerce field** – saves the chosen field in the attribute mapping of every category of the selected offers (it also applies to other and future offers of those categories) and reads the values from the products,
+- click **Preview changes**: the table shows the current and new value of every offer and attribute with the result **change**, **no change** or **skipped** with the reason, and above it the category mapping changes,
+- **Apply** is enabled only when the preview contains a change, and asks for confirmation.
+
+Skipped are offers under InPost review, offers of removed products, offers whose category does not have the attribute, and values outside a category's dictionary. Changed offers already listed at InPost are sent by the **Submission of changed offers** job; drafts change only in the store. Every change is written to the plugin log.
+
+![Edit attributes of many offers screen](../img/user-guide/08-04-edycja-atrybutow.png)
+
+![Preview of the changes before applying them](../img/user-guide/08-05-podglad-zmian-atrybutow.png)
+
+#### Examples
+
+**The same value in many offers.** All mugs of a collection are made in Poland. Select their offers, choose **Edit attributes**, tick **Kraj pochodzenia** (country of origin), keep **Set value** and type `Polska`. Click **Preview changes**: each offer shows **—** → **Polska** with the result **change**. Click **Apply (N changes)** and confirm.
+
+**Taking the value from a product field.** The store keeps the manufacturer code in the SKU. For **Kod producenta** choose **Map to a WooCommerce field** and **SKU** in the second list. Above the table the preview shows the category mapping change (e.g. **Kawa mielona · Kod producenta: — not mapped — → SKU**), and the table shows each product's SKU as the new value. After **Apply**, future offers in that category also take the manufacturer code from the SKU.
+
+**Removing a wrong value.** The **Certyfikat** attribute was filled in by mistake. Choose **Clear** – the offer stops sending it and product changes do not fill it in again. If the value should come from the product again, choose **Restore from product**.
+
+**Offers from different categories.** When you select coffee and tea, an attribute that only the coffee category has, such as **Kraj pochodzenia**, changes in the coffee offers, and the preview shows **skipped** for the tea offers with the reason "The offer's category does not have this attribute". This is not an error – those offers simply stay unchanged.
+
+### Other features described in Part II
+
+| Feature | Where |
+|---|---|
+| InPost prices: percentage change and rounding for all offers | [3. Settings → InPost prices](#inpost-prices) |
+| Manual price of a single offer | [7. Editing an offer → Form sections](#form-sections) |
+| Changing the InPost category of an existing offer | [Change the InPost category](#change-the-inpost-category) |
+| Matching store values to an InPost dictionary by hand | [Mapping values to the dictionary](#mapping-values-to-the-dictionary) |
+| Copying an attribute mapping from another category | [Copying a mapping from another category](#copying-a-mapping-from-another-category) |
+| Server commands (for IT) | [12. WP-CLI commands](#12-wp-cli-commands) |
+
+---
+
+## Glossary
+
+| Term | Meaning |
+|---|---|
+| **Merchant Portal** | InPost's portal for sellers; you create the application and credentials for the plugin there. |
+| **Application (API)** | An entry in the Merchant Portal through which the plugin connects to InPost; it has a Client ID, Client Secret, Redirect URI and scopes. |
+| **Client ID / Client Secret** | The application's login and password for the InPost API. The secret is confidential, like a password. |
+| **OAuth2** | A secure sign-in standard: the plugin redirects you to InPost, you sign in there and approve access, and the plugin receives a token (without learning your password). |
+| **Token** | The API pass issued after connecting; the plugin renews it automatically. |
+| **Redirect URI** | The address in your store that InPost returns to after sign-in; it must be identical in the plugin and in the portal. |
+| **Scope** | The scope of the application's permissions, e.g. `api:offers:write` = the right to create and change offers. |
+| **Sandbox / production** | InPost's test environment / the live sales environment. Merchant Portal credentials are production credentials. |
+| **Organization** | The seller account at InPost under which you list offers. |
+| **Cron / WP-Cron** | A job scheduler. WP-Cron is WordPress's built-in scheduler, triggered by site visits; a system cron runs it regardless of traffic. |
+| **Scheduled Actions (Action Scheduler)** | The WooCommerce job queue where the plugin stores its background jobs (**WooCommerce -> Status -> Scheduled Actions**). |
+| **WP-CLI / command** | A command typed on the server (e.g. `wp inpost-vh status`) — done by IT. |
+| **HPOS** | WooCommerce's newer order storage; the plugin supports it and the classic storage. |
+| **SKU** | Your internal product code. |
+| **EAN / GTIN** | A product barcode (8, 12, 13 or 14 digits). |
+| **MPN (manufacturer part number)** | The catalogue number assigned by the manufacturer. |
+| **GPSR** | The EU General Product Safety Regulation — it requires, among other things, manufacturer details and safety information. |
+| **Leaf category** | The lowest level of the InPost category tree; an offer can only be assigned to a leaf. |
+| **WooCommerce attribute** | A product property in the store, e.g. colour or size (**Products -> Attributes**). |
+| **Variation** | A version of a variable product, e.g. size M; each variation is a separate InPost offer. |
+| **InPost attribute** | A required or optional parameter of an InPost category (e.g. "Colour"); the plugin takes its value from an attribute, a product field or a fixed value. |
+| **Dictionary** | A closed list of allowed values for an InPost attribute. |
+| **Draft offer** | An offer saved only in the store, not yet sent to InPost. |
+| **Review** | InPost's check of an offer after it is sent (**Sent** / **Processing** statuses) before publication. |
+| **InPost catalogue** | InPost's product database from which the plugin can fill offer data by EAN or name. |
+| **ShipX** | The InPost plugin for creating shipments and labels. |
