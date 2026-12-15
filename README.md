@@ -44,7 +44,7 @@ The plugin needs its prefixed dependencies (`vendor-prefixed/`), which include t
 ### Method B: build from source (developers)
 
 ```bash
-git clone --branch v1.0.0 https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce.git
+git clone --branch v1.0.1 https://github.com/InPost-VonHalsky/InPost-vonHalsky-WooCommerce.git
 cd InPost-vonHalsky-WooCommerce
 composer install
 composer dist
